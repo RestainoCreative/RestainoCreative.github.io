@@ -23,7 +23,7 @@
   },
   {
    "k": "Discipline",
-   "v": "Product + Brand + Launch"
+   "v": "Product + Design + Brand + Launch"
   },
   {
    "k": "Year",
@@ -54,10 +54,10 @@
   ],
   "led": [
    "01 — Defined the problem, the product and the positioning",
-   "02 — Directed the product: vision, briefs, design and feature calls",
+   "02 — Directed the product: vision, briefs, design calls and every feature review",
    "03 — Designed the brand: name, identity, three design systems and messaging",
    "04 — Built the marketing site and pricing, with paid plans live on Stripe",
-   "05 — Directed the launch film: concept, script, look and edit",
+   "05 — Directed the launch film: concept, script, look and edit, through 146 versions",
    "06 — Took it from idea to live product, solo, in six months"
   ]
  },
@@ -181,7 +181,7 @@
  "next": {
   "slug": "phish-sphere-2026",
   "title": "Phish Residency at Sphere — 2026",
-  "tagline": "Nine nights. Zero repeats. A fan experience as unpredictable as the band.",
+  "tagline": "Nine nights, zero repeats and 7,000+ virtual lights played live: a fan experience as unpredictable as the band.",
   "media": {
    "type": "image",
    "src": "/media/1_Phish_FURY_042526_0790.webp"

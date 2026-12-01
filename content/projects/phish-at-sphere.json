@@ -23,7 +23,7 @@
     },
     {
       "k": "Discipline",
-      "v": "Fan Experience + Concert Visuals"
+      "v": "Fan Experience + Real-time Technology"
     },
     {
       "k": "Year",
@@ -51,7 +51,7 @@
       "With three agencies — Sila Sveta, Fly Studios and Myreze — plus internal and external artists, we built 12+ hours of pre-rendered, real-time and AI-generated content, and pre-programmed hundreds of looks in Disguise and on a GrandMA2 console that could be layered and played live with the band. It felt like Phish's music made visible — a show fans filmed, shared and relived long after they left."
     ],
     "led": [
-      "Led creative ideation, production and content delivery",
+      "Led creative ideation, production and content delivery, working with three partner agencies",
       "Led all Unreal development and implementation",
       "Oversaw onsite innovation and safe show delivery"
     ]
@@ -162,7 +162,7 @@
   "next": {
     "slug": "2017-worlds",
     "title": "AR Elder Dragon",
-    "tagline": "Summoning League of Legends' Elder Dragon into the Bird's Nest — a moment that carried the game far beyond its players.",
+    "tagline": "Live AR at a scale never done before: League's Elder Dragon flying into the Bird's Nest, carrying the game to an audience far beyond gaming.",
     "media": {
       "type": "image",
       "src": "/media/2017-worlds/hero.webp"
