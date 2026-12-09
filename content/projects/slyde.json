@@ -146,14 +146,14 @@
  "impact": {
   "metrics": [
    {
-    "n": "1",
-    "suffix": "",
-    "k": "Creative director, end to end"
-   },
-   {
     "n": "6",
     "suffix": "",
     "k": "Months, idea to live product"
+   },
+   {
+    "n": "1",
+    "suffix": "",
+    "k": "Creative director, end to end"
    },
    {
     "n": "2,800",

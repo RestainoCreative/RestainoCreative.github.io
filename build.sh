@@ -1,18 +1,7 @@
 #!/bin/bash
-# Compiles the .jsx source files to plain .js (drops the in-browser Babel).
-# Re-run this after editing any .jsx file, then commit the updated .js.
+# Builds every page from /content (see scripts/build.mjs). Re-run after editing site.js,
+# site.css or content, then commit the regenerated .html files.
+set -e
 cd "$(dirname "$0")"
-node -e "
-const b=require('@babel/core'),fs=require('fs');
-['portfolio','work-index','project','about'].forEach(n=>{
-  const s=fs.readFileSync(n+'.jsx','utf8');
-  const o=b.transformSync(s,{presets:['@babel/preset-react'],compact:true}).code;
-  fs.writeFileSync(n+'.js',o);
-  console.log('built '+n+'.js ('+(o.length/1024|0)+'KB)');
-});"
-
-# Regenerate the static per-project pages (per-slug OG/meta for link previews).
-python3 scripts/gen_project_pages.py
-
-# Refresh the homepage's built-in copy of the CMS work list + case studies (and its repeat-image list).
-python3 scripts/home_snapshot.py
+node --test scripts/site.test.mjs > /dev/null || { node --test scripts/site.test.mjs; exit 1; }
+node scripts/build.mjs

@@ -3,7 +3,8 @@
   "video": "/media/reel.mp4?v=2",
   "poster": "/media/IMAGE1.webp",
   "loop": "/media/hero-loop.mp4",
-  "length": "1:45"
+  "length": "1:45",
+  "loopSmall": "/media/hero-loop-720.mp4"
  },
  "statement": [
   {
