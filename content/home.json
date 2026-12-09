@@ -2,7 +2,8 @@
  "hero": {
   "video": "/media/reel.mp4?v=2",
   "poster": "/media/IMAGE1.webp",
-  "loop": "/media/hero-loop.mp4"
+  "loop": "/media/hero-loop.mp4",
+  "length": "1:45"
  },
  "statement": [
   {
@@ -40,7 +41,8 @@
   "metrics": [
    {
     "value": 3,
-    "label": "Emmys won",
+    "suffix": "×",
+    "label": "Emmy Awards",
     "style": "normal"
    },
    {
@@ -50,18 +52,20 @@
     "style": "normal"
    },
    {
+    "value": 1.1,
+    "suffix": "B",
+    "label": "Social reach",
+    "style": "normal"
+   },
+   {
+    "value": 100,
+    "suffix": "M+",
+    "label": "Viewers tuned in",
+    "style": "normal"
+   },
+   {
     "value": 14,
-    "label": "Years of experience",
-    "style": "normal"
-   },
-   {
-    "value": 7,
-    "label": "Countries I have led creative in",
-    "style": "normal"
-   },
-   {
-    "value": 0,
-    "label": "Super Bowls my favorite team has won",
+    "label": "Years, editor to CD",
     "style": "normal"
    }
   ]
@@ -106,6 +110,14 @@
    "name": "Riot Games"
   },
   {
+   "image": "/media/NFL.webp",
+   "name": "NFL"
+  },
+  {
+   "image": "/media/CBS.webp",
+   "name": "CBS Sports"
+  },
+  {
    "image": "/media/RedBull.webp",
    "name": "Red Bull"
   },
@@ -114,20 +126,28 @@
    "name": "NHL"
   },
   {
-   "image": "/media/NFL.webp",
-   "name": "NFL"
-  },
-  {
    "image": "/media/MasterCard-mono.webp",
-   "name": "Master Card"
+   "name": "Mastercard"
   },
   {
    "image": "/media/LouisVuitton.webp",
    "name": "Louis Vuitton"
   },
   {
-   "image": "/media/CBS.webp",
-   "name": "CBS"
+   "image": "/media/SpaceCenterHouston.webp",
+   "name": "Space Center Houston"
+  },
+  {
+   "image": "/media/TelemundoDeportes.webp",
+   "name": "Telemundo Deportes"
+  },
+  {
+   "image": "/media/Phish.webp",
+   "name": "Phish"
   }
- ]
+ ],
+ "intro": {
+  "lead": "Creative director for brand, marketing and technology.",
+  "sub": "I turn complex tech (AR, real-time, AI) into work anyone gets, and stay hands-on in the craft."
+ }
 }

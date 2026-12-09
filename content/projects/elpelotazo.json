@@ -99,7 +99,13 @@
   }
  ],
  "impact": {
-  "metrics": [],
+  "metrics": [
+   {
+    "n": "8",
+    "suffix": " weeks",
+    "k": "Concept to delivery"
+   }
+  ],
   "note": "The reaction from the client and stakeholders was overwhelmingly positive, exceeding expectations across the board — elevating the brand and helping secure future business."
  },
  "credits": [

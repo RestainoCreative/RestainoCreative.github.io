@@ -15,7 +15,8 @@
       "media": {
         "type": "image",
         "src": "/media/3_PHISH_SPHERE2026_0418_204715-7548_ALIVE-1.webp"
-      }
+      },
+      "short": "Phish – Sphere ’26"
     },
     {
       "num": "01",
@@ -31,7 +32,8 @@
       "media": {
         "type": "image",
         "src": "/media/phish-at-sphere/hero.webp"
-      }
+      },
+      "short": "Phish – Sphere ’24"
     },
     {
       "num": "06",
@@ -47,7 +49,8 @@
       "media": {
         "type": "image",
         "src": "/media/2017-worlds/hero.webp"
-      }
+      },
+      "short": "Riot Games – Elder Dragon"
     },
     {
       "num": "10",
@@ -63,7 +66,8 @@
       "media": {
         "type": "image",
         "src": "/media/2018-worlds/hero.webp"
-      }
+      },
+      "short": "Riot Games – K/DA"
     },
     {
       "num": "03",
@@ -79,7 +83,8 @@
       "media": {
         "type": "image",
         "src": "/media/2019-worlds/hero.webp"
-      }
+      },
+      "short": "Riot Games – Paris"
     },
     {
       "num": "12",
@@ -95,7 +100,8 @@
       "media": {
         "type": "image",
         "src": "/media/2020-worlds/hero.webp"
-      }
+      },
+      "short": "Riot Games – Shanghai"
     },
     {
       "num": "11",
@@ -111,7 +117,8 @@
       "media": {
         "type": "image",
         "src": "/media/2022-spring-finals/hero.webp"
-      }
+      },
+      "short": "Riot Games – Tyler1"
     },
     {
       "num": "08",
@@ -127,7 +134,8 @@
       "media": {
         "type": "image",
         "src": "/media/tomorrow-we-fight/hero.webp"
-      }
+      },
+      "short": "Riot Games – LCS Anniversary"
     },
     {
       "num": "09",
@@ -143,7 +151,8 @@
       "media": {
         "type": "image",
         "src": "/media/igniteupriseunleash/hero.webp"
-      }
+      },
+      "short": "Riot Games – LCS Kickoff"
     },
     {
       "num": "13",
@@ -160,7 +169,8 @@
       "media": {
         "type": "image",
         "src": "/media/lcs-rebrand/hero.webp"
-      }
+      },
+      "short": "Riot Games – LCS Rebrand"
     },
     {
       "num": "02",
@@ -176,7 +186,8 @@
       "media": {
         "type": "image",
         "src": "/media/elpelotazo/hero.webp"
-      }
+      },
+      "short": "Telemundo – El Pelotazo"
     },
     {
       "num": "14",
@@ -193,7 +204,8 @@
       "media": {
         "type": "image",
         "src": "/media/slyde/hero.webp"
-      }
+      },
+      "short": "Slyde"
     }
   ]
 }

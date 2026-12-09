@@ -123,7 +123,12 @@
   }
  ],
  "impact": {
-  "metrics": [],
+  "metrics": [
+   {
+    "n": "#1",
+    "k": "LCS opening-ceremony audience ever"
+   }
+  ],
   "note": "The promotional film drove the highest AMA viewership for an LCS Opening Ceremony in the league's history, with positive reactions from fans and stakeholders alike."
  },
  "credits": [

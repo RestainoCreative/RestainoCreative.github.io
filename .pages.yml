@@ -26,6 +26,30 @@ content:
       - { name: sideImage,  label: "Off-the-clock photo", type: image }
       - { name: funFacts,   label: "Fun facts", type: text, list: true }
       - { name: email,      label: "Email", type: string }
+      - name: disciplines
+        label: "What I do (disciplines)"
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: body,  label: Description, type: text }
+      - { name: capabilities, label: "Capabilities (chips)", type: string, list: true }
+      - name: experience
+        label: Experience
+        type: object
+        list: true
+        fields:
+          - { name: role,  label: Role, type: string }
+          - { name: org,   label: Company, type: string }
+          - { name: years, label: "Years (e.g. 2021–2023)", type: string }
+      - name: awards
+        label: Awards
+        type: object
+        list: true
+        fields:
+          - { name: title,  label: "Award (e.g. Emmy)", type: string }
+          - { name: detail, label: Detail, type: string }
+          - { name: year,   label: Year, type: string }
 
   # ── Home page content ──
   - name: home
@@ -40,6 +64,13 @@ content:
           - { name: loop,   label: "Background loop video (muted, autoplays)", type: file }
           - { name: video,  label: "Hero video (click-to-watch full reel)", type: file }
           - { name: poster, label: "Poster image (fallback frame)", type: image }
+          - { name: length, label: "Reel length shown on the play button (e.g. 1:45)", type: string }
+      - name: intro
+        label: "Intro line (under the numbers)"
+        type: object
+        fields:
+          - { name: lead, label: "Lead (dark)", type: string }
+          - { name: sub,  label: "Follow-on (grey)", type: text }
       - name: statement
         label: "Statement cards (intro sequence)"
         type: object
@@ -50,7 +81,7 @@ content:
           - { name: image,     label: "Background image", type: image }
           - { name: align,     label: "Alignment", type: select, options: { values: [left, center, right, split] } }
       - name: numbers
-        label: "By the Numbers"
+        label: "Numbers row (metrics only)"
         type: object
         fields:
           - { name: headline,          label: "Headline", type: string }
@@ -100,20 +131,21 @@ content:
           - { name: image, label: "Logo image", type: image }
           - { name: name,  label: "Company name (for accessibility)", type: string }
 
-  # ── Work index: the order + cards of the stacked reel on /work ──
+  # ── Work: the order + names of the project grid on the homepage ──
   - name: work
-    label: "Work — Reel order"
+    label: "Work — Project order"
     type: file
     path: content/work.json
     fields:
       - name: projects
-        label: Projects (in reel order)
+        label: Projects (in display order)
         type: object
         list: true
         fields:
           - { name: slug,   label: "Slug — must match a Case Study file name", type: string }
           - { name: title,  label: Title,  type: string }
           - { name: client, label: Client, type: string }
+          - { name: short,  label: "Card name (e.g. Riot Games – Paris)", type: string }
           - { name: year,   label: Year,   type: number }
           - { name: tags,   label: Tags,   type: string, list: true }
           - name: media
