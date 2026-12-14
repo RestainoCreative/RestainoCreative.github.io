@@ -8,6 +8,7 @@ import {
   writeFileSync,
   readdirSync,
   unlinkSync,
+  mkdirSync,
 } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
@@ -19,6 +20,17 @@ const source = resolve(process.argv[2]);
 const out = fileURLToPath(new URL('../../explorations/castle-ravenloft/', import.meta.url));
 const read = (f) => readFileSync(f, 'utf8');
 const table = read(join(out, 'assets/scene/halls.json'));
+// Share the existing compressed halls between desktop and mobile. The
+// background decoder applies the same reduction as the offline phone pack.
+const mobile = join(source, 'dist/assets/mobile');
+const target = join(out, 'assets/mobile');
+const { offsets, scans } = JSON.parse(read(join(mobile, 'manifest.json')));
+const { dress } = JSON.parse(read(join(source, 'dist/assets/scene/world.json')));
+mkdirSync(target, { recursive: true });
+for (const file of readdirSync(mobile)) {
+  if (file === 'windows.bin' || (scans && file.endsWith('.webp'))) cpSync(join(mobile, file), join(target, file));
+}
+writeFileSync(join(target, 'manifest.json'), JSON.stringify({ offsets, scans, dress: dress.tag }));
 const { build } = await import(pathToFileURL(createRequire(source + '/package.json').resolve('vite')));
 const scratch = realpathSync(mkdtempSync(join(tmpdir(), 'portfolio-game-')));
 cpSync(join(source, 'src'), join(scratch, 'src'), { recursive: true });
@@ -39,13 +51,23 @@ function change(file, list) {
 change('src/resources.js', [
   [/async function get\(path\) \{[\s\S]*?\n\}/, extra('stream.mjs')],
   [
-    /const response = await get\('scene\/castle.bin'\)[\s\S]+?const geos = \[\]/,
+    /const response = await get\(mobile\?'mobile\/castle.bin':'scene\/castle.bin'\)[\s\S]+?const geos = \[\]/,
     'const stream = halls(' + table + ')\n  const geos = []',
   ],
-  ['[1024,2560,4096]', '[1024,1792,2048]'],
-  ['[832,1408,2048]', '[832,1152,1664]'],
+  [
+    'addGeometry(geos, await decode(worker, packet), table, palette)',
+    `if(mobile){packet.table=table;packet.dress=mobile.dress}
+      const data=await decode(worker,packet)
+      addGeometry(geos,data,data.table??table,palette)`,
+  ],
+  ['[2560,1408,768],[4096,2048,1024]', '[1792,1152,768],[2048,1664,1024]'],
+  // The live sky already uses a 2048-pixel-wide panorama.
+  ['sky(mobile).then', 'sky(false).then'],
 ]);
 change('src/decode.js', [
+  ["import { stride }", "import { phoneMesh } from './phone-mesh.js'\nimport { stride }"],
+  ['vs, encoded,size=stride', 'vs, encoded,size=stride,table,dress'],
+  ['return { arr, bytes, idx }', 'return table ? phoneMesh({arr,bytes,idx},table,dress) : { arr, bytes, idx }'],
   ['const view = new Float32Array(raw.buffer)', 'const fixed = new Int32Array(raw.buffer)'],
   [
     /arr\[k\] = view\[j\][\s\S]*?arr\[k \+ 4\] = view\[j \+ 4\]/,
@@ -89,6 +111,9 @@ change('src/engine.js', [
   ],
 ]);
 change('src/main.js', [
+  // Portfolio CSS adds the percentage once, on every screen size.
+  [/    if\(this.phone\)\$\('small',el\).+/, ''],
+  [/    if\(this.phone\)\$\('#loading small'\).+/, ''],
   [
     "el.setAttribute('aria-valuenow',pct)",
     `el.setAttribute('aria-valuenow',pct)

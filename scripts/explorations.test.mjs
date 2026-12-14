@@ -109,6 +109,9 @@ test('the web edition includes the game, all castle chunks and media credits', (
     if (project.slug !== 'castle-ravenloft') continue;
     assert.match(doc, /id="view"/);
     assert.match(doc, /id="start".+Begin hunt/);
+    assert.match(doc, /viewport-fit=cover/);
+    assert.match(doc, /id="touch-nav"/);
+    assert.match(doc, /id="touch" role="group"/);
     assert.match(doc, /href="\/explorations\/"/);
     const assets = [...doc.matchAll(/(?:src|href)="(\.\/assets\/index-[^"]+)"/g)].map((m) => file(m[1]));
     assert.equal(assets.length, 2);
@@ -118,6 +121,12 @@ test('the web edition includes the game, all castle chunks and media credits', (
       'utf8'
     );
     const packs = JSON.parse(readFileSync(file('assets/scene/halls.json'), 'utf8'));
+    const mobile = JSON.parse(readFileSync(file('assets/mobile/manifest.json'), 'utf8'));
+    assert.ok(app.includes('mobile/manifest.json'));
+    assert.ok(mobile.offsets.length && mobile.offsets[0] === 0);
+    assert.ok(mobile.offsets.every((v, i, a) => !i || v > a[i - 1]));
+    assert.ok(statSync(file('assets/mobile/windows.bin')).size > 0);
+    if (mobile.scans) assert.ok(statSync(file('assets/mobile/blocks.webp')).size > 0);
     assert.ok(packs.length > 1);
     for (const chunk of packs) {
       assert.ok(app.includes(chunk.file), chunk.file);
