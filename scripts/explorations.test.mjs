@@ -14,7 +14,7 @@ const example = {
   year: '2026',
   category: 'First-person game',
   cover: '/media/explorations/ravenloft/J.webp',
-  film: '/media/explorations/ravenloft/walkthrough.mp4',
+  film: '/media/explorations/ravenloft/the-castle-unfolds.mp4',
 };
 
 test('the portfolio header links to the standalone collection without embedding its media', () => {
@@ -49,6 +49,7 @@ test('a visitor without JavaScript can still open the project, film and images',
   const fallback = html.match(/<noscript>([\s\S]+)<\/noscript>/)[1];
   assert.ok(fallback.includes(`id="${first.slug}"`));
   assert.match(fallback, /<video [^>]*controls preload="none"/);
+  assert.ok(fallback.includes(`<video src="${first.film}"`));
   assert.match(fallback, /alt="A &quot;view&quot;"/);
   assert.match(fallback, /href="https:\/\/example.com\/"/);
   const minimal = collection([{ ...first, link: 'javascript:alert(1)', film: '', gallery: [], soundtrack: '' }]);
