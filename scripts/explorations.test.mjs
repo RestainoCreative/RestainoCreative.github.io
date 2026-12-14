@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { renderCollection } from '../explorations.mjs';
+import { renderCollection, notesURL } from '../explorations.mjs';
 
 const Site = createRequire(import.meta.url)('../site.js');
 const root = new URL('../', import.meta.url);
@@ -23,18 +23,74 @@ test('the portfolio header links to the standalone collection without embedding 
   assert.doesNotMatch(links, /canvas|\/media\/explorations\//);
 });
 
-test('project selection follows CMS order and appears only with multiple entries', () => {
-  const first = example;
-  const solo = collection([first]);
-  assert.match(solo, new RegExp(`href="#${first.slug}"`));
-  assert.doesNotMatch(solo, /class="navigator"/);
-  const second = { ...first, slug: 'another', title: 'Light & glass', gallery: [] };
-  const pair = collection([second, first]);
-  assert.match(pair, /class="tape" href="#another"/);
-  assert.match(pair, /Light &amp; glass/);
-  assert.match(pair, /01 \/ 02/);
-  assert.match(pair, /aria-label="Next project"/);
+test('the shelf lists every project in CMS order, with a real link for each notes page', () => {
   assert.doesNotMatch(collection([]), /undefined|class="tape"/);
+  const solo = renderCollection({ projects: [example] }, Site.esc, 0);
+  assert.doesNotMatch(solo, /class="next-tape"|class="spine-link/);
+  const another = { ...example, slug: 'another', title: 'Light & glass', gallery: [] };
+  const list = [
+    another,
+    example,
+    { ...example, slug: 'different', title: 'Another title' },
+    { ...another, slug: 'fourth' },
+  ];
+  const html = collection(list);
+  assert.deepEqual(
+    [...html.matchAll(/href="([^"]+)" class="tape"/g)].map((m) => m[1]),
+    list.map(notesURL)
+  );
+  assert.match(html, /Light &amp; glass/);
+  assert.doesNotMatch(html, /class="encounter/);
+  assert.match(html, /class="rack count-3"/);
+  const end = renderCollection({ projects: list }, Site.esc, 3);
+  assert.match(end, /class="next-tape" data-notes href="\/explorations\/notes\/another\/"/);
+  assert.match(end, /class="spine-link [^"]+" data-notes href="\/explorations\/notes\/another\/"/);
+});
+
+test('a standalone story includes What, How and Result in order, with media and an exit', () => {
+  data.projects.forEach((project, i) => {
+    const html = renderCollection(data, Site.esc, i);
+    const entry = html.match(/<article class="encounter[\s\S]*?<\/article>/)[0];
+    assert.ok(entry.includes(`data-slug="${project.slug}"`));
+    assert.match(entry, /class="world-back bone-link" href="\/explorations\/"/);
+    assert.match(entry, /class="world-back end-back" href="\/explorations\/"/);
+    assert.equal((html.match(/<article class="encounter/g) || []).length, 1);
+    const headings = [...entry.matchAll(/<h2>.*?<span class="audible">([^<]+)<\/span>/gs)].map((m) => m[1]);
+    assert.deepEqual(headings, ['What', 'How', 'Result']);
+    for (const key of ['description', 'how', 'result']) {
+      assert.ok(project[key].trim().length > 0);
+      assert.ok(entry.includes('<p>' + Site.esc(project[key]) + '</p>'));
+    }
+    if (project.film) {
+      assert.match(project.filmLength, /^\d+:[0-5]\d$/);
+      assert.match(entry, /class="watch|class="ticket watch"/);
+      assert.ok(entry.includes(`<video src="${project.film}"`));
+      assert.match(entry, /controls playsinline preload="none"/);
+    }
+    assert.equal((entry.match(/data-index=/g) || []).length, project.gallery?.length || 0);
+  });
+});
+
+test('notes paths cannot escape their subdirectory and CMS strings are escaped', () => {
+  for (const slug of ['..', '../thing', 'a/b', ' A', 'x?js', 'bad--name', 'a"b', '', null, undefined]) {
+    assert.throws(() => notesURL({ slug }), /Invalid exploration/);
+  }
+  const unsafe = {
+    ...example,
+    title: 'A "title" & <svg onload=attack()>',
+    description: '<img onerror=bad()>',
+    how: '<p>ok</p>',
+    result: '</p><script>bad()</script>',
+  };
+  const html = renderCollection({ projects: [unsafe] }, Site.esc, 0);
+  assert.doesNotMatch(html, /<svg onload|<script>bad|<img onerror|<p><p>/);
+  assert.match(html, /A &quot;title&quot; &amp; &lt;svg/);
+});
+
+test('between CMS updates and builds a new tape can still link to its hash address', () => {
+  const fresh = { ...example, pendingBuild: true };
+  assert.ok(collection([fresh]).includes(`href="/explorations/#${fresh.slug}" class="tape"`));
+  assert.equal(notesURL(fresh), '/explorations/notes/castle-ravenloft/');
 });
 
 test('a visitor without JavaScript can still open the project, film and images', () => {
@@ -87,16 +143,21 @@ test('each exploration has a unique share link and all referenced media exist', 
 
 test('the game tape links straight to play while film and gallery stay separate', () => {
   const html = collection(data.projects);
-  assert.match(
-    html,
-    /class="tape" href="\/explorations\/castle-ravenloft\/" aria-label="Play game — Castle Ravenloft/
+  assert.ok(
+    html.includes(
+      'href="/explorations/castle-ravenloft/" class="game-link ticket" aria-label="Play game — Castle Ravenloft'
+    )
   );
-  assert.match(html, /href="#castle-ravenloft" class="details">Film &amp; gallery/);
+  assert.ok(
+    html.includes(
+      'href="/explorations/notes/castle-ravenloft/" class="tape" aria-label="Castle Ravenloft — Project notes"'
+    )
+  );
   assert.doesNotMatch(html, /<iframe|castle-ravenloft\/assets\/|[\t ]+\n/);
   assert.match(html, /class="nose" type="button" aria-label="Boop the dog’s nose"/);
   for (const game of ['javascript:alert(1)', '//example.com/', '/explorations/../', '/other/']) {
     const page = collection([{ ...example, game }]);
-    assert.match(page, /class="tape" href="#castle-ravenloft"/);
+    assert.ok(page.includes('href="/explorations/notes/castle-ravenloft/" class="tape"'));
     assert.doesNotMatch(page, /game-link|javascript:/);
   }
 });
@@ -110,9 +171,13 @@ test('Lost and Found uses the original film and stills and has its own playable 
     [source.hero.src, ...source.gallery.map((v) => v.src)].sort()
   );
   const html = collection([film]);
-  assert.ok(html.includes('href="#lost-and-found" aria-label="Watch film — Lost and Found"'));
+  assert.ok(
+    html.includes(
+      'href="/explorations/notes/lost-and-found/" class="quick-film ticket" aria-label="Watch film — Lost and Found"'
+    )
+  );
   assert.ok(html.includes('<video src="' + film.film + '"'));
-  assert.doesNotMatch(html, /class="game-link"/);
+  assert.doesNotMatch(html, /class="game-link/);
 });
 
 test('the web edition includes the game, all castle chunks and media credits', () => {

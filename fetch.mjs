@@ -1,13 +1,14 @@
 // Fetch! A hand-drawn title sequence for Creative Explorations.
 // All animation is in seconds. Positions are measured in poster coordinates.
 
+import { cuts as shapes, marker } from './tape-art.mjs';
 const tau = Math.PI * 2;
 const clamp = (x, l = 0, h = 1) => Math.max(l, Math.min(h, x));
 const mix = (a, b, v) => a + (b - a) * v;
 const part = (x, a, b) => clamp((x - a) / (b - a));
 const smooth = (x) => x * x * (3 - 2 * x);
 const cue = (t, a, b) => smooth(part(t, a, b));
-const out = (t, a, b) => 1 - (1 - part(t, a, b)) ** 3;
+
 const enter = (t, a, b) => part(t, a, b) ** 3;
 const slam = (t, a, b) => {
   const p = part(t, a, b);
@@ -87,10 +88,6 @@ function mark(g, str, x, y, font, color, align = 'left', maxWidth = 10000) {
   g.fillStyle = color;
   g.fillText(str, x, y, maxWidth);
 }
-function label(g, str, x, y, size, color, align = 'left', max = 10000) {
-  mark(g, str, x, y, `500 ${size}px "Geist Mono",monospace`, color, align, max);
-}
-
 function local(g, x, y, a = 0, s = 1, Y = s) {
   g.save();
   g.translate(x, y);
@@ -194,27 +191,118 @@ const ink = '#181619',
   blue = '#174de4',
   banana = '#ffdd3e';
 // Cut-paper alphabet. Uneven caps, small counters and wonky feet are intentional.
-const cuts = {
-  C: 'M73 32 Q62 4 42 4 Q0 -1 3 55 Q4 105 43 101 Q69 98 74 67 L49 59 Q46 77 38 76 Q31 76 32 48 Q32 29 38 28 Q44 25 50 40 Z',
-  R: 'M3 2 L40 2 Q72 0 71 30 Q71 54 55 57 L77 95 L48 102 L31 68 L33 100 L5 98 Z M29 24 L30 45 Q47 46 45 32 Q44 22 29 24 Z',
-  E: 'M6 3 L70 1 L71 26 L31 27 L32 39 L60 38 L61 59 L31 60 L32 74 L71 73 L69 100 L4 100 Z',
-  A: 'M0 97 L19 4 L56 1 L76 97 L48 101 L45 82 L28 83 L26 101 Z M31 63 L42 63 L36 30 Z',
-  T: 'M0 1 L76 4 L74 30 L51 28 L50 102 L21 100 L23 28 L1 27 Z',
-  I: 'M16 4 L59 1 L56 100 L19 98 Z',
-  V: 'M-1 5 L28 1 L39 64 L50 0 L77 6 L55 102 L20 98 Z',
-  X: 'M2 5 L29 2 L40 29 L53 1 L76 7 L56 49 L78 94 L49 101 L38 72 L25 101 L0 95 L21 50 Z',
-  P: 'M2 4 L41 3 Q74 2 73 33 Q74 70 31 68 L32 101 L4 101 Z M30 24 L31 47 Q48 47 47 34 Q47 22 30 24 Z',
-  L: 'M4 1 L34 3 L32 72 L70 71 L72 100 L6 99 Z',
-  O: 'M38 2 Q74 -1 74 47 Q77 100 38 102 Q0 103 2 52 Q1 3 38 2 Z M37 25 Q29 25 30 50 Q29 79 38 79 Q47 79 46 48 Q46 25 37 25 Z',
-  N: 'M5 3 L33 1 L49 48 L48 1 L73 4 L71 100 L46 98 L27 52 L28 100 L3 99 Z',
-  S: 'M43 32 Q41 18 33 23 Q23 30 47 40 Q72 46 71 70 Q72 98 43 101 Q14 105 2 76 L27 66 Q32 82 42 77 Q51 70 27 61 Q-2 49 4 24 Q7 5 31 2 Q58 -3 69 22 Z',
-  G: 'M73 30 Q60 -3 34 3 Q1 6 2 53 Q4 106 44 100 L72 96 L74 45 L40 45 L41 63 L50 63 L50 76 Q29 87 30 50 Q30 15 47 36 Z',
-  U: 'M4 5 L33 3 L31 67 Q30 78 38 78 Q47 78 46 67 L46 2 L73 4 L72 72 Q70 104 35 100 Q4 100 5 70 Z',
-  B: 'M4 1 L43 2 Q65 3 67 22 Q69 39 53 47 Q76 50 73 75 Q71 101 38 101 L3 99 Z M30 20 L30 39 Q44 40 43 30 Q44 20 30 20 Z M30 58 L29 80 Q48 80 46 69 Q46 57 30 58 Z',
-  H: 'M4 3 L30 2 L29 38 L46 37 L45 2 L72 3 L71 100 L45 101 L46 60 L31 61 L32 99 L3 98 Z',
-  '!': 'M14 2 L62 3 L50 64 L22 62 Z M20 70 L56 69 L54 101 L22 101 Z',
-};
-for (const name in cuts) cuts[name] = new Path2D(cuts[name]);
+
+// Repeated letters and hand-drawn marks are cached as paths, never raster type.
+const cuts = Object.fromEntries(Object.entries(shapes).map(([c, d]) => [c, new Path2D(d)]));
+
+function marquee(g, x, y, s, angle, t, life, wave) {
+  local(g, x, y, angle, s);
+  for (const [offset, color] of [
+    [8, milk],
+    [0, ink],
+  ]) {
+    local(g, -47 + offset, -81 + offset);
+    word(g, 'CREATIVE', 514, 149, color, t - 4.05, life, wave);
+    g.restore();
+    local(g, offset, 72 + offset);
+    word(g, 'EXPLORATIONS', 613, 134, color, t - 4.24, life, wave);
+    g.restore();
+  }
+  burst(g, 260, -117, 49 * slam(t, 4.47, 5.21), 8, blue, 0.23 + 0.096 * Math.sin(life * 2), 0.34);
+  g.globalAlpha *= cue(t, 4.64, 5.18);
+  scrawl(g, "Justin Restaino's", -139, -184, 23, blue, -0.018, 5.8);
+  path(g, 'M-282 -161Q-234 -167 -174 -162', null, blue, 3.8);
+  g.restore();
+}
+
+// A different sight gag for each tape. Each accessory is drawn in face
+// coordinates, so it follows the ears, jaw, and squash of the sneeze.
+function glasses(g, t, progress) {
+  local(g, -47, -127 - (1 - progress) * 124, (1 - progress) * 0.23 - 0.045, progress);
+  path(g, 'M-227 -58L-155 -37L-139 -5L-229 -16ZM156 -79L254 -56L246 -13L169 -27Z', milk, ink, 8);
+  path(
+    g,
+    'M-195 -83Q-82 -94 1 -86Q93 -92 190 -77L178 48Q172 77 149 79L55 82Q21 86 14 43Q0 17 -19 48Q-28 80 -57 82L-163 79Q-184 77 -184 53Z',
+    milk,
+    ink,
+    10
+  );
+  path(g, 'M-165 -52L-25 -56L-34 33Q-36 57 -62 56L-140 54Q-159 53 -159 32Z', '#ff3740', ink, 6);
+  path(g, 'M24 -57L159 -51L152 41Q150 57 125 56L52 56Q36 56 33 38Z', '#1794fa', ink, 6);
+  const drift = 9 * Math.cos(t * 3);
+  for (const x of [-132, 53]) {
+    local(g, x + drift, -47);
+    path(g, 'M43 0L67 0L12 95L-9 95ZM76 0L85 0L31 95L21 95Z', '#ffffff81');
+    g.restore();
+  }
+  const star = Math.max(0, Math.sin(t * 4));
+  glint(g, 137, -37, 0.35 + star ** 4 * 0.55, '#fff');
+  g.restore();
+}
+function bat(g, x, y, s, t) {
+  local(g, x, y, 0.2 * Math.cos(t * 6), s);
+  for (const dir of [-1, 1]) {
+    local(g, 0, 0, 0, dir, 0.62 + Math.sin(t * 16) * 0.4);
+    path(g, 'M0 4Q38 -66 84 -35Q53 -15 72 20Q42 9 42 35Q13 19 8 50Z', '#502861', ink, 7);
+    path(g, 'M8 11L55 -21', null, '#9a60b8', 6);
+    g.restore();
+  }
+  path(g, 'M-18 7L-20 -18L-3 -6L17 -18L17 4Q24 42 0 51Q-22 45 -18 7', ink, ink, 4);
+  oval(g, -9, 10, 4, 6, milk);
+  oval(g, 7, 10, 4, 6, milk);
+  g.restore();
+}
+
+const cache = new Map();
+function scrawl(g, txt, x, y, h, color, tilt = 0, th = 5) {
+  const letters = [...txt.toUpperCase()].map((c) => marker[c] || [10]);
+  let width = letters.reduce((a, l) => a + l[0] + 8, 0) - 8;
+  g.save();
+  g.translate(x, y);
+  g.rotate(tilt);
+  g.scale(h / 40, h / 40);
+  g.translate(-width * 0.5, -20);
+  g.strokeStyle = color;
+  g.lineWidth = th;
+  g.lineJoin = g.lineCap = 'round';
+  for (const [i, [w, d]] of letters.entries()) {
+    if (d) {
+      if (!cache.has(d)) cache.set(d, new Path2D(d));
+      g.save();
+      g.transform(1, 0, -0.065, 1 + 0.05 * Math.cos(i * 3), 0, 2.1 * Math.sin(i * 23));
+      g.rotate(0.064 * Math.sin(i * 7));
+      g.stroke(cache.get(d));
+      g.restore();
+    }
+    g.translate(w + 8, 0);
+  }
+  g.restore();
+}
+
+function paw(g, x, y, s, a) {
+  local(g, x, y, a, s);
+  path(
+    g,
+    'M-75 0 C-78 -76 61 -67 71 -8 C110 33 69 68 39 52 C31 77 -3 75 -17 58 C-63 75 -96 38 -75 0Z',
+    pup,
+    ink,
+    8
+  );
+  path(g, 'M-77 27Q-56 55 -20 43Q12 67 37 38Q61 52 80 25Q76 61 39 47Q18 76 -16 54Q-56 70 -77 27Z', blush);
+  path(g, 'M-18 57Q-32 35 -22 14M39 52Q26 36 31 17', null, ink, 7);
+  path(g, 'M-55 -11Q-43 -28 -21 -30M-8 -32L-1 -32', null, '#ff9780', 9);
+  g.restore();
+}
+function glint(g, x, y, s, c) {
+  local(g, x, y, 0, s);
+  path(g, 'M0 -42Q2 -1 31 0Q3 1 0 36Q-5 -1 -32 0Q-1 -3 0 -42', c);
+  g.restore();
+}
+function dashes(g, x, y, s, c, rot = 0) {
+  local(g, x, y, rot, s);
+  path(g, 'M0 0L-37 -45M-21 19L-71 0M18 -14L9 -50', null, c, 9);
+  g.restore();
+}
 function word(g, txt, w, h, col, age = 1, time = 0, roll = 0) {
   const total = [...txt].reduce((s, c) => s + (c === 'I' ? 56 : 79), 0);
   const rr = rand(42);
@@ -243,86 +331,6 @@ function burst(g, x, y, r, points, c, angle = 0, s = 0.44) {
   }
   poly(g, arr, c);
 }
-function videoLabel(ctx) {
-  const r = rand(668);
-  const name = ctx.project.title.toUpperCase();
-  const play = Boolean(ctx.project.game);
-  const film = !play && Boolean(ctx.project.film);
-  return sheet(1360, 780, (g, w, h) => {
-    g.scale(2, 2);
-    g.lineJoin = 'round';
-    box(g, 9, 18, 655, 351, 22, ink, ink, 8);
-    box(g, 15, 10, 653, 336, 15, '#363235', ink, 6);
-    box(g, 10, 6, 651, 328, 14, ink, '#161319', 6);
-    box(g, 28, 16, 619, 302, 8, '#302b2c', '#48403c', 2);
-    for (let i = 0; i < 105; i++) {
-      const x = i * 5.7 + 44;
-      line(g, [x, 22, x, 309], i % 2 ? '#252226' : '#100e14', 2);
-    }
-    for (const x of [93, 581]) {
-      box(g, x - 63, 86, 126, 168, 14, '#101013', '#494548', 4);
-      oval(g, x, 169, 56, 56, '#f7f3d2', '#ffa95a', 3);
-      for (let i = 0; i < 12; i++) {
-        const a = (tau * i) / 12;
-        line(
-          g,
-          [x + Math.cos(a) * 10, 169 + Math.sin(a) * 10, x + Math.cos(a + 0.1) * 46, 169 + Math.sin(a + 0.1) * 46],
-          ink,
-          9
-        );
-      }
-      oval(g, x, 169, 23, 23, ink);
-    }
-    local(g, 336, 154, -0.016);
-    box(g, -227, -132, 454, 267, 7, milk, ink, 4);
-    box(g, -214, -119, 428, 191, 0, blue);
-    if (ctx.image) cover(g, ctx.image, -214, -119, 428, 191, 1.065);
-    local(g, 0, -20, 0.014);
-    const bw = film ? 235 : play ? 217 : 166;
-    box(g, -bw / 2, -33, bw, 65, 32, ink, ink, 4);
-    box(g, -bw / 2 - 3, -38, bw, 65, 32, banana, ink, 4);
-    poly(g, [-bw / 2 + 19, -21, -bw / 2 + 42, -6, -bw / 2 + 19, 10], ink);
-    mark(
-      g,
-      play ? 'PLAY GAME' : film ? 'WATCH FILM' : 'OPEN',
-      14,
-      6,
-      '900 31px Impact,"Arial Black",system-ui,sans-serif',
-      ink,
-      'center',
-      bw - 68
-    );
-    g.restore();
-    mark(g, name, 0, 119, '900 44px Impact,"Arial Black",system-ui,sans-serif', ink, 'center', 405);
-    g.restore();
-    for (const x of [31, 640])
-      for (const y of [30, 306]) {
-        oval(g, x, y, 6, 6, '#675c4f');
-        line(g, [x - 3, y - 3, x + 3, y + 3], ink, 2);
-      }
-    line(g, [32, 323, 621, 323], '#696763', 2);
-    box(g, 77, 306, 515, 35, 2, '#45423e', ink, 3);
-    box(g, 81, 309, 501, 24, 2, '#fcf1ce');
-    label(
-      g,
-      (play && ctx.project.download
-        ? 'BROWSER GAME  •  ' + ctx.project.download
-        : 'JR HOME VIDEO   •   ' + String(ctx.index + 1).padStart(3, '0')) +
-        '  •  ' +
-        ctx.project.year,
-      332,
-      328,
-      20,
-      ink,
-      'center',
-      488
-    );
-    for (let i = 0; i < 2000; i++) {
-      g.fillStyle = r() > 0.5 ? '#fffccb16' : '#231d3133';
-      g.fillRect(r(9, 655), r(20, 337), r(0.5, 2), r(0.2, 2.7));
-    }
-  });
-}
 const facePath =
   'M-224 -26 Q-238 -160 -174 -227 Q-95 -308 45 -279 Q177 -276 213 -150 Q244 -110 233 -3 Q299 67 247 146 Q221 186 175 198 Q111 280 -43 256 Q-182 244 -212 167 Q-303 105 -224 -26 Z';
 function eye(g, x, y, rx, ry, rot, tx, ty, shut, surprise) {
@@ -346,6 +354,10 @@ function eye(g, x, y, rx, ry, rot, tx, ty, shut, surprise) {
 }
 function paintDog(g, t, q) {
   const { wag, nap, pant, shock, closed, lookX, lookY, nose, tilt, chew } = q;
+  if (q.fangs > 0.025) {
+    bat(g, -348 + 36 * Math.sin(t * 3), -219 + 48 * Math.cos(t * 4), 0.79 * q.fangs, t);
+    bat(g, 377 + 25 * Math.cos(t * 3), -97 + 58 * Math.sin(t * 3), 0.68 * q.fangs, t + 0.4);
+  }
   // Ears, a brushed tail of hair and a heavy collar.
   local(g, -177, -157, -0.42 + 0.26 * Math.sin(5.2 * t) + tilt);
   path(
@@ -393,7 +405,8 @@ function paintDog(g, t, q) {
     ink,
     14
   );
-  // A hinged mouth. The tongue and the tape leave from the same point.
+  if (q.specs > 0.025) glasses(g, t, q.specs);
+  // A hinged mouth. The tongue and the tapes leave from the same point.
   local(g, -26, 93, -0.09, 1, 0.1 + 0.9 * (1 - closed));
   path(g, 'M-158 -19 Q-123 5 -13 -20 Q82 -20 136 -43 L143 -50 Q126 145 7 147 Q-97 157 -158 -19 Z', ink, ink, 10);
   path(g, 'M-87 81 Q-45 44 -12 76 Q36 44 63 64 L78 99 Q37 155 -37 127 Z', '#a23749');
@@ -403,7 +416,7 @@ function paintDog(g, t, q) {
     [78, -17, -0.18],
     [108, -26, 0.22],
   ]) {
-    local(g, x, y, a);
+    local(g, x, y, a, 1 + (Math.abs(x) > 90 ? q.fangs * 0.25 : 0), 1 + (Math.abs(x) > 90 ? q.fangs * 2.5 : 0));
     path(g, 'M-17 -3 Q-4 77 16 -2 Z', milk, ink, 5);
     g.restore();
   }
@@ -451,16 +464,7 @@ function paintDog(g, t, q) {
   g.restore();
 }
 export function makeFetch(ctx) {
-  let tape = null;
-  // Warming the initial tape can wait for a quiet frame before the big reveal.
-  const warm = () => {
-    if (ctx.grain.isConnected) tape ||= videoLabel(ctx);
-  };
-  if (window.requestIdleCallback) window.requestIdleCallback(warm, { timeout: 1400 });
-  else setTimeout(warm, 180);
-  let nudge = -10,
-    swap = -10,
-    direction = 1;
+  let nudge = -10;
   const r = rand(498);
   const motes = Array.from({ length: 94 }, (_, i) => ({
     x: r(-1.2, 1),
@@ -486,54 +490,30 @@ export function makeFetch(ctx) {
     }
     return false;
   }
-  function setTape(dir = 0) {
-    tape = videoLabel(ctx);
-    if (dir) {
-      swap = ctx.t;
-      direction = dir;
-    }
-  }
   function reset() {
-    nudge = swap = -10;
+    nudge = -10;
   }
   function resize() {
-    const { w, h, small } = ctx;
-    const k = small ? Math.min(w / 420, h / 830) : Math.min(w / 1440, h / 880);
-    const cx = w / 2,
-      cy = h / 2;
-    layout = {
-      cx,
-      cy,
-      k,
-      dx: cx + (small ? 37 : 347) * k,
-      dy: cy + (small ? 50 : 46) * k,
-      head: small ? 0.55 : 1.01,
-      cxTape: cx - (small ? 12 : 265) * k,
-      cyTape: cy + (small ? 254 : 194) * k,
-      tapeSize: small ? 0.505 : 0.88,
-      left: cx - (small ? 5 : 337) * k,
-      top: cy - (small ? 239 : 174) * k,
-    };
-    for (const key of ['dy', 'cyTape', 'top']) layout[key] += ctx.extraTop / ctx.unit;
-    const { dx, dy, head, cxTape, cyTape, tapeSize } = layout;
-    ctx.place(
-      'project',
-      cxTape - 330 * k * tapeSize,
-      cyTape - 167 * k * tapeSize,
-      660 * k * tapeSize,
-      335 * k * tapeSize,
-      -0.137
-    );
-    ctx.place('nose', dx - 155 * k * head, dy - 74 * k * head, 187 * k * head, 139 * k * head, 0.09);
+    const { w, small, ledge } = ctx;
+    const cx = w / 2;
+    // Scale the desk and the illustration together, with space for the
+    // controls on short windows. The mobile title sits above the ears.
+    const k = small
+      ? Math.min(w / 420, (ledge - 50) / 437)
+      : Math.min(w / 1440, (ledge - (ctx.compact ? 27 : 0)) / 466);
+    const dx = cx + (small ? 12 : 300) * k;
+    const dy = ledge - (small ? 101 : 188) * k;
+    const head = small ? 0.407 : 0.678;
+    layout = { cx, k, dx, dy, head, left: cx - (small ? 0 : 274) * k, top: ledge - (small ? 325 : 194) * k };
+    ctx.place('nose', dx - 156 * k * head, dy - 79 * k * head, 187 * k * head, 147 * k * head, 0.08);
   }
   function draw(t) {
-    const { w, h, small } = ctx,
+    const { w, h, small, ledge } = ctx,
       g = ctx.flat(),
-      { cx, cy, k, dx, dy, head, cxTape, cyTape, tapeSize, left, top } = layout;
+      { cx, k, dx, dy, head, left, top } = layout;
     const life = ctx.reduce ? 0 : t;
     const nt = ctx.reduce ? 10 : t - nudge;
-    const flipTime = ctx.reduce ? 1 : part(t - swap, 0, 0.54);
-    const turn = Math.sin(flipTime * Math.PI);
+
     const sneezeTitle = cue(nt, 0.02, 0.2) * (1 - cue(nt, 0.8, 1.08));
     const sneeze = ctx.reduce ? 0 : cue(nt, 0, 0.22) * (1 - cue(nt, 0.27, 0.55));
     const ka = cue(nt, 0.21, 0.31) * (1 - cue(nt, 0.3, 0.67));
@@ -541,25 +521,22 @@ export function makeFetch(ctx) {
     const take = cue(t, 1.73, 2.79),
       bite = cue(t, 2.32, 2.66) * (1 - cue(t, 3.1, 3.8));
     const burp = cue(t, 3.44, 3.77) * (1 - cue(t, 3.81, 4.27));
-    const excited = spring(t, 3.54, 4.48);
     const impact = cue(t, 1.41, 1.49) * (1 - cue(t, 1.49, 1.85));
     const chew = bite * (0.27 + 0.73 * Math.abs(Math.sin(11 * t))) + 0.5 * sneeze;
-    const leap = (1 - spring(t, 0.13, 1.42)) * (h * 0.62 + 410 * k * head);
-    const headX = dx + (small ? 6 : -38) * k * (1 - excited) + Math.sin(life * 2.21) * 4 * k;
+
+    const settle = spring(t, 3.7, 4.93);
+    const full = small ? Math.min(k, w / 420, h / 700) : Math.min(k, w / 1440, h / 845);
+    const zoom = mix((small ? 0.6 : 1.02) * full, head * k, settle);
+    const leap = (1 - spring(t, 0.13, 1.42)) * (h * 0.62 + 410 * zoom);
+    const headX = mix(cx + (small ? 29 : 320) * full, dx, settle) + Math.sin(life * 2.21) * 4 * k;
     const headY =
-      dy +
+      mix(h * (small ? 0.56 : 0.58), dy, settle) +
       leap +
-      ((small ? -4 : 18) * (1 - excited) -
-        impact * 13 +
-        Math.cos(life * 5.02) * 7 +
-        chew * 14 -
-        burp * 46 -
-        44 * sneeze +
-        ka * 57) *
-        head *
-        k;
-    const tilt = 0.075 * Math.cos(life * 1.82) + 0.061 * ctx.px + 0.11 * (1 - excited) - 0.23 * impact + 0.27 * ka;
-    const size = k * head * (1 + 0.082 * burp + 0.027 * chew);
+      (-impact * 13 + Math.cos(life * 5.02) * 7 + chew * 14 - burp * 46 - 44 * sneeze + ka * 57) * zoom;
+    const tilt =
+      0.058 * Math.cos(life * 1.82) + 0.045 * ctx.px + 0.067 + 0.08 * (1 - settle) - 0.23 * impact + 0.27 * ka;
+    const size = zoom * (1 + 0.082 * burp + 0.027 * chew);
+
     const X = headX - size * (55 * Math.cos(tilt) + 105 * Math.sin(tilt));
     const Y = headY + size * (105 * Math.cos(tilt) - 55 * Math.sin(tilt));
     const snagX = w * ctx.snag[0],
@@ -620,8 +597,10 @@ export function makeFetch(ctx) {
     }
     // The dog's ears lead the leap. His eyes then follow the tape, or your pointer.
     if (t > 0.12) {
-      const lookX = ctx.pointer ? (ctx.mx - headX) / size / 245 : -0.72 + tongue * 1.16 + 0.12 * Math.cos(t * 3);
-      const lookY = ctx.pointer ? (ctx.my - headY) / size / 214 : 0.38 - tongue * 1.31 + 0.1 * Math.sin(t * 2);
+      const lookX =
+        ctx.pointer && !ctx.reduce ? (ctx.mx - headX) / size / 245 : -0.72 + tongue * 1.16 + 0.12 * Math.cos(t * 3);
+      const lookY =
+        ctx.pointer && !ctx.reduce ? (ctx.my - headY) / size / 214 : 0.38 - tongue * 1.31 + 0.1 * Math.sin(t * 2);
       const nap = Math.max(chew, burp, ka, 1 - cue(Math.abs(((life + 1.6) % 3.6) - 1.8), 0.02, 0.115));
       const nose =
         1 +
@@ -631,9 +610,11 @@ export function makeFetch(ctx) {
       local(g, headX, headY, tilt, size);
       paintDog(g, life, {
         wag: burp,
+        fangs: ctx.fangs,
+        specs: ctx.specs,
         nap,
         pant: cue(t, 4.02, 4.6),
-        shock: impact + burp,
+        shock: impact + burp + 0.36 * ctx.hover,
         closed: chew,
         lookX,
         lookY,
@@ -685,7 +666,7 @@ export function makeFetch(ctx) {
     }
     if (t > 2.49 && t < 3.6) {
       const a = slam(t, 2.49, 2.96) * (1 - enter(t, 3.22, 3.59));
-      local(g, left, top + 62 * k, -0.14, a * (small ? 0.53 : 1) * k);
+      local(g, left, (small ? 0.244 : 0.46) * h, -0.14, a * (small ? 0.53 : 1) * k);
       burst(g, 0, -10, 271, 16, milk, 0.2, 0.55);
       word(g, 'GULP!', 447, 146, ink, 2, t, 1.13);
       g.restore();
@@ -710,7 +691,7 @@ export function makeFetch(ctx) {
       local(
         g,
         left,
-        top + (nt < 1.15 ? -47 : 59) * k,
+        nt < 1.15 ? top : (small ? 0.24 : 0.44) * h,
         -0.18,
         (nt < 1.15 ? sneezeTitle : a) * (small ? 0.6 : 1) * k
       );
@@ -718,107 +699,112 @@ export function makeFetch(ctx) {
       word(g, nt < 1.15 ? 'ACHOO!' : 'BURP!', 510, 174, blue, 2, t, 5);
       g.restore();
     }
-    if (t > 4.08) {
-      const scale = small ? 0.54 : 1;
-      local(g, left, top, -0.078 + 0.019 * ctx.px, scale * k * (1 - 0.92 * sneezeTitle));
-      g.globalAlpha *= 1 - sneezeTitle;
-      for (const [offset, col] of [
-        [7, milk],
-        [0, ink],
-      ]) {
-        local(g, (small ? -49 : -33) + offset, offset - 94);
-        word(g, 'CREATIVE', small ? 588 : 552, 160, col, t - 4.08, t, (ka + ctx.hover * 0.3) * 5);
-        g.restore();
-        local(g, offset, offset + 70);
-        word(g, 'EXPLORATIONS', small ? 705 : 622, 139, col, t - 4.29, t, (ka + ctx.hover * 0.37) * 5);
-        g.restore();
-      }
-      burst(g, small ? 303 : 298, -125, 55 * slam(t, 4.79, 5.35), 8, blue, life * 0.41, 0.35);
-      g.restore();
-    }
-    if (t > 3.68) {
-      const u = clamp((t - 3.68) / 0.935);
-      const spin = cue(t, 3.68, 4.62);
-      const bounce =
-        Math.abs(Math.sin((t - 4.615) * 12)) * Math.exp(-6 * Math.max(0, t - 4.615)) * (t >= 4.615 ? 1 : 0);
-      const flip = part(nt, 0.25, 1.07);
-      const z = (0.045 + 0.955 * out(t, 3.68, 4.62)) * tapeSize * k * (1 + 0.069 * ctx.hover) * (1 - 0.17 * turn);
-      const x =
-        mix(X, cxTape, out(t, 3.68, 4.62)) +
-        k * Math.sin(flip * Math.PI) * 48 -
-        direction * (1 - out(flipTime, 0, 1)) * k * 440 * head;
-      const y =
-        mix(Y, cyTape, u) -
-        Math.sin(Math.PI * u) * 186 * k * head -
-        78 * bounce * k -
-        ctx.hover * 20 * k -
-        Math.sin(flip * Math.PI) * 73 * k * head -
-        145 * turn * k * head;
-      const angle =
-        -0.138 +
-        (1 - spin) * 6.1 +
-        ctx.hover * 0.086 +
-        Math.sin(life * 2.04) * 0.013 +
-        flip * tau +
-        turn * direction * 0.48;
-      local(g, x, y, angle, z);
-      g.globalAlpha *= cue(flipTime, 0, 0.15);
-      box(g, -304, -147 + 12 * ctx.hover, 637, 342, 22, pup);
-      tape ||= videoLabel(ctx);
-      g.drawImage(tape, -340, -185, 680, 390);
-      if (u > 0.98) {
-        for (const [d, y, v] of [
-          [266, -149, 29],
-          [247, -149, 66],
-          [-245, -147, 34],
-        ]) {
-          const len = v + 7 * Math.cos(life * 4 + d);
-          line(g, [d, y, d + 1, y + len], '#a7e7f5', 11);
-          oval(g, d, y + len, 7, 9, '#a7e7f5');
-        }
-      }
-      g.restore();
-    }
-    if (t > 4.9) {
+    if (t > 4.05) {
       g.save();
-      g.globalAlpha = cue(t, 4.92, 5.36) * (1 - sneezeTitle);
-      local(g, headX - size * 255, headY - size * 79, -0.16, size);
-      const arrow = 'M-12 4 C-43 26 -14 67 58 72 M34 55 L63 72 L39 82';
-      path(g, arrow, null, milk, 12);
-      path(g, arrow, null, blue, 5.2);
-      g.font = 'bold 39px "Bradley Hand","Comic Sans MS",cursive';
-      g.textAlign = 'center';
-      g.lineWidth = 9;
-      g.strokeStyle = milk;
-      g.strokeText('Boop!', 4, -11);
-      g.fillStyle = blue;
-      g.fillText('Boop!', 4, -11);
+      g.globalAlpha = 1 - sneezeTitle;
+      const s = small ? 0.534 : 1.035;
+      marquee(
+        g,
+        left,
+        top,
+        s * k * (1 - 0.78 * sneezeTitle),
+        -0.07 + 0.009 * ctx.px,
+        t,
+        life,
+        ka * 5 + ctx.hover * 0.7
+      );
+      g.globalAlpha *= cue(t, 4.4, 4.97);
+      if (!small) {
+        glint(g, cx - 603 * k, ledge - 101 * k, (0.73 + 0.09 * Math.cos(life * 2.9)) * k, milk);
+        if (ctx.fangs < 0.01) glint(g, cx + 77 * k, ledge - 327 * k, 0.86 * k, milk);
+        dashes(g, dx + 171 * k, dy - 161 * k, 0.62 * k, pup, 1.4);
+      }
+      if (ctx.fangs < 0.01) glint(g, dx + (small ? 151 : 300) * k, dy + 8 * k, (small ? 0.59 : 0.92) * k, milk);
+      g.restore();
+    }
+    if (t > 4.72) {
+      g.save();
+      g.globalAlpha = cue(t, 4.75, 5.26) * (1 - sneezeTitle);
+      if (small) {
+        local(g, dx, dy, 0, k);
+        scrawl(g, 'Boop!', -153, 33, 17, blue, -0.21, 5.8);
+        path(g, 'M-158 51Q-120 86 -64 29M-83 29L-62 27L-68 48', null, blue, 3.6);
+      } else {
+        local(g, dx, dy, 0, k);
+        scrawl(g, 'Boop!', 208, 69, 23, blue, 0.19, 5.65);
+        path(g, 'M193 96Q128 133 8 36M17 64L6 33L38 34', null, blue, 5);
+      }
       g.restore();
       g.restore();
+    }
+    // A painted counter covers the bottom of the puppet. His paws land
+    // just after the edge comes to rest, independently of the links.
+    if (t > 3.76) {
+      const edge = mix(h + 100, ledge, spring(t, 3.76, 4.69));
+      local(g, cx, edge, 0, k);
+      const half = w / (2 * k) + 25;
+      path(
+        g,
+        new Path2D(`M${-half} 2 L-700 2 Q-232 -7 33 2 Q397 10 697 -7 L${half} -7 V${h / k + 120} H${-half}Z`),
+        blue,
+        ink,
+        small ? 5 : 7
+      );
+      path(
+        g,
+        new Path2D(`M${-half} 14 L-700 14 Q-232 5 33 14 Q397 22 697 5 L${half} 5`),
+        null,
+        '#77c0ff',
+        small ? 3.5 : 4
+      );
+      g.restore();
+      for (const dir of [-1, 1]) {
+        const lift = slam(t, dir < 0 ? 4.03 : 4.16, dir < 0 ? 4.74 : 4.94);
+        const y =
+          edge +
+          ((dir < 0 ? 0 : -5) - 83 * (1 - lift) - 19 * ka - ctx.hover * 13 + 2 * Math.cos(life * 5 + dir)) * k;
+        const x = dx + dir * (small ? 111 : 195) * k;
+        const s = (small ? 0.47 : 0.81) * k * lift;
+        if (s > 0) paw(g, x, y, s, dir * 0.105 + 0.046 * Math.sin(life * 2 + dir));
+      }
     }
     if (t < 2.65 || ctx.grain.style.opacity !== '0.72') ctx.grain.style.opacity = String(cue(t, 1.79, 2.6) * 0.72);
+    if (t >= 3.8) ctx.deal(X, Y);
   }
-  return { length: duration, draw, resize, reset, boop, setTape };
+  return { length: duration, draw, resize, reset, boop };
 }
 
 // The canvas paints the illustration. Real links and buttons above it handle
 // touch, mouse, focus, keyboard controls and opening a tape in a new tab.
-export function mountDog({ section, project, image, index, origin, mix, events, pauseSource }) {
+export function mountDog({ section, origin, mix, events, pauseSource }) {
   const canvas = section.querySelector('canvas');
   const art = canvas.getContext('2d');
   if (!art || !art.roundRect) return null;
   const tape = section.querySelector('.tape'),
     nose = section.querySelector('.nose');
-  const controls = { project: tape, nose };
+  const controls = new Map([['nose', nose]]);
+  const hero = section.querySelector('.sunshine');
+  const rentals = [...section.querySelectorAll('.rental')];
+  for (const rental of rentals) controls.set(rental.dataset.slug, rental);
+  let dealt = false;
   const skip = section.querySelector('.skip');
   const replay = section.querySelector('.replay');
   const reaction = section.querySelector('.quip');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const multi = section.querySelector('.navigator');
   const ctx = {
-    project,
-    index,
-    image,
+    fangs: 0,
+    specs: 0,
+    deal(x, y) {
+      if (dealt || arrived) return;
+      dealt = true;
+      // Measure final positions only once, before applying entrance transforms.
+      for (const item of rentals.slice(0, 6)) {
+        const box = item.getBoundingClientRect();
+        item.style.setProperty('--toss-x', Math.round(x - box.x - box.width / 2) + 'px');
+        item.style.setProperty('--toss-y', Math.round(y - box.y - box.height / 2) + 'px');
+      }
+      section.classList.add('dealing');
+    },
     grain: section.querySelector('.print'),
     snag: [0.91, 0.04],
     crumbs: [],
@@ -831,12 +817,11 @@ export function mountDog({ section, project, image, index, origin, mix, events, 
     t: 0,
     reduce: motion.matches,
     place(name, x, y, w, h, a) {
-      const s = this.unit;
-      Object.assign(controls[name].style, {
-        left: x * s + 'px',
-        top: y * s + 'px',
-        width: w * s + 'px',
-        height: h * s + 'px',
+      Object.assign(controls.get(name).style, {
+        left: x + 'px',
+        top: y + 'px',
+        width: w + 'px',
+        height: h + 'px',
         transform: 'rotate(' + a + 'rad)',
       });
     },
@@ -860,19 +845,17 @@ export function mountDog({ section, project, image, index, origin, mix, events, 
   const now = () => performance.now();
   const gone = () => events.signal.aborted;
   function measure() {
-    const width = section.clientWidth,
-      height = section.clientHeight;
+    const width = canvas.clientWidth,
+      height = canvas.clientHeight;
     if (!width || !height) return;
-    const small = (ctx.small = width / height < 0.9);
-    const bottom = multi ? Math.min(70, height * 0.105) : 0;
-    const reserved = small ? Math.max(0, 68 - height * 0.078) : 0;
-    const wh = height - bottom - reserved;
-    const unit = (ctx.unit = small ? Math.min(width / 420, wh / 820) : Math.min(width / 1440, wh / 870));
-    const ratio = Math.min(2, devicePixelRatio, Math.sqrt(2460000 / (width * height)));
-    ctx.w = width / unit;
-    ctx.h = wh / unit;
-    ctx.d = unit * ratio;
-    ctx.extraTop = reserved;
+    const style = getComputedStyle(hero);
+    ctx.small = style.getPropertyValue('--stacked').trim() === '1';
+    ctx.compact = style.getPropertyValue('--compact').trim() === '1';
+    ctx.ledge = hero.offsetHeight;
+    const ratio = Math.min(2, devicePixelRatio, Math.sqrt(2980000 / (width * height)));
+    ctx.w = width;
+    ctx.h = height;
+    ctx.d = ratio;
     const cw = Math.ceil(width * ratio),
       ch = Math.ceil(height * ratio);
     if (canvas.width !== cw || canvas.height !== ch) {
@@ -880,7 +863,6 @@ export function mountDog({ section, project, image, index, origin, mix, events, 
       canvas.height = ch;
     }
     scene.resize();
-    ctx.h = height / unit;
     if (!ctx.pointer) {
       ctx.mx = ctx.w * 0.5;
       ctx.my = ctx.h * 0.5;
@@ -906,7 +888,8 @@ export function mountDog({ section, project, image, index, origin, mix, events, 
     ctx.live = false;
     ctx.reduce = motion.matches;
     section.classList.add('fetch-ready');
-    section.classList.remove('taking');
+    section.classList.remove('taking', 'dealing');
+    section.querySelector('.rack').inert = false;
     pauseSource();
     if (silent) mix.stop();
     if (restore) tape.focus({ preventScroll: true });
@@ -919,7 +902,11 @@ export function mountDog({ section, project, image, index, origin, mix, events, 
     const follow = ctx.pointer && arrived && !ctx.reduce;
     const smooth = 1 - Math.exp(-14 * elapsed);
     ctx.px += ((follow ? (2 * ctx.mx) / ctx.w - 1 : 0) - ctx.px) * smooth;
-    ctx.hover += ((ctx.over === 'project' && !ctx.reduce ? 1 : 0) - ctx.hover) * smooth;
+    const target = arrived ? ctx.over : '';
+    const damp = ctx.reduce ? 1 : smooth;
+    ctx.hover += ((target && target !== 'nose' ? 1 : 0) - ctx.hover) * damp;
+    ctx.fangs += ((target === 'castle-ravenloft' ? 1 : 0) - ctx.fangs) * damp;
+    ctx.specs += ((target === 'lost-and-found' ? 1 : 0) - ctx.specs) * damp;
     scene.draw(t);
   }
   function tick(time) {
@@ -947,6 +934,10 @@ export function mountDog({ section, project, image, index, origin, mix, events, 
   }
   function startShow(live = false) {
     scene.reset();
+    dealt = false;
+    section.scrollTop = 0;
+    section.querySelector('.rack').inert = true;
+    ctx.specs = ctx.fangs = 0;
     ctx.reduce = false;
     ctx.live = live;
     ctx.over = '';
@@ -1016,13 +1007,15 @@ export function mountDog({ section, project, image, index, origin, mix, events, 
     recover = setTimeout(() => (reaction.textContent = ''), 1150);
     wake();
   };
-  for (const [name, el] of Object.entries(controls)) {
-    el.onpointerenter = el.onfocus = () => {
+  for (const [name, el] of controls) {
+    el.onpointerenter = el.onfocusin = () => {
       ctx.over = name;
+      if (motion.matches) draw(ctx.t);
       lastInput = now();
     };
-    el.onpointerleave = el.onblur = () => {
+    el.onpointerleave = el.onfocusout = () => {
       if (ctx.over === name) ctx.over = '';
+      if (motion.matches) draw(ctx.t);
       lastInput = now();
     };
   }
@@ -1031,8 +1024,8 @@ export function mountDog({ section, project, image, index, origin, mix, events, 
     (e) => {
       if (motion.matches || !arrived || e.pointerType === 'touch') return;
       ctx.pointer = true;
-      ctx.mx = e.clientX / ctx.unit;
-      ctx.my = e.clientY / ctx.unit;
+      ctx.mx = e.clientX;
+      ctx.my = e.clientY + section.scrollTop;
       lastInput = now();
     },
     events
@@ -1064,6 +1057,7 @@ export function mountDog({ section, project, image, index, origin, mix, events, 
     if (!paused) draw(ctx.t);
   });
   observer.observe(section);
+  observer.observe(hero);
   events.signal.addEventListener('abort', () => {
     observer.disconnect();
     clearTimeout(recover);
@@ -1081,12 +1075,6 @@ export function mountDog({ section, project, image, index, origin, mix, events, 
         wake();
       }
     },
-    setTape(project, image, index, dir) {
-      Object.assign(ctx, { project, image, index });
-      scene.setTape(dir);
-      lastInput = now();
-      draw(ctx.t);
-    },
     get playing() {
       return !arrived;
     },
@@ -1099,10 +1087,66 @@ export function mountDog({ section, project, image, index, origin, mix, events, 
         mix.stop();
         cancelAnimationFrame(frame);
       } else {
+        measure();
+        draw(ctx.t);
         if (!arrived) mix.start(ctx.t);
         wake();
       }
     },
     skip: skipShow,
+  };
+}
+
+// The print at the end of a story doubles as a tiny loop. Leave it still
+// unless that part of the page is in view.
+export function mountCameo(canvas, slug) {
+  const g = canvas?.getContext('2d');
+  if (!g) return;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const cast = { fangs: slug === 'castle-ravenloft' ? 1 : 0, specs: slug === 'lost-and-found' ? 1 : 0 };
+  let raf,
+    last = -100,
+    active = false;
+  function draw(time) {
+    if (time - last > 50) {
+      last = time;
+      const t = motion.matches ? 0.5 : time * 0.001;
+      g.clearRect(0, 0, 650, 468);
+      g.lineJoin = g.lineCap = 'round';
+      local(g, 330, 277 + Math.cos(t * 3) * 5, 0.14 + 0.05 * Math.sin(3 * t), 0.71);
+      paintDog(g, t, {
+        ...cast,
+        wag: 0.3,
+        nap: clamp(1 - Math.abs((t % 3.9) - 2.2) * 11),
+        pant: 1,
+        shock: 0,
+        closed: 0,
+        lookX: 0.95,
+        lookY: -0.45,
+        nose: 1,
+        tilt: 0.06,
+        chew: 0,
+      });
+      g.restore();
+      dashes(g, 546, 120, 0.7, pup, 1.3);
+      glint(g, 71, 283, 0.72, blue);
+    }
+    if (!motion.matches && active) raf = requestAnimationFrame(draw);
+  }
+  function sync() {
+    cancelAnimationFrame(raf);
+    last = -100;
+    if (active) draw(performance.now());
+  }
+  const observer = new IntersectionObserver((entries) => {
+    active = entries[0].isIntersecting;
+    sync();
+  });
+  observer.observe(canvas);
+  motion.addEventListener('change', sync);
+  return () => {
+    observer.disconnect();
+    motion.removeEventListener('change', sync);
+    cancelAnimationFrame(raf);
   };
 }

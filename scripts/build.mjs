@@ -2,7 +2,7 @@
 // Pages ship fully rendered (fast, readable without JavaScript, right link previews); in the
 // browser site.js re-renders a page if its CMS JSON changed after this build.
 // Run: ./build.sh  (or: node scripts/build.mjs)
-import { renderCollection } from '../explorations.mjs';
+import { renderCollection, notesURL } from '../explorations.mjs';
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -32,8 +32,9 @@ const dupes = JSON.parse(execFileSync('python3', [join(ROOT, 'scripts/dupes.py')
 const CSS = `/site.css?v=${ver('site.css')}`;
 const JS = `/site.js?v=${ver('site.js')}`;
 const collection = json('content/explorations.json');
-const edition = ['explorations.mjs', 'fetch.mjs', 'explorations.css'].map(ver).join('');
-const client = `<script src="${JS}" data-explorations="/explorations.mjs?v=${edition}" defer></script>`;
+const edition = ['explorations.mjs', 'fetch.mjs', 'tape-art.mjs', 'explorations.css'].map(ver).join('');
+const builtTapes = collection.projects.map(p => p.slug).join(' ');
+const client = `<script src="${JS}" data-explorations="/explorations.mjs?v=${edition}" data-tapes="${esc(builtTapes)}" defer></script>`;
 const HOME_TITLE = 'Justin Restaino — Creative Director, Brand + Technology';
 const HOME_DESC = [home.intro?.lead, home.intro?.sub].filter(Boolean).join(' ') || HOME_TITLE;
 const DEFAULT_OG = `${SITE}/media/og-image.jpg`;
@@ -138,20 +139,29 @@ out('index.html', page({
   data: { key: Site.fp(Site.homeKey({ work, home })) },
 }));
 
-// Explorations is also an independent destination for bookmarks and shared links.
-const explorationMeta = head({
-  title: 'Creative Explorations — Justin Restaino', desc: collection.intro, path: '/explorations/',
-  image: `${SITE}/media/explorations/fetch/creative-explorations.jpg`,
-  extra: `\n<meta property="og:image:alt" content="A red dog with a JR tag beside the hand-lettered Creative Explorations title." />\n<link rel="stylesheet" href="/explorations.css?v=${edition}" />`,
-});
-out('explorations/index.html', `${explorationMeta}
+// Each tape has a real, shareable page, separate from its game or film.
+// Only the notes subdirectory is used for generated project pages.
+function explorationPage(index = -1) {
+  const p = collection.projects[index];
+  const path = p ? notesURL(p) : '/explorations/';
+  const label = 'Creative Explorations — Justin Restaino';
+  const meta = head({
+    title: p ? `${p.title} — ${label}` : label, desc: p?.description || collection.intro, path,
+    image: p ? ogImage({ hero: { type: 'image', src: p.cover } }) : `${SITE}/media/explorations/fetch/creative-explorations.jpg`,
+    extra: `\n<meta property="og:image:alt" content="${p ? esc(p.title) : 'A red dog beside the hand-lettered Creative Explorations title.'}" />\n<link rel="stylesheet" href="/explorations.css?v=${edition}" />`,
+  });
+  out(path.slice(1) + 'index.html', `${meta}
 <body class="page-explorations">
-<main>${renderCollection(collection, esc)}</main>
+<main>${renderCollection(collection, esc, index)}</main>
 <script id="exploration-data" type="application/json">${JSON.stringify(collection).replace(/</g, '\\u003c')}</script>
 ${client}
 </body>
 </html>
 `);
+}
+explorationPage();
+collection.projects.forEach((_, index) => explorationPage(index));
+
 
 // Case studies — every case file, listed or not, so old links keep working.
 for (const [slug, c] of Object.entries(cases)) {

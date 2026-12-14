@@ -24,7 +24,10 @@ content:
           - { name: category, label: "Type of experiment", type: string, required: true }
           - { name: year, label: Year, type: string, required: true }
           - { name: cover, label: "Tape cover", type: image, required: true }
-          - { name: description, label: Description, type: text, required: true }
+          - { name: description, label: "What did you make?", type: text, required: true }
+          - { name: how, label: "How did you make it?", type: text, required: true }
+          - { name: result, label: "What was the result?", type: text, required: true }
+          - { name: filmLength, label: "Film length, e.g. 3:50 (optional)", type: string }
           - { name: game, label: "Playable game path (optional)", type: string, description: "Use a local path such as /explorations/castle-ravenloft/ including the final slash." }
           - { name: download, label: "Game size, e.g. 280 MB (optional)", type: string }
           - { name: film, label: "Film (optional)", type: file }

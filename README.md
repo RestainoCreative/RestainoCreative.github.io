@@ -8,7 +8,8 @@ Live: https://justinrestaino.com/
 - `/` — home: showreel, numbers, intro, selected work grid, clients
 - `/project/<slug>/` — case studies (one per `content/projects/*.json`)
 - `/about/` — bio, what I do, experience, awards
-- `/explorations/` — Creative Explorations, with a direct link for each project
+- `/explorations/` — Creative Explorations, the video store and tape collection
+- `/explorations/notes/<slug>/` — the project story, playback and gallery
 - `/work`, `/work.html`, `/project.html?p=` — redirect to the work grid or the case page
 
 ## How it works
@@ -20,11 +21,16 @@ Live: https://justinrestaino.com/
 - Styles: `site.css`.
 
 ## Add a Creative Exploration
-In Pages CMS, open **Creative Explorations** and add an item to **Experiments**. The first item appears by default. Use a short, unique link name such as `castle-ravenloft` for the share link `/explorations/#castle-ravenloft`. Choose a wide image with the subject near the center for the tape label. Film, music, external links and gallery images are optional. The list lives in `content/explorations.json`, independent of Selected Work.
+Open **Creative Explorations** in Pages CMS and add an item to **Experiments**. Use a short, unique link name in lowercase with hyphens. The list order sets the order on the counter, the tape numbers and the next project. A wide photo with the subject near the center works best. The same cover appears on the phone layout.
 
-The second project enables arrows, swiping on the tape and keyboard navigation. For an interactive release, add the game files under `/explorations/<name>/`, enter that path in **Playable game path**, and include the expected initial transfer in **Game size**. The tape launches the game. Its film and images stay under **Film & gallery**. A film tape starts playback immediately. Choose **Film & gallery** to read about the project or browse stills. Other tapes open the project details.
+Write one short paragraph for each of **What**, **How** and **Result**. The three answers live in `description`, `how` and `result` in `content/explorations.json`. Film, duration, music, external links and gallery images are optional. For a web game, put its files under `/explorations/<name>/`. Fill in **Playable game path** with that local path and **Game size** with the initial transfer size.
 
-The portfolio loads `explorations.mjs` on demand. It handles navigation, opt-in sound and the gallery. `fetch.mjs` draws the dog and VHS tape using Canvas 2D. The styles live in `explorations.css`. Direct links and reduced motion open on the finished poster. Without canvas the same links work as a plain page.
+Selecting a tape opens its notes. The separate buttons play a game or film directly. On the shelf, use the left and right arrow keys to choose a tape and Enter to open it. On a notes page, the arrows browse the photos. Escape closes the current viewer or returns to the shelf.
+
+Run `./build.sh` and commit the generated pages to give each tape its own address, such as `/explorations/notes/castle-ravenloft/`, and link preview. Between builds, new CMS entries use `/explorations/#<name>`. Old links in this format still work. A regular build leaves `/explorations/castle-ravenloft/` and its game assets alone.
+
+The main portfolio loads `explorations.mjs` on demand. It handles navigation, audio, films and galleries. `fetch.mjs` draws the dog. `tape-art.mjs` supplies the lettering and illustrations, and `explorations.css` lays out the tapes and notes. Direct links and reduced motion skip the entrance. Visitors can still use ordinary links and play the media without JavaScript.
+
 
 ### Updating Castle Ravenloft
 The playable site lives at `/explorations/castle-ravenloft/`. Regular portfolio builds keep the compiled game intact. To update it from an existing Ravenloft v3 checkout with dependencies installed and a matching `dist` build, run these commands from the portfolio root with Node 22, ffmpeg and cwebp available.
