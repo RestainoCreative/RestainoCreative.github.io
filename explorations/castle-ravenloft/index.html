@@ -11,7 +11,15 @@
   <meta property="og:title" content="Play Castle Ravenloft — Justin Restaino">
   <link rel="preload" as="image" href="./assets/gate.jpg">
   <link rel="stylesheet" href="/explorations/ravenloft-phone.css">
-  <script type="module" crossorigin src="./assets/index-NpbVlMWz.js"></script>
+  <script type="module">
+    function mobileVisitor() {
+      return matchMedia('(pointer: coarse) and (hover: none)').matches ||
+        /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    }
+    if (mobileVisitor()) location.replace('/explorations/#castle-ravenloft');
+    else import("./assets/index-NpbVlMWz.js");
+  </script>
   <link rel="stylesheet" crossorigin href="./assets/index-D0GvTQLH.css">
 </head>
 <body data-mode="loading">

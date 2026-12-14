@@ -164,6 +164,12 @@ test('Ravenloft labels the phone controls while leaving other games and films al
   const notes = renderCollection({ projects: [game] }, Site.esc, 0);
   assert.match(notes, /class="file-size"><strong class="ravenloft-phone" hidden>Computer only<\/strong>/);
   assert.match(notes, /class="ravenloft-desktop">Plays in your browser<\/span> · 280 MB/);
+  const phone = { ...game, computerOnly: true };
+  const mobileNotes = renderCollection({ projects: [phone] }, Site.esc, 0);
+  assert.doesNotMatch(mobileNotes, /class="game-link/);
+  assert.match(mobileNotes, /class="quick-film ticket"/);
+  assert.match(mobileNotes, /Game available on <strong>computer only/);
+  assert.match(mobileNotes, /class="ticket watch"/);
   const other = { ...game, slug: 'other-game', game: '/explorations/other-game/' };
   assert.doesNotMatch(renderCollection({ projects: [other] }, Site.esc, 0), /ravenloft-phone|Computer only/);
   assert.doesNotMatch(collection(data.projects.filter((p) => !p.game)), /ravenloft-phone|Computer only/);
@@ -202,7 +208,9 @@ test('the web edition includes the game, all castle chunks and media credits', (
     assert.match(doc, /class="ravenloft-phone" role="note".+Computer only/);
     assert.match(doc, /id="start".+Begin hunt/);
     assert.match(doc, /href="\/explorations\/"/);
-    const assets = [...doc.matchAll(/(?:src|href)="(\.\/assets\/index-[^"]+)"/g)].map((m) => file(m[1]));
+    assert.match(doc, /if \(mobileVisitor\(\)\) location.replace\('\/explorations\/#castle-ravenloft'\);/);
+    assert.doesNotMatch(doc, /id="touch-nav"|<script[^>]*src=/);
+    const assets = [...doc.matchAll(/(?:import\(|href=)"(\.\/assets\/index-[^"]+)"/g)].map((m) => file(m[1]));
     assert.equal(assets.length, 2);
     assert.ok(assets.every((a) => statSync(a).size > 0));
     const app = readFileSync(

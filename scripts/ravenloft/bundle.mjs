@@ -152,7 +152,7 @@ await build({
 });
 finish(out);
 const document = read(join(out, 'index.html'));
-const script = read(join(out, document.match(/src="(\.\/assets\/index-.*?\.js)"/)[1]));
+const script = read(join(out, document.match(/import\("(\.\/assets\/index-.*?\.js)"/)[1]));
 for (const file of old)
   if (!script.includes(file) && !document.includes(file)) unlinkSync(join(out, 'assets', file));
 console.log('Game mounted at /explorations/castle-ravenloft/.', document.match(/index-[\w-]{8}\.(?:js|css)/g));

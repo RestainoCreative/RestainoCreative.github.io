@@ -54,7 +54,7 @@ function arrows() {
 const isRavenloft = (p) => gamePath(p) === '/explorations/castle-ravenloft/';
 function gameLink(p, esc, shelf = false) {
   const game = gamePath(p);
-  if (!game) return '';
+  if (!game || p.computerOnly) return '';
   const note = shelf && isRavenloft(p) ? '<small class="ravenloft-phone" hidden>Computer only</small>' : '';
   return `<a href="${esc(game)}" class="game-link ticket">${icon('controller')}<span>Play game<span class="audible"> — ${esc(p.title)}${p.download ? ' (' + esc(p.download) + ')' : ''}</span>${note}</span></a>`;
 }
@@ -70,6 +70,8 @@ function projectLink(p, esc) {
     : '';
 }
 function quickAction(p, esc) {
+  if (p.computerOnly && p.film)
+    return `<a href="${notesLink(p)}" class="quick-film ticket">${icon('play')}<span>Watch film<small>Game on computer only</small></span></a>`;
   return (
     gameLink(p, esc, true) ||
     projectLink(p, esc) ||
@@ -240,7 +242,7 @@ function renderProject(projects, index, esc) {
         ${projectLink(p, esc)}
         ${p.film ? `<button class="ticket watch" type="button">${icon('play')}Watch film${p.filmLength ? `<small>${esc(p.filmLength)}</small>` : ''}</button>` : ''}
        </div>
-       ${play && (p.download || isRavenloft(p)) ? gameSize(p, esc) : ''}
+       ${p.computerOnly ? '<div class="file-size">Game available on <strong>computer only</strong>.</div>' : play && (p.download || isRavenloft(p)) ? gameSize(p, esc) : ''}
      </div>
      <div class="photo-wrap">${displayPhoto(p, esc)}${fleck('rays')}${shine('twinkle')}</div>
    </div>
@@ -531,6 +533,13 @@ function effects(section) {
   };
 }
 
+// Keep the film and gallery available without offering the desktop game on phones.
+export function mobileVisitor() {
+  return matchMedia('(pointer: coarse) and (hover: none)').matches ||
+    /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
+
 // Punch through the label at the exact spot of the selected tape. The two
 // paper layers lead the new jacket. Playback never waits for the reveal.
 function popLabel(article, box) {
@@ -578,10 +587,16 @@ export async function prepare(esc, baked) {
   const artwork = import('./fetch.mjs' + edition).catch(() => null);
   const direct = !!baked;
   const [data] = await Promise.all([getCollection(baked), loadStyles()]);
+  const mobile = mobileVisitor();
   const built = document.querySelector('script[data-tapes]')?.dataset.tapes.split(' ');
   const projects = data.projects
     .filter((p) => p.slug && p.cover && p.title)
-    .map((p) => ({ ...p, game: gamePath(p), pendingBuild: built && !built.includes(p.slug) }));
+    .map((p) => ({
+      ...p,
+      game: gamePath(p),
+      computerOnly: mobile && isRavenloft(p),
+      pendingBuild: built && !built.includes(p.slug),
+    }));
   const paths = projects.map(notesURL);
   const projectIndex = () =>
     location.pathname === base
@@ -619,7 +634,7 @@ export async function prepare(esc, baked) {
       holder.setAttribute('aria-label', 'Creative Explorations');
       document.body.append(holder);
     }
-    if (!direct || JSON.stringify(data) !== JSON.stringify(baked))
+    if (!direct || mobile || JSON.stringify(data) !== JSON.stringify(baked))
       holder.innerHTML = renderCollection({ ...data, projects }, esc, projectIndex());
     const root = holder.querySelector('.universe');
     const section = root.querySelector('.fetch');

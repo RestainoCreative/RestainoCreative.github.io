@@ -73,6 +73,7 @@ dialog.gateway::backdrop { background:transparent; }
   transition:transform .17s, box-shadow .17s, background .2s;
 }
 .universe .ticket .glyph { width:1.1em; height:1.1em; }
+.universe .quick-film small { display:block; margin-top:.16em; font:500 max(9px,.68em)/1.05 var(--sans); letter-spacing:-.02em; }
 .universe .game-link .glyph { width:1.37em; height:1.37em; }
 .universe .ticket:hover { transform:translateY(-3px) rotate(2deg); box-shadow:.2em .28em 0 var(--ink); background:var(--cream); }
 .universe .ticket:active { transform:translate(2px,3px); box-shadow:0 0; }
