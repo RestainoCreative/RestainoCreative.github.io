@@ -38,8 +38,6 @@ node scripts/ravenloft/bundle.mjs "$GAME_ROOT"
 
 The first step checks the re-encoded 3D data against every original vertex. The second prepares web textures, lighting and notices. The last bundles the game with the streaming loader, progress display and links back to the collection. When replacing the castle mesh, retire any old `hall-*.bin` files absent from `assets/scene/halls.json`. Check the site size before publishing.
 
-Use the mobile-enabled Ravenloft checkout for the final step. Run `npm run build` in that checkout first. The portfolio uses the same castle files for both screen sizes. The decoding worker simplifies each section on phones using the shared phone mesh routine. The bundle step copies the smaller window and surface maps and their visibility data. Leave the large offline mobile castle file in the source project.
-
 ## Build + preview
 ```bash
 ./build.sh                       # runs the tests, then writes all pages

@@ -388,13 +388,21 @@ function effects(section) {
   };
 }
 
+// Keep the film and gallery available without offering the desktop game on phones.
+export function mobileVisitor() {
+  return matchMedia('(pointer: coarse) and (hover: none)').matches ||
+    /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
+
 export async function prepare(esc, baked) {
   const artwork = import('./fetch.mjs' + edition).catch(() => null);
   const direct = !!baked;
   const [data] = await Promise.all([getCollection(baked), loadStyles()]);
+  const mobile = mobileVisitor();
   const projects = data.projects
     .filter((p) => p.slug && p.cover && p.title)
-    .map((p) => ({ ...p, game: gamePath(p) }));
+    .map((p) => ({ ...p, game: mobile && p.slug === 'castle-ravenloft' ? '' : gamePath(p) }));
   const markup = renderCollection({ ...data, projects }, esc);
   if (!projects.length)
     return () => {
@@ -467,7 +475,7 @@ export async function prepare(esc, baked) {
       const number = section.querySelector('.position');
       if (number) number.textContent = pad(index + 1) + ' / ' + pad(projects.length);
     };
-    if (index) update(projects[index]);
+    if (index || mobile) update(projects[index]);
     try {
       show = drawing?.mountDog({
         section,
