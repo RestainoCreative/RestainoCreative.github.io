@@ -34,7 +34,7 @@ const JS = `/site.js?v=${ver('site.js')}`;
 const collection = json('content/explorations.json');
 const edition = ['explorations.mjs', 'fetch.mjs', 'tape-art.mjs', 'explorations.css'].map(ver).join('');
 const builtTapes = collection.projects.map(p => p.slug).join(' ');
-const client = `<script src="${JS}" data-explorations="/explorations.mjs?v=${edition}" data-tapes="${esc(builtTapes)}" defer></script>`;
+const client = `<script src="${JS}" data-explorations="/explorations.mjs?v=${edition}" data-tapes="${esc(builtTapes)}" data-showreel="${esc(home.hero?.video || '')}" defer></script>`;
 const HOME_TITLE = 'Justin Restaino — Creative Director, Brand + Technology';
 const HOME_DESC = [home.intro?.lead, home.intro?.sub].filter(Boolean).join(' ') || HOME_TITLE;
 const DEFAULT_OG = `${SITE}/media/og-image.jpg`;
@@ -152,7 +152,7 @@ function explorationPage(index = -1) {
   });
   out(path.slice(1) + 'index.html', `${meta}
 <body class="page-explorations">
-<main>${renderCollection(collection, esc, index)}</main>
+<main>${renderCollection(collection, esc, index, home.hero?.video)}</main>
 <script id="exploration-data" type="application/json">${JSON.stringify(collection).replace(/</g, '\\u003c')}</script>
 ${client}
 </body>

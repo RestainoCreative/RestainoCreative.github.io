@@ -250,3 +250,17 @@ test('Slyde links to the studio from the shelf and plays the launch film in the 
   assert.match(notes, /class="ticket watch"/);
   assert.ok(notes.includes('<video src="' + source.feature.src + '"'));
 });
+
+test('Slyde leads with the full home reel and keeps the launch film and pictures separate', () => {
+  const { hero } = JSON.parse(readFileSync(new URL('content/home.json', root), 'utf8'));
+  const studio = data.projects.find((p) => p.slug === 'slyde');
+  const notes = renderCollection(data, Site.esc, data.projects.indexOf(studio), hero.video);
+  const lead = notes.match(/<figure class="snapshot">([\s\S]*?)<\/figure>/)[1];
+  assert.ok(lead.includes('src="' + Site.esc(hero.video) + '"'));
+  assert.match(lead, /controls muted loop playsinline/);
+  assert.match(lead, /class="browse gallery-label"/);
+  assert.doesNotMatch(lead, /<img|class="arrows"/);
+  assert.ok(notes.includes('<video src="' + studio.film + '"'));
+  assert.doesNotMatch(renderCollection(data, Site.esc, -1, hero.video), /class="showreel"/);
+  assert.doesNotMatch(renderCollection(data, Site.esc, 0, hero.video), /class="showreel"/);
+});

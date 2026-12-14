@@ -385,6 +385,10 @@ dialog.gateway::backdrop { background:transparent; }
   display:block; position:relative; cursor:zoom-in; overflow:hidden; color:var(--ink);
   background:var(--ink); width:100%; touch-action:pan-y pinch-zoom; border:2px solid;
 }
+.snapshot .showreel {
+  display:block; width:100%; aspect-ratio:16/9; background:var(--ink);
+  border:2px solid var(--ink); object-fit:contain;
+}
 .snapshot>.panorama:only-of-type { margin-bottom:2%; }
 .snapshot .panorama { width:100%; aspect-ratio:16/9; object-fit:cover; transition:transform .4s; }
 .frame:hover .panorama { transform:scale(1.035); }

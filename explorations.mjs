@@ -109,7 +109,7 @@ function fallback(p, esc) {
   ${(p.gallery || []).map((v) => `<img loading="lazy" src="${esc(v.image)}" alt="${esc(v.title)}">`).join('')}
  </article>`;
 }
-export function renderCollection(data, esc, initial = -1) {
+export function renderCollection(data, esc, initial = -1, showreel) {
   const projects = data.projects;
   if (!projects.length)
     return '<div class="no-worlds"><h1>Creative Explorations</h1><a href="/">← Portfolio</a></div>';
@@ -141,7 +141,7 @@ export function renderCollection(data, esc, initial = -1) {
      <div class="skip-bar">${soundButton()}<button class="skip" type="button">Skip ${icon('right')}</button></div>
     </div>
   </section>
-  ${inside ? renderProject(projects, initial, esc) : ''}
+  ${inside ? renderProject(projects, initial, esc, showreel) : ''}
   <noscript><div class="plain-media">${(inside ? [inside] : projects).map((p) => fallback(p, esc)).join('')}</div></noscript>
  </div>`.replace(/^ +$/gm, '');
 }
@@ -177,9 +177,19 @@ function projectNav(projects, index, esc) {
   </div>
  </header>`;
 }
-function displayPhoto(p, esc) {
+function displayHero(p, esc, showreel) {
   const views = p.gallery || [];
   const count = views.length;
+  if (showreel) {
+    return `<figure class="snapshot">
+      <span class="masking"></span>
+      <video class="showreel" aria-label="Justin Restaino’s portfolio showreel" src="${esc(showreel)}" controls muted loop playsinline preload="metadata"></video>
+      <figcaption class="scene-control">
+        <button class="reel-sound gallery-label" type="button">${icon('play')}Play reel with sound</button>
+        ${count ? `<button class="browse gallery-label" type="button">${icon('gallery')}Gallery <span>${count}</span></button>` : ''}
+      </figcaption>
+    </figure>`;
+  }
   const first = views[0];
   const cover = `<img class="panorama" src="${esc(first?.image || p.cover)}" alt="${esc(first?.title || p.title)}" decoding="async">`;
   return `<figure class="snapshot">
@@ -223,9 +233,10 @@ function mediaDialogs(p, esc) {
   }`;
 }
 
-function renderProject(projects, index, esc) {
+function renderProject(projects, index, esc, showreel) {
   const p = projects[index],
     play = gameLink(p, esc);
+  const reel = p.slug === 'slyde' && showreel;
   const next = projects.length > 1 ? projects[(index + 1) % projects.length] : null;
   return `<article class="encounter tone-${tone(p)}" data-slug="${esc(p.slug)}" tabindex="-1" aria-labelledby="entry-name">
   <div class="jacket">
@@ -240,11 +251,11 @@ function renderProject(projects, index, esc) {
        <div class="actions">
         ${play}
         ${projectLink(p, esc)}
-        ${p.film ? `<button class="ticket watch" type="button">${icon('play')}Watch film${p.filmLength ? `<small>${esc(p.filmLength)}</small>` : ''}</button>` : ''}
+        ${p.film ? `<button class="ticket watch" type="button">${icon('play')}${reel ? 'Launch film' : 'Watch film'}${p.filmLength ? `<small>${esc(p.filmLength)}</small>` : ''}</button>` : ''}
        </div>
        ${p.computerOnly ? '<div class="file-size">Game available on <strong>computer only</strong>.</div>' : play && (p.download || isRavenloft(p)) ? gameSize(p, esc) : ''}
      </div>
-     <div class="photo-wrap">${displayPhoto(p, esc)}${fleck('rays')}${shine('twinkle')}</div>
+     <div class="photo-wrap">${displayHero(p, esc, reel)}${fleck('rays')}${shine('twinkle')}</div>
    </div>
   </div>
   ${story(p, esc)}
@@ -319,7 +330,20 @@ function bindProject(article, project, esc, music, exit) {
   const roll = article.querySelector('.roll');
   const photo = article.querySelector('.panorama');
   const cinema = article.querySelector('.cinema');
-  const movie = article.querySelector('video');
+  const movie = cinema?.querySelector('video');
+  const reel = article.querySelector('.showreel');
+  let resumeReel = false;
+  function pauseReel() {
+    if (!reel || reel.paused) return;
+    resumeReel = true;
+    reel.pause();
+  }
+  function restoreReel() {
+    if (!resumeReel || document.hidden || gallery?.open || cinema?.open) return;
+    resumeReel = false;
+    reel.play().catch(() => {});
+  }
+  if (reel && !reduced() && !document.hidden) reel.play().catch(() => {});
   const audio = project.soundtrack ? new Audio() : null;
   let current = 0;
   let resume = false;
@@ -359,7 +383,7 @@ function bindProject(article, project, esc, music, exit) {
         else if (y + thumb.offsetHeight > roll.scrollTop + roll.clientHeight)
           roll.scrollTop = y + thumb.offsetHeight - roll.clientHeight + 6;
       }
-    } else if (photo.getAttribute('src') !== view.image) {
+    } else if (photo && photo.getAttribute('src') !== view.image) {
       loadImage(view.image)
         .then(() => {
           if (views[current] !== view) return;
@@ -380,8 +404,11 @@ function bindProject(article, project, esc, music, exit) {
 
   const step = (direction) => show(current + direction);
   if (gallery) {
-    swipe(article.querySelector('.frame'), step);
-    gallery.onclose = () => show(current);
+    if (photo) swipe(article.querySelector('.frame'), step);
+    gallery.onclose = () => {
+      if (photo) show(current);
+      restoreReel();
+    };
     swipe(gallery.querySelector('.lightbox'), step);
   }
   if (movie) {
@@ -390,6 +417,7 @@ function bindProject(article, project, esc, music, exit) {
     });
     cinema.onclose = () => {
       movie.pause();
+      restoreReel();
       if (resume && !document.hidden) audio.play().catch(() => {});
     };
   }
@@ -406,13 +434,19 @@ function bindProject(article, project, esc, music, exit) {
       else audio.pause();
     } else if (button.matches('.dismiss')) {
       button.closest('dialog').close();
+    } else if (button.matches('.reel-sound')) {
+      reel.currentTime = 0;
+      reel.muted = false;
+      reel.play().catch(() => {});
     } else if (button.matches('.watch')) {
+      pauseReel();
       resume = audio && !audio.paused;
       audio?.pause();
       cinema.showModal();
       movie.currentTime = 0;
       movie.play().catch(() => {});
     } else if (button.matches('.browse')) {
+      pauseReel();
       gallery.showModal();
       show(Math.max(0, current));
       gallery.querySelector('.dismiss').focus();
@@ -422,7 +456,7 @@ function bindProject(article, project, esc, music, exit) {
 
   function key(event) {
     if (cinema?.open || event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
-    if (gallery && (event.key === 'ArrowRight' || event.key === 'ArrowLeft')) {
+    if (gallery && (photo || gallery.open) && (event.key === 'ArrowRight' || event.key === 'ArrowLeft')) {
       event.preventDefault();
       step(event.key === 'ArrowRight' ? 1 : -1);
     } else if (event.key === 'Escape' && !gallery?.open) {
@@ -432,7 +466,9 @@ function bindProject(article, project, esc, music, exit) {
   }
   let resumeAudio = false;
   function silence() {
+    if (!document.hidden) restoreReel();
     if (document.hidden) {
+      pauseReel();
       resumeAudio = audio && !audio.paused;
       audio?.pause();
       movie?.pause();
@@ -449,10 +485,10 @@ function bindProject(article, project, esc, music, exit) {
     if (gallery) gallery.onclose = null;
     if (cinema) cinema.onclose = null;
     resume = false;
-    movie?.pause();
-    if (movie) {
-      movie.removeAttribute('src');
-      movie.load();
+    for (const video of article.querySelectorAll('video')) {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
     }
     audio?.pause();
     article.querySelectorAll('dialog[open]').forEach((dialog) => dialog.close());
@@ -588,7 +624,9 @@ export async function prepare(esc, baked) {
   const direct = !!baked;
   const [data] = await Promise.all([getCollection(baked), loadStyles()]);
   const mobile = mobileVisitor();
-  const built = document.querySelector('script[data-tapes]')?.dataset.tapes.split(' ');
+  const config = document.querySelector('script[data-tapes]')?.dataset;
+  const built = config?.tapes.split(' ');
+  const showreel = config?.showreel;
   const projects = data.projects
     .filter((p) => p.slug && p.cover && p.title)
     .map((p) => ({
@@ -635,7 +673,7 @@ export async function prepare(esc, baked) {
       document.body.append(holder);
     }
     if (!direct || mobile || JSON.stringify(data) !== JSON.stringify(baked))
-      holder.innerHTML = renderCollection({ ...data, projects }, esc, projectIndex());
+      holder.innerHTML = renderCollection({ ...data, projects }, esc, projectIndex(), showreel);
     const root = holder.querySelector('.universe');
     const section = root.querySelector('.fetch');
     const tapes = [...root.querySelectorAll('.tape')];
@@ -695,7 +733,7 @@ export async function prepare(esc, baked) {
         article = null;
       }
       if (!article) {
-        root.insertAdjacentHTML('beforeend', renderProject(projects, index, esc));
+        root.insertAdjacentHTML('beforeend', renderProject(projects, index, esc, showreel));
         article = root.querySelector('.encounter');
       }
       unbind = bindProject(article, p, esc, music, exitProject);
