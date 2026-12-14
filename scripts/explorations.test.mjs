@@ -122,7 +122,8 @@ test('the web edition includes the game, all castle chunks and media credits', (
     );
     const packs = JSON.parse(readFileSync(file('assets/scene/halls.json'), 'utf8'));
     const mobile = JSON.parse(readFileSync(file('assets/mobile/manifest.json'), 'utf8'));
-    assert.ok(app.includes('mobile/manifest.json'));
+    assert.ok(app.includes('mobile/sky.bin'));
+    assert.ok(statSync(file('assets/mobile/sky.bin')).size > 0);
     assert.ok(mobile.offsets.length && mobile.offsets[0] === 0);
     assert.ok(mobile.offsets.every((v, i, a) => !i || v > a[i - 1]));
     assert.ok(statSync(file('assets/mobile/windows.bin')).size > 0);

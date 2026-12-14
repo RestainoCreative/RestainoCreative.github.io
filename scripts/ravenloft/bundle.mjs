@@ -28,7 +28,7 @@ const { offsets, scans } = JSON.parse(read(join(mobile, 'manifest.json')));
 const { dress } = JSON.parse(read(join(source, 'dist/assets/scene/world.json')));
 mkdirSync(target, { recursive: true });
 for (const file of readdirSync(mobile)) {
-  if (file === 'windows.bin' || (scans && file.endsWith('.webp'))) cpSync(join(mobile, file), join(target, file));
+  if (file === 'windows.bin' || file === 'sky.bin' || (scans && file.endsWith('.webp'))) cpSync(join(mobile, file), join(target, file));
 }
 writeFileSync(join(target, 'manifest.json'), JSON.stringify({ offsets, scans, dress: dress.tag }));
 const { build } = await import(pathToFileURL(createRequire(source + '/package.json').resolve('vite')));
@@ -61,8 +61,9 @@ change('src/resources.js', [
       addGeometry(geos,data,data.table??table,palette)`,
   ],
   ['[2560,1408,768],[4096,2048,1024]', '[1792,1152,768],[2048,1664,1024]'],
-  // The live sky already uses a 2048-pixel-wide panorama.
-  ['sky(mobile).then', 'sky(false).then'],
+  // Pin the visibility offsets to the decoder in this script. Old cached
+  // manifests must not be reused with a newer phone reduction.
+  ["getJson('mobile/manifest.json')", read(join(target, 'manifest.json'))],
 ]);
 change('src/decode.js', [
   ["import { stride }", "import { phoneMesh } from './phone-mesh.js'\nimport { stride }"],
