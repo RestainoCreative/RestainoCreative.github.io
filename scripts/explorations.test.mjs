@@ -101,6 +101,20 @@ test('the game tape links straight to play while film and gallery stay separate'
   }
 });
 
+test('Lost and Found uses the original film and stills and has its own playable tape', () => {
+  const film = data.projects.find((p) => p.slug === 'lost-and-found');
+  const source = JSON.parse(readFileSync(new URL('content/projects/lost-and-found.json', root), 'utf8'));
+  assert.equal(film.film, source.feature.src);
+  assert.deepEqual(
+    film.gallery.map((v) => v.image).sort(),
+    [source.hero.src, ...source.gallery.map((v) => v.src)].sort()
+  );
+  const html = collection([film]);
+  assert.ok(html.includes('href="#lost-and-found" aria-label="Watch film — Lost and Found"'));
+  assert.ok(html.includes('<video src="' + film.film + '"'));
+  assert.doesNotMatch(html, /class="game-link"/);
+});
+
 test('the web edition includes the game, all castle chunks and media credits', () => {
   for (const project of data.projects.filter((p) => p.game)) {
     assert.match(project.game, /^\/explorations\/[a-z0-9-]+\/$/);

@@ -9,7 +9,8 @@ const isPlainClick = (event) =>
 const gamePath = (p) => (/^\/explorations\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/.test(p.game || '') ? p.game : '');
 
 function action(p) {
-  return gamePath(p) ? 'Play game' : 'Open project';
+  if (gamePath(p)) return 'Play game';
+  return p.film ? 'Watch film' : 'Open project';
 }
 function details(p) {
   return p.film && p.gallery?.length ? 'Film & gallery' : 'Project details';
@@ -573,6 +574,8 @@ export async function prepare(esc, baked) {
       change++;
       history.pushState({ inCollection: true }, '', base + '#' + projects[index].slug);
       enterProject();
+      // Keep film playback in the original user gesture, including on mobile.
+      if (e.currentTarget === tape) article.querySelector('.watch')?.click();
     }
     more.onclick = seeDetails;
     tape.onclick = (e) => {

@@ -247,6 +247,7 @@ function videoLabel(ctx) {
   const r = rand(668);
   const name = ctx.project.title.toUpperCase();
   const play = Boolean(ctx.project.game);
+  const film = !play && Boolean(ctx.project.film);
   return sheet(1360, 780, (g, w, h) => {
     g.scale(2, 2);
     g.lineJoin = 'round';
@@ -277,13 +278,13 @@ function videoLabel(ctx) {
     box(g, -214, -119, 428, 191, 0, blue);
     if (ctx.image) cover(g, ctx.image, -214, -119, 428, 191, 1.065);
     local(g, 0, -20, 0.014);
-    const bw = play ? 217 : 166;
+    const bw = film ? 235 : play ? 217 : 166;
     box(g, -bw / 2, -33, bw, 65, 32, ink, ink, 4);
     box(g, -bw / 2 - 3, -38, bw, 65, 32, banana, ink, 4);
     poly(g, [-bw / 2 + 19, -21, -bw / 2 + 42, -6, -bw / 2 + 19, 10], ink);
     mark(
       g,
-      play ? 'PLAY GAME' : 'OPEN',
+      play ? 'PLAY GAME' : film ? 'WATCH FILM' : 'OPEN',
       14,
       6,
       '900 31px Impact,"Arial Black",system-ui,sans-serif',

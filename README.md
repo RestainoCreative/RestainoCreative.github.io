@@ -22,7 +22,7 @@ Live: https://justinrestaino.com/
 ## Add a Creative Exploration
 In Pages CMS, open **Creative Explorations** and add an item to **Experiments**. The first item appears by default. Use a short, unique link name such as `castle-ravenloft` for the share link `/explorations/#castle-ravenloft`. Choose a wide image with the subject near the center for the tape label. Film, music, external links and gallery images are optional. The list lives in `content/explorations.json`, independent of Selected Work.
 
-The second project enables arrows, swiping on the tape and keyboard navigation. For an interactive release, add the game files under `/explorations/<name>/`, enter that path in **Playable game path**, and include the expected initial transfer in **Game size**. The tape launches the game. Its film and images stay under **Film & gallery**. Without a game, the tape opens the project details.
+The second project enables arrows, swiping on the tape and keyboard navigation. For an interactive release, add the game files under `/explorations/<name>/`, enter that path in **Playable game path**, and include the expected initial transfer in **Game size**. The tape launches the game. Its film and images stay under **Film & gallery**. A film tape starts playback immediately. Choose **Film & gallery** to read about the project or browse stills. Other tapes open the project details.
 
 The portfolio loads `explorations.mjs` on demand. It handles navigation, opt-in sound and the gallery. `fetch.mjs` draws the dog and VHS tape using Canvas 2D. The styles live in `explorations.css`. Direct links and reduced motion open on the finished poster. Without canvas the same links work as a plain page.
 

@@ -145,6 +145,33 @@
           "thumb": "/media/explorations/ravenloft/K88-thumb.webp"
         }
       ]
+    },
+    {
+      "slug": "lost-and-found",
+      "title": "Lost and Found",
+      "category": "AI short film",
+      "year": "2025",
+      "description": "I gave myself six days to make a short film with AI. I wrote and storyboarded a post-apocalyptic thriller about a little girl, a dog and a robot.",
+      "cover": "/media/lost-and-found/g01.webp",
+      "film": "/media/lost-and-found/lostandfound-film.mp4",
+      "gallery": [
+        {
+          "title": "The girl and her dog",
+          "image": "/media/lost-and-found/g01.webp"
+        },
+        {
+          "title": "The robot",
+          "image": "/media/lost-and-found/hero.webp"
+        },
+        {
+          "title": "The girl",
+          "image": "/media/lost-and-found/g02.webp"
+        },
+        {
+          "title": "The dog",
+          "image": "/media/lost-and-found/g03.webp"
+        }
+      ]
     }
   ]
 }
