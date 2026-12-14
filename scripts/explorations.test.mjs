@@ -124,6 +124,9 @@ test('each exploration has a unique share link and all referenced media exist', 
     assert.ok(!slugs.has(project.slug), project.slug);
     slugs.add(project.slug);
     check(project.cover);
+    if (project.heroVideo) check(project.heroVideo);
+    if (project.heroVideoSmall) check(project.heroVideoSmall);
+    if (project.heroPoster) check(project.heroPoster);
     if (project.film) check(project.film);
     if (project.soundtrack) check(project.soundtrack);
     for (const item of project.gallery || []) {
@@ -251,16 +254,18 @@ test('Slyde links to the studio from the shelf and plays the launch film in the 
   assert.ok(notes.includes('<video src="' + source.feature.src + '"'));
 });
 
-test('Slyde leads with the full home reel and keeps the launch film and pictures separate', () => {
-  const { hero } = JSON.parse(readFileSync(new URL('content/home.json', root), 'utf8'));
+test('Slyde leads with the welcome page product film and keeps the launch film and pictures separate', () => {
   const studio = data.projects.find((p) => p.slug === 'slyde');
-  const notes = renderCollection(data, Site.esc, data.projects.indexOf(studio), hero.video);
+  const notes = renderCollection(data, Site.esc, data.projects.indexOf(studio));
   const lead = notes.match(/<figure class="snapshot">([\s\S]*?)<\/figure>/)[1];
-  assert.ok(lead.includes('src="' + Site.esc(hero.video) + '"'));
+  assert.ok(lead.includes('src="/media/slyde/slyde-film-v4-1080.mp4"'));
+  assert.ok(lead.includes('media="(max-width: 760px)" src="/media/slyde/slyde-film-v4-720.mp4"'));
+  assert.ok(lead.includes('poster="' + studio.heroPoster + '"'));
+  assert.doesNotMatch(notes, /\/media\/reel\.mp4/);
   assert.match(lead, /controls muted loop playsinline/);
   assert.match(lead, /class="browse gallery-label"/);
   assert.doesNotMatch(lead, /<img|class="arrows"/);
   assert.ok(notes.includes('<video src="' + studio.film + '"'));
-  assert.doesNotMatch(renderCollection(data, Site.esc, -1, hero.video), /class="showreel"/);
-  assert.doesNotMatch(renderCollection(data, Site.esc, 0, hero.video), /class="showreel"/);
+  assert.doesNotMatch(renderCollection(data, Site.esc, -1), /class="hero-video"/);
+  assert.doesNotMatch(renderCollection(data, Site.esc, 0), /class="hero-video"/);
 });

@@ -189,6 +189,9 @@
       "result": "Six months after the idea, I launched Slyde. Your team can write and edit a deck together, then send the client a PowerPoint they can edit, too.",
       "filmLength": "1:22",
       "cover": "/media/slyde/hero.webp",
+      "heroVideo": "/media/slyde/slyde-film-v4-1080.mp4",
+      "heroVideoSmall": "/media/slyde/slyde-film-v4-720.mp4",
+      "heroPoster": "/media/slyde/slyde-film-v4-poster.webp",
       "film": "/media/slyde/film.mp4",
       "link": "https://www.myslyde.com/",
       "gallery": [
