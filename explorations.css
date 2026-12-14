@@ -21,6 +21,7 @@ dialog.gateway::backdrop { background:transparent; }
 }
 .tone-mint { --accent:var(--mint); }
 .tone-pink { --accent:var(--pink); }
+.tone-violet { --accent:#c4adff; }
 .tone-sky { --accent:var(--sky); }
 .universe button,.universe a { color:inherit; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
 .universe button { font:inherit; cursor:pointer; border:0; background:transparent; padding:0; }
@@ -124,6 +125,7 @@ dialog.gateway::backdrop { background:transparent; }
   text-align:center; line-height:1; font-size:clamp(11px,1.2vw,24px); font-weight:600; overflow:hidden;
 }
 .tape-name .punch { width:100%; height:88%; transform:translateY(5%); }
+.tone-violet .sleeve .tape-name .punch { width:50%; }
 .sleeve::after { content:""; display:block; height:3%; width:98%; background:var(--accent); transform:rotate(.7deg); }
 .hatch {
   position:absolute; right:1%; bottom:1%; width:8%; transform:skew(-31deg); height:6%;
@@ -216,7 +218,7 @@ dialog.gateway::backdrop { background:transparent; }
 @media (min-width:721px) and (max-width:1090px) {
   .count-2 .tapes { width:73%; gap:3.5vw; }
   .stock { max-width:100%; }
-  .count-3 .tapes { width:78%; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .count-3 .tapes { width:94%; gap:40px 2.5vw; }
   .universe .rental .ticket { left:0; width:47%; font-size:clamp(13px,1.6vw,16px); border-width:2.5px; }
   .universe .note-link { width:49%; margin-right:0; }
   .note-link .underline { bottom:17%; }
@@ -355,7 +357,9 @@ dialog.gateway::backdrop { background:transparent; }
   transform:rotate(-14deg); transition:transform .54s;
 }
 .tone-pink .seal-star { top:50%; right:3%; transform:rotate(8deg); }
-.project-info h1:has(.typeset) .seal-star,.encounter:not([data-slug="castle-ravenloft"],[data-slug="lost-and-found"]) .seal-star { display:none; }
+.tone-violet .project-info h1 .cut-line { width:78%; height:1.22em; }
+.tone-violet .seal-star { top:12%; right:0; }
+.project-info h1:has(.typeset) .seal-star,.encounter:not([data-slug="castle-ravenloft"],[data-slug="lost-and-found"],[data-slug="slyde"]) .seal-star { display:none; }
 .project-info:hover .seal-star { transform:rotate(73deg) scale(1.07); }
 .universe .actions { gap:calc(var(--unit)*1.3); flex-wrap:wrap; }
 .universe .actions .ticket { gap:.44em; min-height:2.8em; font-size:clamp(15px,1.36vw,25px); }
@@ -577,6 +581,17 @@ dialog.gateway::backdrop { background:transparent; }
   .poster { --ledge:clamp(276px,calc(100dvh - min(36vw,20.8dvh) - 184px),54dvh); }
   .universe .stock { padding:32px 0 max(14px,env(safe-area-inset-bottom)); }
   .universe .tapes { gap:15px; }
+}
+@media (max-width:720px) and (orientation:portrait), (max-aspect-ratio:9/10) {
+  /* Reserve room for three 5:1 tape spines and their controls. */
+  .poster:has(.count-3) {
+    --spine:clamp(min(90vw,306px),min(90vw,51dvh),620px);
+    --ledge:clamp(280px,calc(100dvh - .6 * var(--spine) - 231px - max(16px,env(safe-area-inset-bottom))),54dvh);
+  }
+  .universe .count-3 .stock { padding-top:34px; }
+  .universe .count-3 .tapes { width:var(--spine); gap:15px; }
+  .universe .count-3 .note-link { margin-top:11px; }
+  .universe .count-3 .note-link,.universe .count-3 .rental .ticket { height:44px; }
 }
 @media(prefers-reduced-motion:reduce) {
   .fetch .replay { display:none; }

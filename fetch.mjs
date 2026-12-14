@@ -217,6 +217,17 @@ function marquee(g, x, y, s, angle, t, life, wave) {
 
 // A different sight gag for each tape. Each accessory is drawn in face
 // coordinates, so it follows the ears, jaw, and squash of the sneeze.
+function slideDeck(g, t, progress) {
+  local(g, 289, -91 + 7 * Math.cos(t * 4), 0.17, progress);
+  for (const [angle, paper] of [[-0.91, '#7132ed'], [-0.46, '#c4adff'], [0, milk]]) {
+    local(g, -38, 27, angle * progress);
+    path(g, 'M-13 -94L137 -98L141 3L-16 5Z', paper, ink, 8);
+    g.restore();
+  }
+  path(g, 'M-25 11L-26 -20H-6V11Z M9 11V-38H30L31 10Z M46 10L45 -54H68L70 9Z', '#7132ed');
+  dashes(g, 127, -74, 0.68, milk, 1.34);
+  g.restore();
+}
 function glasses(g, t, progress) {
   local(g, -47, -127 - (1 - progress) * 124, (1 - progress) * 0.23 - 0.045, progress);
   path(g, 'M-227 -58L-155 -37L-139 -5L-229 -16ZM156 -79L254 -56L246 -13L169 -27Z', milk, ink, 8);
@@ -405,6 +416,7 @@ function paintDog(g, t, q) {
     ink,
     14
   );
+  if (q.slides > 0.025) slideDeck(g, t, q.slides);
   if (q.specs > 0.025) glasses(g, t, q.specs);
   // A hinged mouth. The tongue and the tapes leave from the same point.
   local(g, -26, 93, -0.09, 1, 0.1 + 0.9 * (1 - closed));
@@ -612,6 +624,7 @@ export function makeFetch(ctx) {
         wag: burp,
         fangs: ctx.fangs,
         specs: ctx.specs,
+        slides: ctx.slides,
         nap,
         pant: cue(t, 4.02, 4.6),
         shock: impact + burp + 0.36 * ctx.hover,
@@ -794,6 +807,7 @@ export function mountDog({ section, origin, mix, events, pauseSource }) {
   const ctx = {
     fangs: 0,
     specs: 0,
+    slides: 0,
     deal(x, y) {
       if (dealt || arrived) return;
       dealt = true;
@@ -906,6 +920,7 @@ export function mountDog({ section, origin, mix, events, pauseSource }) {
     const damp = ctx.reduce ? 1 : smooth;
     ctx.hover += ((target && target !== 'nose' ? 1 : 0) - ctx.hover) * damp;
     ctx.fangs += ((target === 'castle-ravenloft' ? 1 : 0) - ctx.fangs) * damp;
+    ctx.slides += ((target === 'slyde' ? 1 : 0) - ctx.slides) * damp;
     ctx.specs += ((target === 'lost-and-found' ? 1 : 0) - ctx.specs) * damp;
     scene.draw(t);
   }
@@ -937,7 +952,7 @@ export function mountDog({ section, origin, mix, events, pauseSource }) {
     dealt = false;
     section.scrollTop = 0;
     section.querySelector('.rack').inert = true;
-    ctx.specs = ctx.fangs = 0;
+    ctx.slides = ctx.specs = ctx.fangs = 0;
     ctx.reduce = false;
     ctx.live = live;
     ctx.over = '';
@@ -1103,7 +1118,7 @@ export function mountCameo(canvas, slug) {
   const g = canvas?.getContext('2d');
   if (!g) return;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const cast = { fangs: slug === 'castle-ravenloft' ? 1 : 0, specs: slug === 'lost-and-found' ? 1 : 0 };
+  const cast = { fangs: slug === 'castle-ravenloft' ? 1 : 0, specs: slug === 'lost-and-found' ? 1 : 0, slides: slug === 'slyde' ? 1 : 0 };
   let raf,
     last = -100,
     active = false;

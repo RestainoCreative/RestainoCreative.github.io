@@ -35,7 +35,8 @@ function notesLink(p) {
   const path = notesURL(p);
   return p.pendingBuild ? base + '#' + p.slug : path;
 }
-const tone = (p) => (gamePath(p) ? 'mint' : p.film ? 'pink' : 'sky');
+const tone = (p) => (p.slug === 'slyde' ? 'violet' : gamePath(p) ? 'mint' : p.film ? 'pink' : 'sky');
+const themeColor = { violet: '#c4adff', mint: '#8de6c1', pink: '#ff9dc4', sky: '#a4dafe' };
 const soundButton = () => `<button class="sound" type="button" aria-pressed="false" aria-label="Dog sounds">
  <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="sound-label">Sound off</span>
 </button>`;
@@ -65,15 +66,16 @@ function gameSize(p, esc) {
 }
 function projectLink(p, esc) {
   return /^https?:\/\//i.test(p.link || '')
-    ? `<a class="outbound ticket" href="${esc(p.link)}" target="_blank" rel="me noopener">Open project ${icon('out')}</a>`
+    ? `<a class="outbound ticket" href="${esc(p.link)}" target="_blank" rel="me noopener">${p.slug === 'slyde' ? 'Visit Slyde' : 'Open project'} ${icon('out')}</a>`
     : '';
 }
 function quickAction(p, esc) {
   return (
     gameLink(p, esc, true) ||
+    projectLink(p, esc) ||
     (p.film
       ? `<a href="${notesLink(p)}" class="quick-film ticket" aria-label="Watch film — ${esc(p.title)}">${icon('play')}Watch film</a>`
-      : projectLink(p, esc))
+      : '')
   );
 }
 function railItem(p, i, esc) {
@@ -235,8 +237,8 @@ function renderProject(projects, index, esc) {
        <h1 id="entry-name">${titleArt(p.title, esc)}${spark('seal-star')}</h1>
        <div class="actions">
         ${play}
-        ${p.film ? `<button class="ticket watch" type="button">${icon('play')}Watch film${p.filmLength ? `<small>${esc(p.filmLength)}</small>` : ''}</button>` : ''}
         ${projectLink(p, esc)}
+        ${p.film ? `<button class="ticket watch" type="button">${icon('play')}Watch film${p.filmLength ? `<small>${esc(p.filmLength)}</small>` : ''}</button>` : ''}
        </div>
        ${play && (p.download || isRavenloft(p)) ? gameSize(p, esc) : ''}
      </div>
@@ -671,7 +673,7 @@ export async function prepare(esc, baked) {
       mix.stop();
       section.inert = true;
       root.classList.add('inside');
-      meta(p.title + ' — ' + title, tone(p) === 'mint' ? '#8de6c1' : tone(p) === 'pink' ? '#ff9dc4' : '#a4dafe');
+      meta(p.title + ' — ' + title, themeColor[tone(p)]);
       article = root.querySelector('.encounter');
       if (article && article.dataset.slug !== p.slug) {
         article.remove();

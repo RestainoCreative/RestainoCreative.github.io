@@ -229,3 +229,16 @@ test('the web edition includes the game, all castle chunks and media credits', (
     }
   }
 });
+
+test('Slyde links to the studio from the shelf and plays the launch film in the notes', () => {
+  const studio = data.projects.find((p) => p.slug === 'slyde');
+  const source = JSON.parse(readFileSync(new URL('content/projects/slyde.json', root), 'utf8'));
+  assert.equal(studio.film, source.feature.src);
+  assert.equal(studio.cover, source.hero.src);
+  const shelf = collection([studio]).split('<noscript>')[0];
+  assert.match(shelf, /href="https:\/\/www\.myslyde\.com\/"[^>]*>Visit Slyde/);
+  assert.doesNotMatch(shelf, /quick-film|game-link/);
+  const notes = renderCollection({ projects: [studio] }, Site.esc, 0);
+  assert.match(notes, /class="ticket watch"/);
+  assert.ok(notes.includes('<video src="' + source.feature.src + '"'));
+});

@@ -178,6 +178,57 @@
           "image": "/media/lost-and-found/g03.webp"
         }
       ]
+    },
+    {
+      "slug": "slyde",
+      "title": "Slyde",
+      "category": "Presentation studio",
+      "year": "2026",
+      "description": "“Who has the deck with that one slide?” I built Slyde so the work you did on your last pitch could give you a head start on the next one.",
+      "how": "I gave Slyde a Brain. Feed it your old decks, case studies and website so it gets to know your company and how you talk. Give it a brief and it writes a first draft in your own slide templates.",
+      "result": "Six months after the idea, I launched Slyde. Your team can write and edit a deck together, then send the client a PowerPoint they can edit, too.",
+      "filmLength": "1:22",
+      "cover": "/media/slyde/hero.webp",
+      "film": "/media/slyde/film.mp4",
+      "link": "https://www.myslyde.com/",
+      "gallery": [
+        {
+          "title": "Slyde",
+          "image": "/media/slyde/hero.webp"
+        },
+        {
+          "title": "Three ways to build a company Brain",
+          "image": "/media/slyde/brain-doors.webp"
+        },
+        {
+          "title": "Writing slides from the Brain",
+          "image": "/media/slyde/editor-brain.webp"
+        },
+        {
+          "title": "Adding a Brain cell to a slide",
+          "image": "/media/slyde/brain-cell.webp"
+        },
+        {
+          "title": "Editing together",
+          "image": "/media/slyde/team-collaboration.webp"
+        },
+        {
+          "title": "Adapting a deck for a new client",
+          "image": "/media/slyde/update.webp"
+        },
+        {
+          "title": "A deck made in Slyde",
+          "image": "/media/slyde/playbook.webp"
+        },
+        {
+          "title": "Chat in the launch film",
+          "image": "/media/slyde/film-chat.webp"
+        },
+        {
+          "title": "Comments in the launch film",
+          "image": "/media/slyde/film-comments.webp"
+        }
+      ]
     }
   ]
 }
