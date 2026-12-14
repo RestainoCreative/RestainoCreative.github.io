@@ -48,8 +48,14 @@ function finish(g, fill, stroke, line = 1) {
     g.stroke();
   }
 }
+// Only the brows and stretching tongue change shape. Reuse every ink outline.
+const outlines = new Map();
 function path(g, d, fill, stroke, line = 1) {
-  const p = typeof d === 'string' ? new Path2D(d) : d;
+  let p = d;
+  if (typeof d === 'string') {
+    if (!outlines.has(d)) outlines.set(d, new Path2D(d));
+    p = outlines.get(d);
+  }
   if (fill) {
     g.fillStyle = fill;
     g.fill(p);
@@ -100,35 +106,6 @@ function cover(g, img, x, y, w, h, zoom = 1, cx = 0.5, cy = 0.5) {
     sh = h / ratio;
   g.drawImage(img, (iw - sw) * cx, (ih - sh) * cy, sw, sh, x, y, w, h);
 }
-function grain(size = 256, strength = 0.13, seed = 2026, rough = false) {
-  const r = rand(seed);
-  return sheet(size, size, (c, w, h) => {
-    const p = c.createImageData(w, h),
-      d = p.data;
-    for (let i = 0; i < d.length; i += 4) {
-      const l = r() > 0.51 ? 247 : 10;
-      d[i] = l;
-      d[i + 1] = l;
-      d[i + 2] = l;
-      d[i + 3] = 255 * r() * strength;
-    }
-    c.putImageData(p, 0, 0);
-    if (rough) {
-      for (let i = 0; i < 700; i++) {
-        let x = r(0, w),
-          y = r(0, h),
-          q = r(0, tau);
-        line(
-          c,
-          [x, y, x + Math.cos(q) * r(1, 12), y + Math.sin(q) * r(1, 10)],
-          r() > 0.52 ? '#15100c28' : '#fff3d73d',
-          r(0.25, 1.1)
-        );
-      }
-    }
-  });
-}
-
 // Keep the real page live until the tongue connects. At that instant paint
 // just the visible portfolio content onto the sheet the dog will crumple.
 export function photograph(doc = document) {
@@ -328,13 +305,13 @@ function videoLabel(ctx) {
     label(
       g,
       (play && ctx.project.download
-        ? 'BROWSER GAME   •   ' + ctx.project.download
+        ? 'BROWSER GAME  •  ' + ctx.project.download
         : 'JR HOME VIDEO   •   ' + String(ctx.index + 1).padStart(3, '0')) +
-        '   •   ' +
+        '  •  ' +
         ctx.project.year,
       332,
-      327,
-      16,
+      328,
+      20,
       ink,
       'center',
       488
@@ -410,7 +387,7 @@ function paintDog(g, t, q) {
   eye(g, 16, -128, 76, 97, 0.13, tx - 0.16, ty, nap, shock);
   path(
     g,
-    `M-179 -234 Q-150 ${-278 - 14 * shock} -99 -246 M-2 -246 Q70 ${-270 - 16 * shock} 96 -209`,
+    new Path2D(`M-179 -234 Q-150 ${-278 - 14 * shock} -99 -246 M-2 -246 Q70 ${-270 - 16 * shock} 96 -209`),
     null,
     ink,
     14
@@ -473,12 +450,16 @@ function paintDog(g, t, q) {
   g.restore();
 }
 export function makeFetch(ctx) {
-  let tape = videoLabel(ctx);
+  let tape = null;
+  // Warming the initial tape can wait for a quiet frame before the big reveal.
+  const warm = () => {
+    if (ctx.grain.isConnected) tape ||= videoLabel(ctx);
+  };
+  if (window.requestIdleCallback) window.requestIdleCallback(warm, { timeout: 1400 });
+  else setTimeout(warm, 180);
   let nudge = -10,
     swap = -10,
     direction = 1;
-  const texture = grain(384, 0.14, 112, true);
-  ctx.grain.style.backgroundImage = 'url(' + texture.toDataURL() + ')';
   const r = rand(498);
   const motes = Array.from({ length: 94 }, (_, i) => ({
     x: r(-1.2, 1),
@@ -664,7 +645,9 @@ export function makeFetch(ctx) {
         const tx = mix(X, snagX, tongue),
           ty = mix(Y, snagY, tongue);
         const width = (small ? 32 : 66) * k;
-        const d = `M${X} ${Y} C${X - 270 * k * head * tongue} ${Y - 18 * head} ${tx - 42 * k} ${ty + 152 * k * head * tongue} ${tx} ${ty}`;
+        const d = new Path2D(
+          `M${X} ${Y} C${X - 270 * k * head * tongue} ${Y - 18 * head} ${tx - 42 * k} ${ty + 152 * k * head * tongue} ${tx} ${ty}`
+        );
         path(g, d, null, ink, width + 13 * head);
         path(g, d, null, gum, width);
         path(g, d, null, '#c84668', 5 * head);
@@ -780,6 +763,7 @@ export function makeFetch(ctx) {
       local(g, x, y, angle, z);
       g.globalAlpha *= cue(flipTime, 0, 0.15);
       box(g, -304, -147 + 12 * ctx.hover, 637, 342, 22, pup);
+      tape ||= videoLabel(ctx);
       g.drawImage(tape, -340, -185, 680, 390);
       if (u > 0.98) {
         for (const [d, y, v] of [

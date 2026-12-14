@@ -74,7 +74,12 @@ test('each exploration has a unique share link and all referenced media exist', 
       if (item.thumb) check(item.thumb);
     }
   }
-  for (const asset of ['fetch/fetch.m4a', 'fetch/sneeze.m4a']) {
+  for (const asset of [
+    'fetch/fetch.m4a',
+    'fetch/sneeze.m4a',
+    'fetch/ink.webp',
+    'fetch/creative-explorations.jpg',
+  ]) {
     check('/media/explorations/' + asset);
   }
 });

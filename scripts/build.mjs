@@ -141,8 +141,8 @@ out('index.html', page({
 // Explorations is also an independent destination for bookmarks and shared links.
 const explorationMeta = head({
   title: 'Creative Explorations — Justin Restaino', desc: collection.intro, path: '/explorations/',
-  image: ogImage({ hero: { type: 'image', src: collection.projects[0]?.cover } }),
-  extra: `\n<link rel="stylesheet" href="/explorations.css?v=${edition}" />`,
+  image: `${SITE}/media/explorations/fetch/creative-explorations.jpg`,
+  extra: `\n<meta property="og:image:alt" content="A red dog with a JR tag beside the hand-lettered Creative Explorations title." />\n<link rel="stylesheet" href="/explorations.css?v=${edition}" />`,
 });
 out('explorations/index.html', `${explorationMeta}
 <body class="page-explorations">
