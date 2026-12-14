@@ -1,3 +1,5 @@
+@import url("/explorations/ravenloft-phone.css");
+
 /* The video store. Geometry is deliberately a little off-register. */
 body.page-explorations { background:#ffdd3e; }
 body:has(dialog.gateway[open]),body:has(.universe dialog[open]) { overflow:hidden; }

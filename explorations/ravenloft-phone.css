@@ -1,0 +1,25 @@
+/* The same notice follows a phone from the tape to the notes and game.
+   A narrow desktop window alone shouldn't trigger it. */
+.ravenloft-phone { display:none; }
+@media (any-pointer:coarse) and (max-width:600px),
+       (any-pointer:coarse) and (max-height:550px) and (max-width:1000px) and (orientation:landscape) {
+  .ravenloft-desktop { display:none; }
+  .universe .game-link:has(.ravenloft-phone) { line-height:1.04; }
+  .universe .game-link small.ravenloft-phone {
+    display:block; margin:.15em 0 0; font:500 max(10px,.76em)/1.03 var(--sans); letter-spacing:-.02em;
+  }
+  .universe .file-size .ravenloft-phone {
+    display:inline; font-weight:600; border-bottom:2px solid var(--ink);
+  }
+  #shelf .ravenloft-phone {
+    /* The game stylesheet marks all [hidden] elements as !important. */
+    display:inline-flex !important; align-items:center; gap:.55em; padding:.6em .92em;
+    position:absolute; top:calc(100% + 9px); left:50%; transform:translateX(-50%);
+    background:rgba(10,13,18,.91); color:#ffe8bf; border:1px solid #c99b5f;
+    box-shadow:0 3px 14px #0006; font:600 14px/1.2 var(--label); white-space:nowrap;
+  }
+  #shelf .ravenloft-phone svg { width:18px; height:17px; stroke:currentColor; }
+}
+@media (any-pointer:coarse) and (orientation:landscape) and (max-height:550px) and (max-width:1000px) {
+  #shelf .ravenloft-phone { top:100%; left:auto; right:0; transform:none; font-size:12px; }
+}

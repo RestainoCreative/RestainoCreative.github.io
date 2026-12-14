@@ -50,10 +50,18 @@ function arrows() {
  </div>`;
 }
 
-function gameLink(p, esc) {
-  return gamePath(p)
-    ? `<a href="${esc(gamePath(p))}" class="game-link ticket" aria-label="Play game — ${esc(p.title)}${p.download ? ' (' + esc(p.download) + ')' : ''}">${icon('controller')}Play game</a>`
-    : '';
+const isRavenloft = (p) => gamePath(p) === '/explorations/castle-ravenloft/';
+function gameLink(p, esc, shelf = false) {
+  const game = gamePath(p);
+  if (!game) return '';
+  const note = shelf && isRavenloft(p) ? '<small class="ravenloft-phone" hidden>Computer only</small>' : '';
+  return `<a href="${esc(game)}" class="game-link ticket">${icon('controller')}<span>Play game<span class="audible"> — ${esc(p.title)}${p.download ? ' (' + esc(p.download) + ')' : ''}</span>${note}</span></a>`;
+}
+function gameSize(p, esc) {
+  const availability = isRavenloft(p)
+    ? '<strong class="ravenloft-phone" hidden>Computer only</strong><span class="ravenloft-desktop">Plays in your browser</span>'
+    : 'Plays in your browser';
+  return `<div class="file-size">${availability}${p.download ? ' · ' + esc(p.download) : ''}</div>`;
 }
 function projectLink(p, esc) {
   return /^https?:\/\//i.test(p.link || '')
@@ -62,7 +70,7 @@ function projectLink(p, esc) {
 }
 function quickAction(p, esc) {
   return (
-    gameLink(p, esc) ||
+    gameLink(p, esc, true) ||
     (p.film
       ? `<a href="${notesLink(p)}" class="quick-film ticket" aria-label="Watch film — ${esc(p.title)}">${icon('play')}Watch film</a>`
       : projectLink(p, esc))
@@ -88,7 +96,7 @@ const steps = (p) =>
   ].filter(([, body]) => body);
 function fallback(p, esc) {
   return `<article id="${esc(p.slug)}"><h2>${esc(p.title)}</h2>
-  ${gameLink(p, esc)}${projectLink(p, esc)}
+  ${gameLink(p, esc, true)}${projectLink(p, esc)}
   ${steps(p)
     .map(([heading, body]) => `<h3>${heading}</h3><p>${esc(body)}</p>`)
     .join('')}
@@ -230,7 +238,7 @@ function renderProject(projects, index, esc) {
         ${p.film ? `<button class="ticket watch" type="button">${icon('play')}Watch film${p.filmLength ? `<small>${esc(p.filmLength)}</small>` : ''}</button>` : ''}
         ${projectLink(p, esc)}
        </div>
-       ${play && p.download ? `<div class="file-size">Plays in your browser · ${esc(p.download)}</div>` : ''}
+       ${play && (p.download || isRavenloft(p)) ? gameSize(p, esc) : ''}
      </div>
      <div class="photo-wrap">${displayPhoto(p, esc)}${fleck('rays')}${shine('twinkle')}</div>
    </div>

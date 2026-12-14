@@ -121,6 +121,7 @@ change('src/main.js', [
 const shelf = `<nav id="shelf" aria-label="Portfolio">
       <a href="/explorations/"><svg viewBox="0 0 18 16" aria-hidden="true"><path d="M17 8H1.5m6.5-6.4L1.5 8 8 14.4"/></svg>Explorations</a>
       <a href="/explorations/#castle-ravenloft">Film &amp; gallery<svg viewBox="0 0 18 16" aria-hidden="true"><path d="M1 8h15.5M10 1.6 16.5 8 10 14.4"/></svg></a>
+      <span class="ravenloft-phone" role="note" hidden><svg viewBox="0 0 24 22" aria-hidden="true"><rect x="1.5" y="2" width="21" height="14" rx="1.5"/><path d="M12 16v4m-6 0h12"/></svg>Computer only</span>
     </nav>`;
 change('index.html', [
   ['<main id="stage">', '<main id="stage">\n    ' + shelf],
@@ -134,7 +135,8 @@ change('index.html', [
     `<title>Play Castle Ravenloft — Justin Restaino</title>
   <meta property="og:image" content="https://justinrestaino.com/media/explorations/ravenloft/J.jpg">
   <meta property="og:title" content="Play Castle Ravenloft — Justin Restaino">
-  <link rel="preload" as="image" href="./assets/gate.jpg">`,
+  <link rel="preload" as="image" href="./assets/gate.jpg">
+  <link rel="stylesheet" href="/explorations/ravenloft-phone.css">`,
   ],
 ]);
 const css = join(scratch, 'src/style.css');

@@ -143,11 +143,7 @@ test('each exploration has a unique share link and all referenced media exist', 
 
 test('the game tape links straight to play while film and gallery stay separate', () => {
   const html = collection(data.projects);
-  assert.ok(
-    html.includes(
-      'href="/explorations/castle-ravenloft/" class="game-link ticket" aria-label="Play game — Castle Ravenloft'
-    )
-  );
+  assert.ok(html.includes('href="/explorations/castle-ravenloft/" class="game-link ticket"'));
   assert.ok(
     html.includes(
       'href="/explorations/notes/castle-ravenloft/" class="tape" aria-label="Castle Ravenloft — Project notes"'
@@ -160,6 +156,20 @@ test('the game tape links straight to play while film and gallery stay separate'
     assert.ok(page.includes('href="/explorations/notes/castle-ravenloft/" class="tape"'));
     assert.doesNotMatch(page, /game-link|javascript:/);
   }
+});
+
+test('Ravenloft labels the phone controls while leaving other games and films alone', () => {
+  const game = data.projects.find((p) => p.slug === 'castle-ravenloft');
+  assert.match(collection([game]), /class="ravenloft-phone" hidden>Computer only<\/small>/);
+  const notes = renderCollection({ projects: [game] }, Site.esc, 0);
+  assert.match(notes, /class="file-size"><strong class="ravenloft-phone" hidden>Computer only<\/strong>/);
+  assert.match(notes, /class="ravenloft-desktop">Plays in your browser<\/span> · 280 MB/);
+  const other = { ...game, slug: 'other-game', game: '/explorations/other-game/' };
+  assert.doesNotMatch(renderCollection({ projects: [other] }, Site.esc, 0), /ravenloft-phone|Computer only/);
+  assert.doesNotMatch(collection(data.projects.filter((p) => !p.game)), /ravenloft-phone|Computer only/);
+  const css = readFileSync(new URL('explorations/ravenloft-phone.css', root), 'utf8');
+  assert.match(css, /any-pointer:coarse/);
+  assert.match(css, /orientation:landscape/);
 });
 
 test('Lost and Found uses the original film and stills and has its own playable tape', () => {
@@ -188,6 +198,8 @@ test('the web edition includes the game, all castle chunks and media credits', (
     const doc = readFileSync(file('index.html'), 'utf8');
     if (project.slug !== 'castle-ravenloft') continue;
     assert.match(doc, /id="view"/);
+    assert.ok(doc.includes('href="/explorations/ravenloft-phone.css"'));
+    assert.match(doc, /class="ravenloft-phone" role="note".+Computer only/);
     assert.match(doc, /id="start".+Begin hunt/);
     assert.match(doc, /href="\/explorations\/"/);
     const assets = [...doc.matchAll(/(?:src|href)="(\.\/assets\/index-[^"]+)"/g)].map((m) => file(m[1]));
