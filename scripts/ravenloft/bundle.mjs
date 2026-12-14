@@ -55,10 +55,9 @@ change('src/resources.js', [
     'const stream = halls(' + table + ')\n  const geos = []',
   ],
   [
-    'addGeometry(geos, await decode(worker, packet), table, palette)',
+    'const data=await decode(worker,packet)',
     `if(mobile){packet.table=table;packet.dress=mobile.dress}
-      const data=await decode(worker,packet)
-      addGeometry(geos,data,data.table??table,palette)`,
+      const data=await decode(worker,packet)`,
   ],
   ['[2560,1408,768],[4096,2048,1024]', '[1792,1152,768],[2048,1664,1024]'],
   // Pin the visibility offsets to the decoder in this script. Old cached
