@@ -15,7 +15,6 @@
   const isVideo = (m) => !!m && (m.type === 'video' || /\.(mp4|webm|mov)(\?|$)/i.test(m.src || ''));
   const fact = (c, k) => trim(((c && c.facts) || []).find((f) => trim(f.k) === k)?.v);
   const metric = (m) => esc(trim(m.n) + (m.suffix || ''));
-  const firstMetric = (c) => ((c && c.impact && c.impact.metrics) || []).find((m) => trim(m.n)) || null;
   const entry = (work, slug) => (work || []).find((p) => p.slug === slug) || null;
   const cardImage = (p) => (p.media && (isVideo(p.media) ? p.media.poster : p.media.src)) || '';
 
@@ -43,7 +42,7 @@
   const paras = (list) => (list || []).map(trim).filter(Boolean).map((t) => `<p>${esc(t)}</p>`).join('');
 
   /* ── Home ──────────────────────────────────────────────── */
-  function renderHome({ work, cases, home }) {
+  function renderHome({ work, home }) {
     const hero = home.hero || {};
     const loopSrc = [hero.loopSmall && `<source media="(max-width: 900px)" src="${attr(hero.loopSmall)}">`, hero.loop && `<source src="${attr(hero.loop)}">`].filter(Boolean).join('');
     const reel = `<section class="reel">` +
@@ -62,10 +61,8 @@
     const years = work.map((p) => +p.year).filter(Boolean);
     const span = years.length ? `${Math.min(...years)}–${Math.max(...years)}` : '';
     const cards = work.map((p) => {
-      const c = cases[p.slug] || {}, m = firstMetric(c);
       return `<a class="card" href="/project/${attr(p.slug)}/">` +
         `<div class="im"><img loading="lazy" decoding="async" src="${attr(cardImage(p))}" alt="${attr(p.short || p.title)}"></div>` +
-        (m ? `<div class="metric"><b>${metric(m)}</b><span>${esc(m.k)}</span></div>` : '') +
         `<h3>${esc(p.short || p.title)}</h3><div class="mono">${esc(trim((p.tags || [])[0]))}${p.year ? ' · ' + esc(p.year) : ''}</div></a>`;
     });
 
@@ -77,7 +74,7 @@
       `<section class="grid">${cards.join('')}</section>` +
       (logos.length ? `<section class="logos"><span class="mono">Clients &amp; partners</span><div class="row">${logos.join('')}</div></section>` : '');
   }
-  const homeKey = ({ work, cases, home }) => JSON.stringify({ work, home, m: work.map((p) => firstMetric(cases[p.slug])) });
+  const homeKey = ({ work, home }) => JSON.stringify({ work, home });
 
   /* ── Case study ────────────────────────────────────────── */
   const caseTitle = (slug, c, work) => trim(entry(work, slug)?.short) || trim(c.title) || slug;
@@ -141,11 +138,13 @@
 
   /* ── About ─────────────────────────────────────────────── */
   function renderAbout({ about: a }) {
+    const story = paras(a.story)
+      .replace('www.myslyde.com', '<a href="https://www.myslyde.com/">www.myslyde.com</a>')
+      .replace('Hit me up.', (text) => a.email ? `<a href="mailto:${attr(a.email)}">${text}</a>` : text);
     const rows = (list, cls, fn) => `<div class="rows">${(list || []).map((x) => `<div class="row ${cls}">${fn(x)}</div>`).join('')}</div>`;
     return `<section class="title"><div class="bar"><span class="mono">About</span></div><h1>${esc(a.name)}</h1>${a.bio ? `<p>${esc(a.bio)}</p>` : ''}</section>` +
       `<section class="about-hero">${a.portrait ? `<figure class="portrait"><img decoding="async" src="${attr(a.portrait)}" alt="${attr(a.name)}"></figure>` : ''}` +
-      `<div class="about-words">${a.philosophy ? `<div class="mono">How I work</div><p class="big">${esc(a.philosophy)}</p>` : ''}` +
-      `${a.mission ? `<div class="mono">What I’m after</div><p>${esc(a.mission)}</p>` : ''}</div></section>` +
+      `<div class="about-words">${story}</div></section>` +
       strip('facts highlights', (a.highlights || []).map((h, i) => `<div><span class="mono">${String(i + 1).padStart(2, '0')}</span><div class="v">${esc(h)}</div></div>`)) +
       ((a.disciplines || []).length ? sec('What I do', a.disciplines.map((d, i) =>
         `<div class="disc"><span class="mono">${String(i + 1).padStart(2, '0')}</span><div><h3>${esc(d.title)}</h3><p>${esc(d.body)}</p></div></div>`).join('') +
@@ -188,9 +187,7 @@
     const home = await get('/content/home.json');
     if (page.kind === 'home') {
       const work = (await get('/content/work.json')).projects;
-      const cs = await Promise.all(work.map((p) => get(`/content/projects/${p.slug}.json`).catch(() => ({}))));
-      const cases = Object.fromEntries(work.map((p, i) => [p.slug, cs[i]]));
-      key = homeKey({ work, cases, home }); html = () => renderHome({ work, cases, home });
+      key = homeKey({ work, home }); html = () => renderHome({ work, home });
     } else if (page.kind === 'case') {
       const [work, c] = await Promise.all([get('/content/work.json').then((w) => w.projects), get(`/content/projects/${page.slug}.json`)]);
       key = caseKey({ slug: page.slug, c, work }); html = () => renderCase({ slug: page.slug, c, work, dupes: page.dupes });

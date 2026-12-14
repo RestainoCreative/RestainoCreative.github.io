@@ -66,7 +66,8 @@
    },
    {
     "value": 14,
-    "label": "Years, editor to CD",
+    "suffix": "+",
+    "label": "Years of experience",
     "style": "normal"
    }
   ]
@@ -148,7 +149,7 @@
   }
  ],
  "intro": {
-  "lead": "Creative director for brand, marketing and technology.",
-  "sub": "I turn complex tech (AR, real-time, AI) into work anyone gets, and stay hands-on in the craft."
+  "lead": "I am a Creative Director, Technologist, Brand and Experiential enthusiast, and an AI native guru",
+  "sub": "with 14 years of experience creating moments that make people say 'wow.'"
  }
 }

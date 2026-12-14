@@ -35,7 +35,7 @@ const collection = json('content/explorations.json');
 const edition = ['explorations.mjs', 'fetch.mjs', 'explorations.css'].map(ver).join('');
 const client = `<script src="${JS}" data-explorations="/explorations.mjs?v=${edition}" defer></script>`;
 const HOME_TITLE = 'Justin Restaino — Creative Director, Brand + Technology';
-const HOME_DESC = 'Justin Restaino, 3× Emmy-winning creative director who turns complex technology (AR, real-time, AI) into brand work anyone gets, and still makes the thing.';
+const HOME_DESC = [home.intro?.lead, home.intro?.sub].filter(Boolean).join(' ') || HOME_TITLE;
 const DEFAULT_OG = `${SITE}/media/og-image.jpg`;
 
 // Link-preview scrapers prefer jpg/png: map a .webp to its original sibling when one exists.
@@ -134,8 +134,8 @@ const out = (p, s) => { write(p, s); n++; };
 out('index.html', page({
   kind: 'home', active: 'home', title: HOME_TITLE, desc: HOME_DESC, path: '/',
   extra: home.hero && home.hero.poster ? `\n<link rel="preload" as="image" href="${esc(home.hero.poster)}" />` : '',
-  main: Site.renderHome({ work, cases, home }),
-  data: { key: Site.fp(Site.homeKey({ work, cases, home })) },
+  main: Site.renderHome({ work, home }),
+  data: { key: Site.fp(Site.homeKey({ work, home })) },
 }));
 
 // Explorations is also an independent destination for bookmarks and shared links.
@@ -168,7 +168,7 @@ for (const [slug, c] of Object.entries(cases)) {
 // About — /about/ is canonical; /about.html serves the same page for old links.
 const aboutPage = page({
   kind: 'about', active: 'about', path: '/about/', title: 'About — Justin Restaino',
-  desc: 'About Justin Restaino — 3× Emmy-winning creative director for brand and technology, from editor and designer to directing a global team of 50+ artists.',
+  desc: about.bio || HOME_DESC,
   main: Site.renderAbout({ about }),
   data: { key: Site.fp(Site.aboutKey({ about })) },
 });

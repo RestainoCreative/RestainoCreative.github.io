@@ -22,31 +22,32 @@ test('esc escapes markup characters', () => {
 });
 
 test('home: 12 cards in work.json order, linking to static case pages', () => {
-  const h = Site.renderHome({ work, cases, home });
+  const h = Site.renderHome({ work, home });
   assert.equal(count(h, /class="card"/g), 12);
   const hrefs = [...h.matchAll(/class="card" href="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(hrefs, work.map((p) => `/project/${p.slug}/`));
   assert.match(h, /Phish – Sphere ’26/);
-  assert.match(h, /<b>150K\+<\/b>/);
+  assert.doesNotMatch(h, /class="metric"|150K\+/);
+  assert.match(kase('phish-sphere-2026'), /<b>150K\+<\/b>/);
 });
 
 test('home: record strip, intro, reel and logos', () => {
-  const h = Site.renderHome({ work, cases, home });
+  const h = Site.renderHome({ work, home });
   assert.match(h, /<b>3×<\/b>/);
   assert.match(h, /<b>1\.1B<\/b>/);
-  assert.match(h, /Creative director for brand, marketing and technology\./);
+  assert.match(h, /<b>14\+<\/b><span class="mono">Years of experience<\/span>/);
+  assert.ok(h.includes(Site.esc(home.intro.lead)));
+  assert.ok(h.includes(Site.esc(home.intro.sub)));
   assert.match(h, /data-reel/);
   assert.match(h, /1:45/);
   assert.match(h, /media="\(max-width: 900px\)" src="\/media\/hero-loop-720\.mp4"/);
   assert.equal(count(h, /class="logo"/g), 10);
 });
 
-test('home: a card whose case has no metrics shows no metric', () => {
-  const bare = structuredClone(cases);
-  bare['slyde'].impact = { metrics: [] };
-  const h = Site.renderHome({ work, cases: bare, home });
-  const slydeCard = h.slice(h.indexOf('href="/project/slyde/"'));
-  assert.doesNotMatch(slydeCard.slice(0, slydeCard.indexOf('</a>')), /class="metric"/);
+test('home: a case result change does not affect the work grid', () => {
+  const key = Site.homeKey({ work, home });
+  assert.equal(Site.homeKey({ work, home, cases }), key);
+  assert.notEqual(Site.homeKey({ work: work.slice(1), home }), key);
 });
 
 test('case with a film: video lead, sound button, results and approach', () => {
@@ -101,6 +102,10 @@ test('cases render without undefined or empty sections', () => {
 test('about: bio, disciplines, 10 experience rows, 4 awards', () => {
   const h = Site.renderAbout({ about });
   assert.match(h, /Justin Restaino/);
+  assert.ok(h.includes(Site.esc(about.bio)));
+  assert.equal(count(h.split('class="about-words">')[1].split('</div>')[0], /<p>/g), about.story.length);
+  assert.ok(h.includes('<a href="https://www.myslyde.com/">www.myslyde.com</a>'));
+  assert.ok(h.includes(`<a href="mailto:${about.email}">Hit me up.</a>`));
   assert.equal(count(h, /class="disc"/g), 3);
   assert.equal(count(h, /class="row xp"/g), 10);
   assert.equal(count(h, /class="row aw"/g), 4);
