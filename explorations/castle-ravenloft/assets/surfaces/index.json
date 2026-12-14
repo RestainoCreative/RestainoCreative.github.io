@@ -1,0 +1,571 @@
+{
+  "ash": {
+    "source": "medieval_wall_02",
+    "size": 4096,
+    "mean": [
+      86,
+      81,
+      74
+    ],
+    "height": 0.62083,
+    "dev": 0.0996
+  },
+  "blocks": {
+    "source": "medieval_blocks_03",
+    "size": 4096,
+    "mean": [
+      108,
+      102,
+      95
+    ],
+    "height": 0.60595,
+    "dev": 0.0863
+  },
+  "lime": {
+    "source": "rock_01",
+    "size": 2048,
+    "mean": [
+      93,
+      89,
+      85
+    ],
+    "height": 0.514,
+    "dev": 0.097
+  },
+  "paving": {
+    "source": "monastery_stone_floor",
+    "size": 3072,
+    "mean": [
+      88,
+      82,
+      76
+    ],
+    "height": 0.66501,
+    "dev": 0.08617
+  },
+  "stones": {
+    "source": "cobblestone_floor_06",
+    "size": 3072,
+    "mean": [
+      70,
+      66,
+      62
+    ],
+    "height": 0.64387,
+    "dev": 0.08754
+  },
+  "roof": {
+    "source": "roof_slates_02",
+    "size": 2048,
+    "mean": [
+      118,
+      110,
+      97
+    ],
+    "height": 0.49116,
+    "dev": 0.12911
+  },
+  "crag": {
+    "source": "dark_rock_02",
+    "size": 2048,
+    "mean": [
+      55,
+      49,
+      41
+    ],
+    "height": 0.599,
+    "dev": 0.087
+  },
+  "mud": {
+    "source": "brown_mud_leaves_01",
+    "size": 2048,
+    "mean": [
+      87,
+      73,
+      45
+    ],
+    "height": 0.28149,
+    "dev": 0.06381
+  },
+  "oak": {
+    "source": "rough_wood",
+    "size": 2048,
+    "mean": [
+      92,
+      85,
+      75
+    ],
+    "height": 0.80889,
+    "dev": 0.13509
+  },
+  "walnut": {
+    "source": "dark_wood",
+    "size": 2048,
+    "mean": [
+      91,
+      41,
+      23
+    ],
+    "height": 0.42211,
+    "dev": 0.04257
+  },
+  "boards": {
+    "source": "weathered_planks",
+    "size": 2048,
+    "mean": [
+      75,
+      63,
+      55
+    ],
+    "height": 0.856,
+    "dev": 0.069
+  },
+  "tree": {
+    "source": "jolcham_oak_bark_01",
+    "size": 1024,
+    "mean": [
+      72,
+      63,
+      45
+    ],
+    "height": 0,
+    "dev": 0.026
+  },
+  "oxide": {
+    "source": "rusty_metal_05",
+    "size": 2048,
+    "mean": [
+      165,
+      158,
+      153
+    ],
+    "height": 0.40901,
+    "dev": 0.01126
+  },
+  "brocade": {
+    "source": "quatrefoil_jacquard_fabric",
+    "size": 2048,
+    "mean": [
+      146,
+      3,
+      32
+    ],
+    "height": 0.46723,
+    "dev": 0.14424
+  },
+  "hide": {
+    "source": "brown_leather",
+    "size": 2048,
+    "mean": [
+      75,
+      42,
+      15
+    ],
+    "height": 0.53946,
+    "dev": 0.10663
+  },
+  "vein": {
+    "source": "marble_01",
+    "size": 2048,
+    "mean": [
+      173,
+      153,
+      118
+    ],
+    "height": 0.71109,
+    "dev": 0.20823
+  },
+  "plaster": {
+    "source": "medieval_wall_01",
+    "size": 2048,
+    "mean": [
+      164,
+      145,
+      119
+    ],
+    "height": 0.68041,
+    "dev": 0.14558
+  },
+  "rubble": {
+    "source": "castle_wall_slates",
+    "size": 2048,
+    "mean": [
+      87,
+      79,
+      64
+    ],
+    "height": 0.718,
+    "dev": 0.137
+  },
+  "gothic_statue": {
+    "source": "gothic_statue",
+    "size": 1024,
+    "mean": [
+      60,
+      54,
+      41
+    ],
+    "height": 0,
+    "dev": 0.108
+  },
+  "marble_bust_01": {
+    "source": "marble_bust_01",
+    "size": 1024,
+    "mean": [
+      160,
+      152,
+      138
+    ],
+    "height": 0,
+    "dev": 0
+  },
+  "lion_head": {
+    "source": "lion_head",
+    "size": 1024,
+    "mean": [
+      81,
+      75,
+      69
+    ],
+    "height": 0,
+    "dev": 0.079
+  },
+  "wine_barrel_01": {
+    "source": "wine_barrel_01",
+    "size": 1024,
+    "mean": [
+      75,
+      54,
+      37
+    ],
+    "height": 0,
+    "dev": 0.141
+  },
+  "wooden_bucket_01": {
+    "source": "wooden_bucket_01",
+    "size": 1024,
+    "mean": [
+      82,
+      55,
+      35
+    ],
+    "height": 0,
+    "dev": 0.153
+  },
+  "wooden_broom": {
+    "source": "wooden_broom",
+    "size": 1024,
+    "mean": [
+      131,
+      111,
+      94
+    ],
+    "height": 0,
+    "dev": 0.102
+  },
+  "crest": {
+    "source": "relics",
+    "size": 623,
+    "mean": [
+      100,
+      46,
+      31
+    ],
+    "height": 0,
+    "dev": 0
+  },
+  "portrait": {
+    "source": "relics",
+    "size": 623,
+    "mean": [
+      54,
+      35,
+      23
+    ],
+    "height": 0,
+    "dev": 0
+  },
+  "rose": {
+    "source": "relics",
+    "size": 623,
+    "mean": [
+      79,
+      51,
+      48
+    ],
+    "height": 0,
+    "dev": 0
+  },
+  "rug": {
+    "source": "relics",
+    "size": 623,
+    "mean": [
+      111,
+      67,
+      53
+    ],
+    "height": 0,
+    "dev": 0
+  },
+  "pine": {
+    "source": "wilds",
+    "size": 623,
+    "mean": [
+      71,
+      71,
+      48
+    ],
+    "height": 0,
+    "dev": 0
+  },
+  "grass": {
+    "source": "wilds",
+    "size": 623,
+    "mean": [
+      146,
+      123,
+      90
+    ],
+    "height": 0,
+    "dev": 0
+  },
+  "ivy": {
+    "source": "wilds",
+    "size": 623,
+    "mean": [
+      81,
+      84,
+      52
+    ],
+    "height": 0,
+    "dev": 0
+  },
+  "web": {
+    "source": "wilds",
+    "size": 623,
+    "mean": [
+      154,
+      146,
+      142
+    ],
+    "height": 0,
+    "dev": 0
+  },
+  "hunt": {
+    "source": "devotion",
+    "size": 623,
+    "mean": [
+      109,
+      89,
+      65
+    ],
+    "height": 0,
+    "dev": 0
+  },
+  "angel": {
+    "source": "devotion",
+    "size": 623,
+    "mean": [
+      96,
+      77,
+      56
+    ],
+    "height": 0,
+    "dev": 0
+  },
+  "fresco": {
+    "source": "devotion",
+    "size": 623,
+    "mean": [
+      148,
+      121,
+      96
+    ],
+    "height": 0,
+    "dev": 0
+  },
+  "carving": {
+    "source": "devotion",
+    "size": 623,
+    "mean": [
+      107,
+      77,
+      55
+    ],
+    "height": 0,
+    "dev": 0
+  },
+  "leaded": {
+    "source": "procedural",
+    "size": 512,
+    "mean": [
+      180,
+      180,
+      180
+    ],
+    "height": 0,
+    "dev": 0
+  },
+  "linen": {
+    "source": "procedural",
+    "size": 512,
+    "mean": [
+      240,
+      240,
+      240
+    ],
+    "height": 0,
+    "dev": 0
+  },
+  "bryum": {
+    "source": "concrete_moss",
+    "size": 1024,
+    "mean": [
+      88,
+      87,
+      30
+    ],
+    "height": 0.598,
+    "dev": 0.007
+  },
+  "leaves": {
+    "source": "forest_leaves_02",
+    "size": 1024,
+    "mean": [
+      105,
+      84,
+      44
+    ],
+    "height": 0.423,
+    "dev": 0.113
+  },
+  "lichen": {
+    "source": "lichen_rock",
+    "size": 1024,
+    "mean": [
+      63,
+      53,
+      43
+    ],
+    "height": 0.56,
+    "dev": 0.168
+  },
+  "salts": {
+    "source": "worn_mossy_plasterwall",
+    "size": 1024,
+    "mean": [
+      130,
+      125,
+      113
+    ],
+    "height": 0.505,
+    "dev": 0.027
+  },
+  "tatyana": {
+    "source": "New oil portrait after p.67",
+    "size": 1402,
+    "mean": [
+      64,
+      41,
+      30
+    ],
+    "height": 0,
+    "dev": 0,
+    "decal": true
+  },
+  "count": {
+    "source": "Private campaign art, p.8",
+    "size": 1568,
+    "mean": [
+      37,
+      28,
+      30
+    ],
+    "height": 0,
+    "dev": 0,
+    "decal": true
+  },
+  "heraldry": {
+    "source": "Ravenloft heraldry, p.239",
+    "size": 768,
+    "mean": [
+      92,
+      32,
+      31
+    ],
+    "height": 0,
+    "dev": 0,
+    "decal": true
+  },
+  "spruce": {
+    "source": "Parametric evergreen shoots, tools/sprigs.py",
+    "size": 2048,
+    "mean": [
+      83,
+      111,
+      61
+    ],
+    "height": 0,
+    "dev": 0,
+    "decal": true
+  },
+  "revel": {
+    "source": "Fey diptych for the servants’ wardrobe, K34",
+    "size": 1254,
+    "mean": [
+      70,
+      54,
+      41
+    ],
+    "height": 0,
+    "dev": 0,
+    "decal": true
+  },
+  "daybook": {
+    "source": "The roll and loose accounts in the king’s counting room, K30",
+    "size": 2048,
+    "mean": [
+      206,
+      180,
+      140
+    ],
+    "height": 0,
+    "dev": 0,
+    "decal": true
+  },
+  "nuptials": {
+    "source": "Four original narrative oil panels for the Rooms of Weeping, K36",
+    "size": 1536,
+    "mean": [
+      79,
+      67,
+      60
+    ],
+    "height": 0,
+    "dev": 0,
+    "decal": true
+  },
+  "codex-a": {
+    "source": "Castle manuscripts, six original illuminated spreads",
+    "size": 2048,
+    "mean": [
+      201,
+      176,
+      130
+    ],
+    "height": 0,
+    "dev": 0,
+    "decal": true
+  },
+  "fell": {
+    "source": "mossy_rock",
+    "size": 2048,
+    "mean": [
+      97,
+      96,
+      78
+    ],
+    "height": 0.606,
+    "dev": 0.156
+  }
+}

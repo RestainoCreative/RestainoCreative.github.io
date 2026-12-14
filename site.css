@@ -168,3 +168,35 @@ img, video { display: block; max-width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) { .im img { transition: none; } }
+
+/* The entry point is the only part of Explorations on the standard site. */
+.top nav { align-items: center; }
+.top .explore { display: flex; align-items: center; gap: 8px; color: var(--ink); font-weight: 500; }
+.explore i {
+  display: inline-block; width: 1.35em; height: 1.35em; flex: none; background: currentColor;
+  clip-path: polygon(44% 0, 56% 34%, 81% 7%, 68% 40%, 100% 38%, 69% 53%, 96% 81%, 60% 66%, 57% 100%, 45% 69%, 21% 91%, 32% 58%, 0 62%, 28% 46%, 4% 19%, 40% 34%);
+}
+.explore[aria-busy=true] { cursor: progress; }
+@media (prefers-reduced-motion: no-preference) {
+  .explore[aria-busy=true] i { animation: turning 1.2s linear infinite; }
+  @keyframes turning { to { transform: rotate(1turn); } }
+}
+@media (max-width: 770px) {
+  .top .name span { display: none; }
+  .top nav { gap: 14px; }
+}
+@media (max-width: 530px) {
+  .top { padding: 0 14px; gap: 8px; }
+  .top .name { font-size: 14px; }
+  .top nav { font-size: 13px; gap: 11px; }
+  .top .explore { gap: 5px; }
+}
+@media (max-width: 395px) {
+  .top { padding: 0 11px; }
+  .top .name { font-size: 13px; }
+  .top nav { font-size: 12px; gap: 9px; }
+}
+@media (max-width: 350px) {
+  .top .name { white-space: normal; max-width: 65px; line-height: 1.1; }
+  .top .explore i { display: none; }
+}

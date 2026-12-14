@@ -3,6 +3,6 @@
   "private": true,
   "scripts": {
     "build": "./build.sh",
-    "test": "node --test scripts/site.test.mjs"
+    "test": "node --test scripts/*.test.mjs"
   }
 }

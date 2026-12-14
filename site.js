@@ -23,7 +23,8 @@
   function header(active) {
     const link = (href, label, key) => `<a href="${href}"${active === key ? ' aria-current="page"' : ''}>${label}</a>`;
     return `<header class="top"><a class="name" href="/">Justin Restaino<span>Creative Director</span></a>` +
-      `<nav>${link('/#work', 'Work', 'work')}${link('/about/', 'About', 'about')}<a href="#contact">Contact</a></nav></header>`;
+      `<nav>${link('/#work', 'Work', 'work')}${link('/about/', 'About', 'about')}<a href="#contact">Contact</a>` +
+      `<a class="explore" href="/explorations/"><i aria-hidden="true"></i>Explorations</a></nav></header>`;
   }
 
   function footer(home) {
@@ -201,9 +202,44 @@
     if (fp(JSON.stringify(home.contact || {})) !== page.foot) doc.querySelector('.foot').outerHTML = footer(home);
   }
 
+  // Keep the immersive page and its media off the regular portfolio's load path.
+  function explorations(doc, data) {
+    const entry = doc.querySelector('.top .explore');
+    const moduleURL = doc.querySelector('script[data-explorations]')?.dataset.explorations;
+    if (!moduleURL) return;
+    let ready;
+    const load = () => ready ||= import(moduleURL).then(module => module.prepare(esc, data));
+    if (data) {
+      load().then(open => open()).catch(() => { /* The standalone page also works without animation. */ });
+      return;
+    }
+    if (!entry) return;
+    const warm = () => load().catch(() => { ready = null; });
+    entry.addEventListener('pointerenter', warm);
+    entry.addEventListener('focus', warm);
+    entry.addEventListener('pointerdown', warm);
+    entry.addEventListener('click', async event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      if (entry.getAttribute('aria-busy') === 'true') return;
+      entry.setAttribute('aria-busy', 'true');
+      try {
+        const open = await load();
+        await open(entry);
+      } catch {
+        location.assign(entry.href);
+      } finally {
+        entry.removeAttribute('aria-busy');
+      }
+    });
+  }
+
   function boot() {
     if (typeof document === 'undefined') return;
     const start = () => {
+      const standalone = document.getElementById('exploration-data');
+      explorations(document, standalone && JSON.parse(standalone.textContent));
+      if (standalone) return;
       bind(document);
       const el = document.getElementById('page-data');
       if (!el || !/^https?:$/.test(location.protocol)) return;

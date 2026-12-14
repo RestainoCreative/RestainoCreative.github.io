@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#090d11">
+  <meta name="description" content="Enter Castle Ravenloft as a cleric of the Morninglord. Follow the Tarokka reading, shatter the Heart of Sorrow and confront Strahd in first person.">
+  <link rel="icon" type="image/svg+xml" href="./crest.svg">
+  <title>Play Castle Ravenloft — Justin Restaino</title>
+  <meta property="og:image" content="https://justinrestaino.com/media/explorations/ravenloft/J.jpg">
+  <meta property="og:title" content="Play Castle Ravenloft — Justin Restaino">
+  <link rel="preload" as="image" href="./assets/gate.jpg">
+  <script type="module" crossorigin src="./assets/index-NpbVlMWz.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D0GvTQLH.css">
+</head>
+<body data-mode="loading">
+  <main id="stage">
+    <nav id="shelf" aria-label="Portfolio">
+      <a href="/explorations/"><svg viewBox="0 0 18 16" aria-hidden="true"><path d="M17 8H1.5m6.5-6.4L1.5 8 8 14.4"/></svg>Explorations</a>
+      <a href="/explorations/#castle-ravenloft">Film &amp; gallery<svg viewBox="0 0 18 16" aria-hidden="true"><path d="M1 8h15.5M10 1.6 16.5 8 10 14.4"/></svg></a>
+    </nav>
+    <div id="poster" aria-hidden="true"></div>
+    <canvas id="view" aria-label="First-person view"></canvas>
+    <canvas id="hdr" aria-label="First-person view in HDR" hidden></canvas>
+    <div id="opening">
+      <header id="title">
+        <div class="emblem" aria-hidden="true"></div>
+        <span class="crestline"><i></i>Castle<i></i></span>
+        <h1>Ravenloft</h1>
+        <div class="subtitle"><i></i>Curse of Strahd<i></i></div>
+        <div id="arrival">
+          <div id="loading" role="progressbar" aria-label="Loading Ravenloft" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span><b></b></span><small data-progress="0%">The mists part</small>
+          </div>
+          <div id="begin">
+            <button id="start" class="wax" data-do="start" disabled>Begin hunt</button>
+            <div id="level" role="group" aria-label="Difficulty">
+              <button data-do="easier" aria-label="Previous difficulty" data-icon="left"></button>
+              <button data-do="difficulty" id="difficulty" title="Choose difficulty">Vigil</button>
+              <button data-do="harder" aria-label="Next difficulty" data-icon="right"></button>
+            </div>
+            <p id="levelInfo" role="status"></p>
+          </div>
+        </div>
+      </header>
+      <div id="fan-project">Unofficial fan project · <a href="./THIRD-PARTY.txt" target="_blank" rel="noopener">Credits</a></div>
+      <footer class="title-tools">
+        <div><button data-do="settings" data-icon="gear">Settings</button>
+          <button data-do="controls" data-icon="key">Controls</button></div>
+        <div><button data-do="audio" aria-label="Sound" data-icon="sound" class="audio"></button>
+          <button data-do="screen" aria-label="Full screen" data-icon="expand"></button></div>
+      </footer>
+    </div>
+    <div id="glass" aria-hidden="true"></div>
+    <div id="walking" hidden>
+      <div id="action-zone">
+        <div id="wheel"><i></i></div>
+      </div>
+      <header id="location" aria-live="polite"></header>
+      <aside id="thread"></aside>
+      <div id="bearing" hidden><i></i><b></b></div>
+      <div id="focus"></div>
+      <div id="interact" hidden></div>
+      <div id="touch"></div>
+      <div id="herald"></div>
+      <div id="shortcuts"></div>
+      <div id="tutorial" hidden></div>
+      <div id="veil" aria-hidden="true"></div>
+    </div>
+    <section id="battle" hidden aria-label="Turn-based combat">
+      <div id="enemy"></div>
+      <div id="field"></div>
+      <ol id="exchange" aria-live="polite"></ol>
+      <div id="initiative"></div>
+      <div id="bars"></div>
+      <div id="combat-log" hidden></div>
+    </section>
+    <section id="dialog" hidden role="dialog" aria-modal="true" aria-labelledby="voice"></section>
+    <aside id="messages" role="status" aria-live="polite"></aside>
+    <section id="book" role="dialog" aria-modal="true" hidden aria-label="Journal and settings"></section>
+    <section id="epilogue" hidden aria-label="The last watch">
+      <div class="crossing"></div>
+      <div class="caption" hidden role="status" aria-live="polite"><b></b><span></span></div>
+      <button data-do="ending-skip" aria-keyshortcuts="Escape Space">Skip scene</button>
+    </section>
+    <section id="ending" hidden aria-label="The end of the hunt"></section>
+    <div id="transit" aria-live="polite"></div>
+    <section id="fatal" hidden><h2>The gates are closed</h2><p></p><button data-do="retry-load">Try again</button></section>
+    <noscript>Ravenloft needs JavaScript and WebGL 2 to run.</noscript>
+  </main>
+</body>
+</html>

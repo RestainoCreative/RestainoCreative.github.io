@@ -2,6 +2,7 @@
 // Pages ship fully rendered (fast, readable without JavaScript, right link previews); in the
 // browser site.js re-renders a page if its CMS JSON changed after this build.
 // Run: ./build.sh  (or: node scripts/build.mjs)
+import { renderCollection } from '../explorations.mjs';
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -30,6 +31,9 @@ const dupes = JSON.parse(execFileSync('python3', [join(ROOT, 'scripts/dupes.py')
 
 const CSS = `/site.css?v=${ver('site.css')}`;
 const JS = `/site.js?v=${ver('site.js')}`;
+const collection = json('content/explorations.json');
+const edition = ['explorations.mjs', 'fetch.mjs', 'explorations.css'].map(ver).join('');
+const client = `<script src="${JS}" data-explorations="/explorations.mjs?v=${edition}" defer></script>`;
 const HOME_TITLE = 'Justin Restaino — Creative Director, Brand + Technology';
 const HOME_DESC = 'Justin Restaino, 3× Emmy-winning creative director who turns complex technology (AR, real-time, AI) into brand work anyone gets, and still makes the thing.';
 const DEFAULT_OG = `${SITE}/media/og-image.jpg`;
@@ -101,7 +105,7 @@ ${Site.header(active)}
 <main>${main}</main>
 ${Site.footer(home)}
 ${data ? dataTag({ kind, foot, ...data }) : ''}
-<script src="${JS}" defer></script>
+${client}
 </body>
 </html>
 `;
@@ -133,6 +137,21 @@ out('index.html', page({
   main: Site.renderHome({ work, cases, home }),
   data: { key: Site.fp(Site.homeKey({ work, cases, home })) },
 }));
+
+// Explorations is also an independent destination for bookmarks and shared links.
+const explorationMeta = head({
+  title: 'Creative Explorations — Justin Restaino', desc: collection.intro, path: '/explorations/',
+  image: ogImage({ hero: { type: 'image', src: collection.projects[0]?.cover } }),
+  extra: `\n<link rel="stylesheet" href="/explorations.css?v=${edition}" />`,
+});
+out('explorations/index.html', `${explorationMeta}
+<body class="page-explorations">
+<main>${renderCollection(collection, esc)}</main>
+<script id="exploration-data" type="application/json">${JSON.stringify(collection).replace(/</g, '\\u003c')}</script>
+${client}
+</body>
+</html>
+`);
 
 // Case studies — every case file, listed or not, so old links keep working.
 for (const [slug, c] of Object.entries(cases)) {

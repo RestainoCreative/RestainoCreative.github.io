@@ -3,5 +3,5 @@
 # site.css or content, then commit the regenerated .html files.
 set -e
 cd "$(dirname "$0")"
-node --test scripts/site.test.mjs > /dev/null || { node --test scripts/site.test.mjs; exit 1; }
+node --test scripts/*.test.mjs > /dev/null || { node --test scripts/*.test.mjs; exit 1; }
 node scripts/build.mjs

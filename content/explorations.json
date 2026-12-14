@@ -1,0 +1,150 @@
+{
+  "intro": "A collection of side projects, from AI experiments to playable worlds.",
+  "projects": [
+    {
+      "slug": "castle-ravenloft",
+      "title": "Castle Ravenloft",
+      "category": "First-person game",
+      "year": "2026",
+      "description": "I turned the floor plans in Curse of Strahd into a first-person game. Cross the drawbridge, have your fortune read, and follow the clues to find Strahd.",
+      "cover": "/media/explorations/ravenloft/J.webp",
+      "game": "/explorations/castle-ravenloft/",
+      "download": "280 MB",
+      "film": "/media/explorations/ravenloft/walkthrough.mp4",
+      "soundtrack": "/media/explorations/ravenloft/vespers.m4a",
+      "track": "Vespers in the Rain",
+      "gallery": [
+        {
+          "title": "The Drawbridge",
+          "image": "/media/explorations/ravenloft/J.webp",
+          "thumb": "/media/explorations/ravenloft/J-thumb.webp"
+        },
+        {
+          "title": "Chapel",
+          "image": "/media/explorations/ravenloft/K15.webp",
+          "thumb": "/media/explorations/ravenloft/K15-thumb.webp"
+        },
+        {
+          "title": "Heart of Sorrow",
+          "image": "/media/explorations/ravenloft/K20.webp",
+          "thumb": "/media/explorations/ravenloft/K20-thumb.webp"
+        },
+        {
+          "title": "Study",
+          "image": "/media/explorations/ravenloft/K37.webp",
+          "thumb": "/media/explorations/ravenloft/K37-thumb.webp"
+        },
+        {
+          "title": "Dining Hall",
+          "image": "/media/explorations/ravenloft/K10.webp",
+          "thumb": "/media/explorations/ravenloft/K10-thumb.webp"
+        },
+        {
+          "title": "Front Courtyard",
+          "image": "/media/explorations/ravenloft/K1.webp",
+          "thumb": "/media/explorations/ravenloft/K1-thumb.webp"
+        },
+        {
+          "title": "Dungeon Hall",
+          "image": "/media/explorations/ravenloft/K73.webp",
+          "thumb": "/media/explorations/ravenloft/K73-thumb.webp"
+        },
+        {
+          "title": "Catacombs",
+          "image": "/media/explorations/ravenloft/K84.webp",
+          "thumb": "/media/explorations/ravenloft/K84-thumb.webp"
+        },
+        {
+          "title": "Carriage House",
+          "image": "/media/explorations/ravenloft/K4.webp",
+          "thumb": "/media/explorations/ravenloft/K4-thumb.webp"
+        },
+        {
+          "title": "Overlook",
+          "image": "/media/explorations/ravenloft/K6.webp",
+          "thumb": "/media/explorations/ravenloft/K6-thumb.webp"
+        },
+        {
+          "title": "Great Entry",
+          "image": "/media/explorations/ravenloft/K8.webp",
+          "thumb": "/media/explorations/ravenloft/K8-thumb.webp"
+        },
+        {
+          "title": "Guests’ Hall",
+          "image": "/media/explorations/ravenloft/K9.webp",
+          "thumb": "/media/explorations/ravenloft/K9-thumb.webp"
+        },
+        {
+          "title": "Grand Landing",
+          "image": "/media/explorations/ravenloft/K19.webp",
+          "thumb": "/media/explorations/ravenloft/K19-thumb.webp"
+        },
+        {
+          "title": "Audience Hall",
+          "image": "/media/explorations/ravenloft/K25.webp",
+          "thumb": "/media/explorations/ravenloft/K25-thumb.webp"
+        },
+        {
+          "title": "King’s Accountant",
+          "image": "/media/explorations/ravenloft/K30.webp",
+          "thumb": "/media/explorations/ravenloft/K30-thumb.webp"
+        },
+        {
+          "title": "Servants’ Upper Floor",
+          "image": "/media/explorations/ravenloft/K34.webp",
+          "thumb": "/media/explorations/ravenloft/K34-thumb.webp"
+        },
+        {
+          "title": "Lounge",
+          "image": "/media/explorations/ravenloft/K49.webp",
+          "thumb": "/media/explorations/ravenloft/K49-thumb.webp"
+        },
+        {
+          "title": "Tower Roof",
+          "image": "/media/explorations/ravenloft/K57.webp",
+          "thumb": "/media/explorations/ravenloft/K57-thumb.webp"
+        },
+        {
+          "title": "North Tower Peak",
+          "image": "/media/explorations/ravenloft/K60.webp",
+          "thumb": "/media/explorations/ravenloft/K60-thumb.webp"
+        },
+        {
+          "title": "Servants’ Hall",
+          "image": "/media/explorations/ravenloft/K62.webp",
+          "thumb": "/media/explorations/ravenloft/K62-thumb.webp"
+        },
+        {
+          "title": "Hall of Bones",
+          "image": "/media/explorations/ravenloft/K67.webp",
+          "thumb": "/media/explorations/ravenloft/K67-thumb.webp"
+        },
+        {
+          "title": "Chamberlain’s Office",
+          "image": "/media/explorations/ravenloft/K72.webp",
+          "thumb": "/media/explorations/ravenloft/K72-thumb.webp"
+        },
+        {
+          "title": "Brazier Room",
+          "image": "/media/explorations/ravenloft/K78.webp",
+          "thumb": "/media/explorations/ravenloft/K78-thumb.webp"
+        },
+        {
+          "title": "Sergei’s Tomb",
+          "image": "/media/explorations/ravenloft/K85.webp",
+          "thumb": "/media/explorations/ravenloft/K85-thumb.webp"
+        },
+        {
+          "title": "Strahd’s Tomb",
+          "image": "/media/explorations/ravenloft/K86.webp",
+          "thumb": "/media/explorations/ravenloft/K86-thumb.webp"
+        },
+        {
+          "title": "Tomb of King Barov and Queen Ravenovia",
+          "image": "/media/explorations/ravenloft/K88.webp",
+          "thumb": "/media/explorations/ravenloft/K88-thumb.webp"
+        }
+      ]
+    }
+  ]
+}
