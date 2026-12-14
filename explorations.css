@@ -607,3 +607,73 @@ dialog.gateway::backdrop { background:transparent; }
   }
   .universe *, .universe ::before, .universe ::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
 }
+
+/* Nose boop reward. Keep every hit target inside the illustrated masthead. */
+.sunshine :is(.boop-sign,.pup-fur,.pup-club) { position:absolute; pointer-events:auto; }
+.fetch:not(.fetch-ready) .sunshine :is(.boop-sign,.pup-club,.pup-fur) { display:none; }
+.sunshine .pup-fur { border-radius:50%; cursor:grab; touch-action:none; }
+.sunshine .pup-fur:active { cursor:grabbing; }
+.pup-club { container-type:size; }
+.pup-heading { position:absolute; width:75%; left:8%; top:-1%; height:25%; transform:rotate(-3deg); }
+.pup-heading .punch { width:100%; height:100%; filter:drop-shadow(.75cqw .8cqw 0 var(--cream)); }
+.pup-club .pup-close {
+  position:absolute; right:2%; top:2%; width:clamp(33px,9cqw,74px); aspect-ratio:1;
+  border:clamp(2px,.55cqw,5px) solid; background:var(--cream); border-radius:48% 54% 45% 52%;
+  display:grid; place-items:center; box-shadow:.44cqw .48cqw var(--ink); transform:rotate(7deg);
+}
+.pup-close::before { content:""; position:absolute; inset:-7px; }
+.pup-close .glyph { width:60%; height:auto; }
+.pup-close:hover { background:var(--pink); }
+.pup-choices { position:absolute; inset:29% 3% 20%; display:flex; gap:5%; }
+.pup-prop {
+  position:absolute; pointer-events:none; z-index:3; width:clamp(76px,10vw,168px);
+  transform:translate(-50%,-50%) rotate(-13deg); filter:drop-shadow(3px 4px var(--ink));
+}
+.pup-club .pup-action {
+  touch-action:none; user-select:none; -webkit-user-select:none;
+  --angle:-5deg; position:relative; width:30%; height:100%; transform:rotate(var(--angle));
+  border:clamp(2px,.6cqw,5px) solid; box-shadow:.8cqw .9cqw var(--ink);
+  border-radius:8% 6% 9% 7%; background:var(--mint);
+  transition:transform .16s ease-out, box-shadow .15s;
+}
+.pup-club .pup-action:nth-child(2) { --angle:2.5deg; background:var(--sky); }
+.pup-club .pup-action:nth-child(3) { --angle:-3deg; background:var(--pink); }
+.pup-doodle { position:absolute; top:2%; left:7%; width:86%; height:52%; transform:rotate(-8deg); }
+[data-care=treat] .pup-doodle { transform:rotate(-21deg); }
+[data-care=pet] .pup-doodle { transform:rotate(12deg); }
+.pup-action .punch { position:absolute; height:22%; top:54%; width:61%; left:19.5%; }
+[data-care=bath] .punch { width:52%; left:24%; }
+[data-care=pet] .punch { width:41%; left:29.5%; }
+.pup-hearts { display:flex; position:absolute; height:15%; top:80%; left:10%; width:80%; gap:5%; justify-content:center; }
+.pup-hearts svg { height:100%; width:auto; color:var(--cream); }
+.pup-hearts svg.full { color:#ff443a; }
+.pup-hearts svg:nth-child(2) { transform:rotate(7deg); }
+.pup-voice {
+  position:absolute; left:8%; bottom:-1%; width:84%; height:15%;
+  display:grid; place-items:center; border:clamp(2px,.5cqw,5px) solid;
+  font:600 4.1cqw/1 var(--sans); letter-spacing:-.04em; background:var(--cream);
+  border-radius:2% 3% 2% 5% / 25% 21% 28% 20%; transform:rotate(-1deg);
+}
+.pup-voice::after { content:""; position:absolute; right:6%; bottom:98%; width:7%; height:35%;
+  border-left:clamp(2px,.5cqw,5px) solid; border-top:clamp(2px,.5cqw,5px) solid;
+  background:var(--cream); transform:skew(-30deg) rotate(16deg); clip-path:polygon(0 0,100% 100%,0 100%); }
+@media (hover:hover) {
+  .pup-action:hover { transform:translateY(-5%) rotate(1deg) scale(1.04); }
+}
+.pup-action:active { transform:translate(.7cqw,.7cqw) rotate(var(--angle)); box-shadow:0 0; }
+@media (max-width:720px), (max-aspect-ratio:9/10), (max-height:530px) and (orientation:landscape) {
+  .pup-heading { display:none; }
+  .pup-voice { left:4%; top:0; width:77%; height:26%; font-size:clamp(13px,4.3cqw,24px); }
+  .pup-voice::after { display:none; }
+  .pup-club .pup-close { top:-1%; right:3%; }
+  .pup-choices { inset:35% 3% 2%; }
+  .pup-club .pup-action { --angle:-3deg; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .pup-club:not([hidden]) .pup-action { animation:pup-deal .29s cubic-bezier(.2,.78,.32,1.36) backwards; }
+  .pup-club:not([hidden]) .pup-action:nth-child(2) { animation-delay:.06s; }
+  .pup-club:not([hidden]) .pup-action:nth-child(3) { animation-delay:.12s; }
+  .pup-hearts .full { animation:pup-pop .34s ease-out; }
+  @keyframes pup-deal { from { transform:translateY(12%) scale(.45) rotate(-14deg); opacity:0; } }
+  @keyframes pup-pop { 40% { scale:1.45; } }
+}

@@ -32,7 +32,7 @@ const dupes = JSON.parse(execFileSync('python3', [join(ROOT, 'scripts/dupes.py')
 const CSS = `/site.css?v=${ver('site.css')}`;
 const JS = `/site.js?v=${ver('site.js')}`;
 const collection = json('content/explorations.json');
-const edition = ['explorations.mjs', 'fetch.mjs', 'tape-art.mjs', 'explorations.css'].map(ver).join('');
+const edition = ['explorations.mjs', 'fetch.mjs', 'pup.mjs', 'tape-art.mjs', 'explorations.css'].map(ver).join('');
 const builtTapes = collection.projects.map(p => p.slug).join(' ');
 const client = `<script src="${JS}" data-explorations="/explorations.mjs?v=${edition}" data-tapes="${esc(builtTapes)}" defer></script>`;
 const HOME_TITLE = 'Justin Restaino — Creative Director, Brand + Technology';

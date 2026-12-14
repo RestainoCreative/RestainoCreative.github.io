@@ -2,6 +2,7 @@
 // All animation is in seconds. Positions are measured in poster coordinates.
 
 import { cuts as shapes, marker } from './tape-art.mjs';
+import { installCare, drawings } from './pup.mjs';
 const tau = Math.PI * 2;
 const clamp = (x, l = 0, h = 1) => Math.max(l, Math.min(h, x));
 const mix = (a, b, v) => a + (b - a) * v;
@@ -139,8 +140,7 @@ export function photograph(doc = document) {
       g.restore();
       return;
     }
-    if (n.matches('.explore i'))
-      burst(g, r.x + r.width / 2, r.y + r.height / 2, r.width * 0.51, 8, ink, -0.14, 0.36);
+    if (n.matches('.explore i')) burst(g, r.x + r.width / 2, r.y + r.height / 2, r.width * 0.51, 8, ink, -0.14, 0.36);
     if (parseFloat(css.borderBottomWidth)) line(g, [r.left, r.bottom, r.right, r.bottom], css.borderBottomColor, 1);
     if (parseFloat(css.borderRightWidth)) line(g, [r.right, r.top, r.right, r.bottom], css.borderRightColor, 1);
     for (const child of n.childNodes) {
@@ -173,9 +173,7 @@ export function photograph(doc = document) {
   const metrics = Array.from(doc.querySelectorAll('.record b,.results b'))
     .slice(0, 5)
     .map((b) => b.textContent);
-  const crumbs = metrics.length
-    ? metrics
-    : Array.from(doc.querySelectorAll('.top nav a')).map((a) => a.textContent);
+  const crumbs = metrics.length ? metrics : Array.from(doc.querySelectorAll('.top nav a')).map((a) => a.textContent);
   return {
     frame,
     crumbs,
@@ -219,7 +217,11 @@ function marquee(g, x, y, s, angle, t, life, wave) {
 // coordinates, so it follows the ears, jaw, and squash of the sneeze.
 function slideDeck(g, t, progress) {
   local(g, 289, -91 + 7 * Math.cos(t * 4), 0.17, progress);
-  for (const [angle, paper] of [[-0.91, '#7132ed'], [-0.46, '#c4adff'], [0, milk]]) {
+  for (const [angle, paper] of [
+    [-0.91, '#7132ed'],
+    [-0.46, '#c4adff'],
+    [0, milk],
+  ]) {
     local(g, -38, 27, angle * progress);
     path(g, 'M-13 -94L137 -98L141 3L-16 5Z', paper, ink, 8);
     g.restore();
@@ -292,13 +294,7 @@ function scrawl(g, txt, x, y, h, color, tilt = 0, th = 5) {
 
 function paw(g, x, y, s, a) {
   local(g, x, y, a, s);
-  path(
-    g,
-    'M-75 0 C-78 -76 61 -67 71 -8 C110 33 69 68 39 52 C31 77 -3 75 -17 58 C-63 75 -96 38 -75 0Z',
-    pup,
-    ink,
-    8
-  );
+  path(g, 'M-75 0 C-78 -76 61 -67 71 -8 C110 33 69 68 39 52 C31 77 -3 75 -17 58 C-63 75 -96 38 -75 0Z', pup, ink, 8);
   path(g, 'M-77 27Q-56 55 -20 43Q12 67 37 38Q61 52 80 25Q76 61 39 47Q18 76 -16 54Q-56 70 -77 27Z', blush);
   path(g, 'M-18 57Q-32 35 -22 14M39 52Q26 36 31 17', null, ink, 7);
   path(g, 'M-55 -11Q-43 -28 -21 -30M-8 -32L-1 -32', null, '#ff9780', 9);
@@ -371,13 +367,7 @@ function paintDog(g, t, q) {
   }
   // Ears, a brushed tail of hair and a heavy collar.
   local(g, -177, -157, -0.42 + 0.26 * Math.sin(5.2 * t) + tilt);
-  path(
-    g,
-    'M34 -65 Q-52 -155 -107 -62 C-187 25 -233 135 -181 185 C-123 242 -90 148 -56 97 Q-7 35 34 22 Z',
-    ink,
-    ink,
-    8
-  );
+  path(g, 'M34 -65 Q-52 -155 -107 -62 C-187 25 -233 135 -181 185 C-123 242 -90 148 -56 97 Q-7 35 34 22 Z', ink, ink, 8);
   path(g, 'M-106 -38 Q-152 -5 -182 76 M-63 -68 Q-88 -63 -98 -52', null, '#514247', 10);
   g.restore();
   local(g, 146, -197, -0.26 - 0.24 * Math.sin(t * 5.2) + tilt);
@@ -397,13 +387,7 @@ function paintDog(g, t, q) {
   local(g, 0, 0, 0, 1 + 0.105 * chew, 1 - 0.086 * chew);
   path(g, facePath, pup, ink, 10);
   path(g, 'M-211 76 Q-124 245 114 207 Q197 196 244 104 Q207 246 41 255 Q-169 276 -211 76 Z', blush);
-  path(
-    g,
-    'M-127 -249 C-85 -308 -94 -340 -23 -296 L-23 -346 Q31 -319 43 -284 Q78 -326 106 -317 L93 -271',
-    pup,
-    ink,
-    9
-  );
+  path(g, 'M-127 -249 C-85 -308 -94 -340 -23 -296 L-23 -346 Q31 -319 43 -284 Q78 -326 106 -317 L93 -271', pup, ink, 9);
   path(g, 'M-180 -81 Q-199 -222 -86 -231 Q3 -250 3 -141 Q7 -21 -108 -25 Z', ink);
   const tx = clamp(lookX, -1, 1),
     ty = clamp(lookY, -1, 1);
@@ -475,6 +459,144 @@ function paintDog(g, t, q) {
   g.restore();
   g.restore();
 }
+// All the props move with the dog's skull. His bite, ears and eyelids use the same clock.
+function prop(g, name, x, y, angle, scale) {
+  local(g, x, y, angle, scale);
+  for (const [d, fill, stroke = ink, width = 4.6] of drawings[name]) path(g, d, fill, stroke, width);
+  g.restore();
+}
+function carePose(ctx) {
+  const age = ctx.t - ctx.careStart;
+  const kind = ctx.careAction;
+  const t = ctx.reduce ? { treat: 0.4, pet: 0.55, bath: 0.8 }[kind] || 0 : age;
+  const munch = kind === 'treat' ? cue(t, 0.44, 0.6) * (1 - cue(t, 1.26, 1.54)) : 0;
+  const pet = kind === 'pet' ? cue(t, 0, 0.18) * (1 - cue(t, 1.22, 1.61)) : 0;
+  const bath = kind === 'bath' ? cue(t, 0, 0.24) * (1 - cue(t, 1.35, 1.96)) : 0;
+  const shake = bath * cue(t, 0.79, 1.06) * (1 - cue(t, 1.44, 1.75));
+  const chomp = munch * (0.24 + 0.76 * Math.abs(Math.cos((t - 0.6) * 12)));
+  return {
+    kind,
+    t,
+    munch,
+    pet,
+    bath,
+    shake,
+    chomp,
+    tilt: pet * (-0.15 + 0.09 * Math.sin(t * 11)) + shake * 0.2 * Math.sin(29 * t),
+    nod: pet * (20 + 10 * Math.sin(t * 12)) + chomp * 18 + bath * 17,
+  };
+}
+function paintCare(g, pose, ctx) {
+  const { kind, t, pet, bath, munch, shake } = pose;
+  if (kind === 'treat' && t < 0.64) {
+    const fly = cue(t, 0, 0.52);
+    prop(
+      g,
+      'treat',
+      mix(-335, -26, fly),
+      mix(-60, 131, fly) - 135 * Math.sin(Math.PI * fly),
+      -1.1 + fly * 4.16,
+      1.85 * slam(t, 0, 0.25) * (1 - cue(t, 0.43, 0.63))
+    );
+  }
+  if (munch > 0) {
+    for (let j = 0; j < 11; j++) {
+      const u = (t * 2.6 + j * 0.37) % 1;
+      oval(
+        g,
+        (j % 2 ? 1 : -1) * (65 + u * (118 + j * 11)) - 23,
+        130 - 60 * Math.sin(u * 3.6) + u * u * 115,
+        10 * munch,
+        8 * munch,
+        '#f4a454',
+        ink,
+        3
+      );
+    }
+  }
+  if (bath > 0) {
+    const f = bath * (1 - 0.6 * shake);
+    for (let j = 0; j < 17; j++) {
+      const x = Math.cos(j * 4.4) * 155,
+        y = -248 + (j % 4) * 12 + Math.sin(j * 2.2) * 36;
+      const r = f * (36 + (j % 4) * 8);
+      oval(g, x, y, r, r, '#b4eafa', ink, 5);
+    }
+    for (let j = 0; j < 13; j++) {
+      const x = Math.cos(j * 4.4) * 148,
+        y = -249 + (j % 4) * 12 + Math.sin(j * 2.2) * 36;
+      oval(g, x, y, 49 * f, 48 * f, '#fffef3');
+    }
+    prop(g, 'bath', 32 + 15 * Math.cos(t * 7), -305 + 16 * Math.sin(t * 8), Math.cos(t * 9) * 0.23, bath * 1.68);
+    for (let j = 0; j < 20; j++) {
+      const u = (t * 0.82 + j * 0.36) % 1;
+      const x = (j % 2 ? -1 : 1) * (198 + 111 * Math.sin(j * 3.65) ** 2 + 72 * u);
+      const y = 165 - u * 430,
+        r = bath * (20 + 18 * Math.sin(j * 2.3) ** 2) * Math.sin(u * 3.14);
+      if (r < 2) continue;
+      oval(g, x, y, r, r, '#a8ecff', ink, 4);
+      oval(g, x - r * 0.27, y - r * 0.34, r * 0.38, r * 0.22, 'white', null, 0, -0.6);
+    }
+  }
+  if (pet > 0) {
+    for (const side of [-1, 1]) {
+      oval(g, side * 171 - 20, -10, 34 * pet, 19 * pet, '#f58c94');
+      for (let j = 0; j < 3; j++) {
+        const u = (t * 0.93 + j / 3) % 1;
+        local(
+          g,
+          side * (306 + 35 * Math.sin(6 * u + j)),
+          68 - 306 * u,
+          side * 0.29,
+          pet * (0.52 + 0.52 * Math.sin(3.14 * u))
+        );
+        path(g, 'M0 28C-100 -30 -20 -70 0 -31C28 -77 88 -19 0 28Z', '#ff7fa3', ink, 6);
+        g.restore();
+      }
+    }
+    prop(
+      g,
+      'pet',
+      104 + 76 * Math.sin(12 * t),
+      -241 + 12 * Math.sin(24 * t),
+      -1.1 + 0.2 * Math.sin(12 * t),
+      2.22 * pet
+    );
+  }
+  if (ctx.crowned && pet < 0.2 && bath < 0.2) {
+    const age = ctx.t - ctx.rewardStart;
+    const s = ctx.reduce ? 1 : slam(age, 0.45, 1.06);
+    if (s > 0) {
+      local(g, 100, -255, 0.28, s);
+      path(g, 'M-94 -85L-41 -39L-7 -113L38 -45L91 -91L73 11Q0 35 -82 12Z', '#ffbc22', ink, 9);
+      path(g, 'M-81 -13Q-6 -1 74 -16L73 12Q-6 35 -82 12Z', banana, ink, 7);
+      for (const [x, y] of [
+        [-94, -85],
+        [-7, -113],
+        [91, -91],
+      ])
+        oval(g, x, y, 13, 13, milk, ink, 6);
+      path(g, 'M-20 -44L-5 -66L12 -44L-4 -23Z', gum, ink, 5);
+      g.restore();
+      if (!ctx.reduce && age < 2.3) {
+        for (let j = 0; j < 24; j++) {
+          const u = part(age, 0.53 + (j % 6) * 0.063, 1.9 + (j % 4) * 0.12);
+          if (!u || u === 1) continue;
+          local(
+            g,
+            (j % 2 ? -1 : 1) * (155 + u * (120 + ((j * 47) % 170))),
+            -205 - (90 + (j % 3) * 29) * Math.sin(u * Math.PI) + u * u * 400,
+            j + u * 7,
+            1 - u * u
+          );
+          burst(g, 0, 0, 14 + (j % 4) * 5, 5, [milk, blue, gum, pup][j % 4]);
+          g.restore();
+        }
+      }
+    }
+  }
+}
+
 export function makeFetch(ctx) {
   let nudge = -10;
   const r = rand(498);
@@ -510,14 +632,32 @@ export function makeFetch(ctx) {
     const cx = w / 2;
     // Scale the desk and the illustration together, with space for the
     // controls on short windows. The mobile title sits above the ears.
-    const k = small
-      ? Math.min(w / 420, (ledge - 50) / 437)
-      : Math.min(w / 1440, (ledge - (ctx.compact ? 27 : 0)) / 466);
+    let k = small ? Math.min(w / 420, (ledge - 50) / 437) : Math.min(w / 1440, (ledge - (ctx.compact ? 27 : 0)) / 466);
+    if (ctx.care) {
+      // Fit inside the old title space. The shelf never moves, even on a small phone.
+      const top = ctx.navBottom + 5;
+      const panelHeight = small
+        ? Math.min(230, Math.max(102, (ledge - top) * 0.46))
+        : Math.min(k * 356, ledge - top - 9);
+      const panelWidth = small
+        ? Math.min(w - 26, Math.max(panelHeight * 2.25, 288))
+        : Math.min(w * 0.47, Math.max(k * 617, 250));
+      const x = small ? cx - panelWidth / 2 : cx - 305 * k - panelWidth / 2;
+      const y = small ? top : Math.max(top, ledge - 198 * k - panelHeight / 2);
+      ctx.place('panel', x, y, panelWidth, panelHeight, 0);
+      if (small) k = Math.min(k, (ledge - top - panelHeight - 4) / 261);
+    }
     const dx = cx + (small ? 12 : 300) * k;
     const dy = ledge - (small ? 101 : 188) * k;
     const head = small ? 0.407 : 0.678;
     layout = { cx, k, dx, dy, head, left: cx - (small ? 0 : 274) * k, top: ledge - (small ? 325 : 194) * k };
-    ctx.place('nose', dx - 156 * k * head, dy - 79 * k * head, 187 * k * head, 147 * k * head, 0.08);
+    const unit = k * head;
+    const nw = Math.max(44, 187 * unit),
+      nh = Math.max(44, 147 * unit);
+    ctx.place('nose', dx - 64 * unit - nw / 2, dy - 6 * unit - nh / 2, nw, nh, 0.08);
+    ctx.place('fur', dx - 338 * unit, dy - 320 * unit, 667 * unit, 437 * unit, 0);
+    const tagWidth = Math.max(58, (small ? 83 : 114) * k);
+    ctx.place('boop', dx + (small ? -153 : 208) * k - tagWidth / 2, dy + (small ? 34 : 69) * k - 22, tagWidth, 44, 0);
   }
   function draw(t) {
     const { w, h, small, ledge } = ctx,
@@ -534,7 +674,8 @@ export function makeFetch(ctx) {
       bite = cue(t, 2.32, 2.66) * (1 - cue(t, 3.1, 3.8));
     const burp = cue(t, 3.44, 3.77) * (1 - cue(t, 3.81, 4.27));
     const impact = cue(t, 1.41, 1.49) * (1 - cue(t, 1.49, 1.85));
-    const chew = bite * (0.27 + 0.73 * Math.abs(Math.sin(11 * t))) + 0.5 * sneeze;
+    const pose = ctx.care ? carePose(ctx) : null;
+    const chew = (pose?.chomp || 0) + bite * (0.27 + 0.73 * Math.abs(Math.sin(11 * t))) + 0.5 * sneeze;
 
     const settle = spring(t, 3.7, 4.93);
     const full = small ? Math.min(k, w / 420, h / 700) : Math.min(k, w / 1440, h / 845);
@@ -544,9 +685,16 @@ export function makeFetch(ctx) {
     const headY =
       mix(h * (small ? 0.56 : 0.58), dy, settle) +
       leap +
-      (-impact * 13 + Math.cos(life * 5.02) * 7 + chew * 14 - burp * 46 - 44 * sneeze + ka * 57) * zoom;
+      ((pose?.nod || 0) - impact * 13 + Math.cos(life * 5.02) * 7 + chew * 14 - burp * 46 - 44 * sneeze + ka * 57) *
+        zoom;
     const tilt =
-      0.058 * Math.cos(life * 1.82) + 0.045 * ctx.px + 0.067 + 0.08 * (1 - settle) - 0.23 * impact + 0.27 * ka;
+      (pose?.tilt || 0) +
+      0.058 * Math.cos(life * 1.82) +
+      0.045 * ctx.px +
+      0.067 +
+      0.08 * (1 - settle) -
+      0.23 * impact +
+      0.27 * ka;
     const size = zoom * (1 + 0.082 * burp + 0.027 * chew);
 
     const X = headX - size * (55 * Math.cos(tilt) + 105 * Math.sin(tilt));
@@ -613,7 +761,14 @@ export function makeFetch(ctx) {
         ctx.pointer && !ctx.reduce ? (ctx.mx - headX) / size / 245 : -0.72 + tongue * 1.16 + 0.12 * Math.cos(t * 3);
       const lookY =
         ctx.pointer && !ctx.reduce ? (ctx.my - headY) / size / 214 : 0.38 - tongue * 1.31 + 0.1 * Math.sin(t * 2);
-      const nap = Math.max(chew, burp, ka, 1 - cue(Math.abs(((life + 1.6) % 3.6) - 1.8), 0.02, 0.115));
+      const nap = Math.max(
+        pose?.pet || 0,
+        pose?.shake || 0,
+        chew,
+        burp,
+        ka,
+        1 - cue(Math.abs(((life + 1.6) % 3.6) - 1.8), 0.02, 0.115)
+      );
       const nose =
         1 +
         0.17 * (ctx.over === 'nose' ? 1 : 0) +
@@ -626,7 +781,7 @@ export function makeFetch(ctx) {
         specs: ctx.specs,
         slides: ctx.slides,
         nap,
-        pant: cue(t, 4.02, 4.6),
+        pant: cue(t, 4.02, 4.6) * (1 - (pose?.munch || 0)),
         shock: impact + burp + 0.36 * ctx.hover,
         closed: chew,
         lookX,
@@ -635,6 +790,7 @@ export function makeFetch(ctx) {
         tilt,
         chew,
       });
+      if (pose) paintCare(g, pose, ctx);
       g.restore();
       if (tongue > 0) {
         const tx = mix(X, snagX, tongue),
@@ -652,12 +808,7 @@ export function makeFetch(ctx) {
             let a = (i * tau) / 11,
               xx = Math.cos(a) * impact,
               yy = Math.sin(a) * impact;
-            line(
-              g,
-              [tx + xx * width, ty + yy * width, tx + xx * width * 1.65, ty + yy * width * 1.65],
-              pup,
-              8 * head
-            );
+            line(g, [tx + xx * width, ty + yy * width, tx + xx * width * 1.65, ty + yy * width * 1.65], pup, 8 * head);
           }
       }
     }
@@ -699,7 +850,7 @@ export function makeFetch(ctx) {
       }
       g.restore();
     }
-    if ((t > 3.46 && t < 4.48) || nt < 1.15) {
+    if (!ctx.care && ((t > 3.46 && t < 4.48) || nt < 1.15)) {
       const a = slam(action, 0, 0.48) * (1 - cue(action, 0.72, 1.02));
       local(
         g,
@@ -712,7 +863,7 @@ export function makeFetch(ctx) {
       word(g, nt < 1.15 ? 'ACHOO!' : 'BURP!', 510, 174, blue, 2, t, 5);
       g.restore();
     }
-    if (t > 4.05) {
+    if (t > 4.05 && !ctx.care) {
       g.save();
       g.globalAlpha = 1 - sneezeTitle;
       const s = small ? 0.534 : 1.035;
@@ -735,7 +886,7 @@ export function makeFetch(ctx) {
       if (ctx.fangs < 0.01) glint(g, dx + (small ? 151 : 300) * k, dy + 8 * k, (small ? 0.59 : 0.92) * k, milk);
       g.restore();
     }
-    if (t > 4.72) {
+    if (t > 4.72 && !ctx.care) {
       g.save();
       g.globalAlpha = cue(t, 4.75, 5.26) * (1 - sneezeTitle);
       if (small) {
@@ -774,8 +925,7 @@ export function makeFetch(ctx) {
       for (const dir of [-1, 1]) {
         const lift = slam(t, dir < 0 ? 4.03 : 4.16, dir < 0 ? 4.74 : 4.94);
         const y =
-          edge +
-          ((dir < 0 ? 0 : -5) - 83 * (1 - lift) - 19 * ka - ctx.hover * 13 + 2 * Math.cos(life * 5 + dir)) * k;
+          edge + ((dir < 0 ? 0 : -5) - 83 * (1 - lift) - 19 * ka - ctx.hover * 13 + 2 * Math.cos(life * 5 + dir)) * k;
         const x = dx + dir * (small ? 111 : 195) * k;
         const s = (small ? 0.47 : 0.81) * k * lift;
         if (s > 0) paw(g, x, y, s, dir * 0.105 + 0.046 * Math.sin(life * 2 + dir));
@@ -831,7 +981,7 @@ export function mountDog({ section, origin, mix, events, pauseSource }) {
     t: 0,
     reduce: motion.matches,
     place(name, x, y, w, h, a) {
-      Object.assign(controls.get(name).style, {
+      Object.assign(elements[name].style, {
         left: x + 'px',
         top: y + 'px',
         width: w + 'px',
@@ -847,7 +997,37 @@ export function mountDog({ section, origin, mix, events, pauseSource }) {
       return art;
     },
   };
+  const boop = document.createElement('button');
+  boop.type = 'button';
+  boop.className = 'boop-sign';
+  boop.tabIndex = -1;
+  boop.setAttribute('aria-label', 'Play with the dog');
+  hero.append(boop);
   const scene = makeFetch(ctx);
+  let clearPose;
+  const game = installCare(hero, nose, events, (open, action, crowned, earned) => {
+    if (!open) scene.reset();
+    ctx.care = open;
+    ctx.careAction = action;
+    ctx.careStart = ctx.t;
+    ctx.rewardStart = earned ? ctx.t : -10;
+    ctx.crowned = crowned;
+    boop.hidden = open;
+    clearTimeout(clearPose);
+    if (action) {
+      scene.reset();
+      mix.care(action, earned);
+      if (ctx.reduce)
+        clearPose = setTimeout(() => {
+          ctx.careAction = null;
+          if (!paused) draw(ctx.t);
+        }, 1100);
+    }
+    lastInput = now();
+    scene.resize();
+    if (!paused) draw(ctx.t);
+  });
+  const elements = { nose, boop, fur: game.fur, panel: game.panel };
   let arrived = false,
     paused = false,
     frame = 0,
@@ -866,6 +1046,8 @@ export function mountDog({ section, origin, mix, events, pauseSource }) {
     ctx.small = style.getPropertyValue('--stacked').trim() === '1';
     ctx.compact = style.getPropertyValue('--compact').trim() === '1';
     ctx.ledge = hero.offsetHeight;
+    ctx.navBottom =
+      section.querySelector('.fetch-nav').getBoundingClientRect().bottom - hero.getBoundingClientRect().top;
     const ratio = Math.min(2, devicePixelRatio, Math.sqrt(2980000 / (width * height)));
     ctx.w = width;
     ctx.h = height;
@@ -948,6 +1130,7 @@ export function mountDog({ section, origin, mix, events, pauseSource }) {
     wake();
   }
   function startShow(live = false) {
+    game.close(false);
     scene.reset();
     dealt = false;
     section.scrollTop = 0;
@@ -1012,10 +1195,11 @@ export function mountDog({ section, origin, mix, events, pauseSource }) {
     }
   };
   skip.onclick = skipShow;
-  nose.onclick = () => {
+  boop.onclick = nose.onclick = () => {
     if (!arrived || !scene.boop()) return;
     lastInput = now();
     mix.sneeze();
+    game.open();
     booped++;
     reaction.textContent = booped % 3 === 0 ? 'Bless you!' : 'Achoo!';
     clearTimeout(recover);
@@ -1057,6 +1241,7 @@ export function mountDog({ section, origin, mix, events, pauseSource }) {
     'change',
     () => {
       ctx.reduce = motion.matches;
+      ctx.careAction = null;
       ctx.pointer = false;
       ctx.over = '';
       ctx.px = ctx.hover = 0;
@@ -1075,6 +1260,7 @@ export function mountDog({ section, origin, mix, events, pauseSource }) {
   observer.observe(hero);
   events.signal.addEventListener('abort', () => {
     observer.disconnect();
+    clearTimeout(clearPose);
     clearTimeout(recover);
     cancelAnimationFrame(frame);
     ctx.frame = null;
@@ -1096,6 +1282,7 @@ export function mountDog({ section, origin, mix, events, pauseSource }) {
     get time() {
       return ctx.t;
     },
+    closeCare: game.close,
     pause(value) {
       paused = value;
       if (paused) {
@@ -1118,7 +1305,11 @@ export function mountCameo(canvas, slug) {
   const g = canvas?.getContext('2d');
   if (!g) return;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const cast = { fangs: slug === 'castle-ravenloft' ? 1 : 0, specs: slug === 'lost-and-found' ? 1 : 0, slides: slug === 'slyde' ? 1 : 0 };
+  const cast = {
+    fangs: slug === 'castle-ravenloft' ? 1 : 0,
+    specs: slug === 'lost-and-found' ? 1 : 0,
+    slides: slug === 'slyde' ? 1 : 0,
+  };
   let raf,
     last = -100,
     active = false;

@@ -111,8 +111,7 @@ function fallback(p, esc) {
 }
 export function renderCollection(data, esc, initial = -1) {
   const projects = data.projects;
-  if (!projects.length)
-    return '<div class="no-worlds"><h1>Creative Explorations</h1><a href="/">← Portfolio</a></div>';
+  if (!projects.length) return '<div class="no-worlds"><h1>Creative Explorations</h1><a href="/">← Portfolio</a></div>';
   const inside = initial >= 0 && projects[initial];
   return `<div class="universe${inside ? ' inside' : ''}" tabindex="-1">
   <section class="fetch" aria-labelledby="collection-title"${inside ? ' inert' : ''}>
@@ -530,7 +529,8 @@ function effects(section) {
     sneeze = new Audio();
   intro.volume = 0.82;
   sneeze.volume = 0.65;
-  let enabled = false;
+  let enabled = false,
+    synth;
   const buttons = section.querySelectorAll('.sound');
   const cue = (audio, file, offset = 0) => {
     if (!enabled || document.hidden) return;
@@ -541,6 +541,10 @@ function effects(section) {
   function stop() {
     intro.pause();
     sneeze.pause();
+    if (synth) {
+      synth.close().catch(() => {});
+      synth = null;
+    }
   }
   function setEnabled(value) {
     enabled = !!value;
@@ -566,6 +570,30 @@ function effects(section) {
       stop();
       cue(intro, 'fetch', t);
     },
+    care(action, earned) {
+      if (!enabled || document.hidden || !window.AudioContext) return;
+      try {
+        synth ||= new AudioContext();
+        const notes = { treat: [310, 198], bath: [392, 587, 784, 988], pet: [440, 554, 659] }[action];
+        if (earned) notes.push(784, 988, 1175, 1568);
+        notes.forEach((hz, i) => {
+          const voice = synth.createOscillator(),
+            gain = synth.createGain(),
+            at = synth.currentTime + i * 0.105;
+          voice.type = action === 'treat' ? 'triangle' : 'sine';
+          voice.frequency.setValueAtTime(hz * 0.72, at);
+          voice.frequency.exponentialRampToValueAtTime(hz, at + 0.045);
+          gain.gain.setValueAtTime(0, at);
+          gain.gain.linearRampToValueAtTime(0.084, at + 0.013);
+          gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.21);
+          voice.connect(gain).connect(synth.destination);
+          voice.start(at);
+          voice.stop(at + 0.22);
+        });
+      } catch {
+        /* Audio may be unavailable in an embedded browser. */
+      }
+    },
     sneeze() {
       cue(sneeze, 'sneeze');
     },
@@ -574,9 +602,11 @@ function effects(section) {
 
 // Keep the film and gallery available without offering the desktop game on phones.
 export function mobileVisitor() {
-  return matchMedia('(pointer: coarse) and (hover: none)').matches ||
+  return (
+    matchMedia('(pointer: coarse) and (hover: none)').matches ||
     /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
-    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+  );
 }
 
 // Punch through the label at the exact spot of the selected tape. The two
@@ -723,6 +753,7 @@ export async function prepare(esc, baked) {
       if (article?.dataset.slug === p.slug) return;
       clearProject();
       show?.skip();
+      show?.closeCare(false);
       show?.pause(true);
       mix.stop();
       section.inert = true;
@@ -828,6 +859,7 @@ export async function prepare(esc, baked) {
         if (article || event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
         if (event.key === 'Escape') {
           event.preventDefault();
+          if (show?.closeCare()) return;
           if (show?.playing) show.skip();
           else if (!direct) history.back();
           else location.assign('/');
@@ -835,8 +867,7 @@ export async function prepare(esc, baked) {
           event.preventDefault();
           const current = tapes.findIndex((t) => t.parentNode.contains(document.activeElement));
           const delta = event.key === 'ArrowRight' ? 1 : -1;
-          const n =
-            current < 0 ? (delta > 0 ? 0 : tapes.length - 1) : (current + delta + tapes.length) % tapes.length;
+          const n = current < 0 ? (delta > 0 ? 0 : tapes.length - 1) : (current + delta + tapes.length) % tapes.length;
           tapes[n].focus({ preventScroll: true });
           tapes[n].scrollIntoView({ block: 'nearest', behavior: reduced() ? 'instant' : 'smooth' });
         }
@@ -847,6 +878,7 @@ export async function prepare(esc, baked) {
       holder.oncancel = (event) => {
         event.preventDefault();
         if (article) exitProject();
+        else if (show?.closeCare()) return;
         else if (show?.playing) show.skip();
         else history.back();
       };
