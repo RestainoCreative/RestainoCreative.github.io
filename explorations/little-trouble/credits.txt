@@ -5,6 +5,10 @@ https://versilian-studios.com/vsco-community/
 https://github.com/sgossner/VSCO-2-CE
 https://creativecommons.org/publicdomain/zero/1.0/
 
+English instructions rendered locally using Kokoro-82M (af_heart), Apache 2.0.
+https://huggingface.co/hexgrad/Kokoro-82M
+https://github.com/thewh1teagle/kokoro-onnx
+
 three
 The MIT License
 
