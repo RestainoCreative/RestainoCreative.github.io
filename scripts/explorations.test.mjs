@@ -41,7 +41,7 @@ test('the shelf lists every project in CMS order, with a real link for each note
   );
   assert.match(html, /Light &amp; glass/);
   assert.doesNotMatch(html, /class="encounter/);
-  assert.match(html, /class="rack count-3"/);
+  assert.match(html, /class="rack count-4"/);
   const end = renderCollection({ projects: list }, Site.esc, 3);
   assert.match(end, /class="next-tape" data-notes href="\/explorations\/notes\/another\/"/);
   assert.match(end, /class="spine-link [^"]+" data-notes href="\/explorations\/notes\/another\/"/);
@@ -268,4 +268,28 @@ test('Slyde leads with the welcome page product film and keeps the launch film a
   assert.ok(notes.includes('<video src="' + studio.film + '"'));
   assert.doesNotMatch(renderCollection(data, Site.esc, -1), /class="hero-video"/);
   assert.doesNotMatch(renderCollection(data, Site.esc, 0), /class="hero-video"/);
+});
+
+test('Little Trouble opens its own touch-friendly game and keeps the game files off the shelf', () => {
+  const game = data.projects.find((p) => p.slug === 'little-trouble');
+  assert.equal(game.game, '/explorations/little-trouble/');
+  const shelf = collection([game]);
+  assert.ok(shelf.includes('href="' + game.game + '" class="game-link ticket"'));
+  assert.doesNotMatch(shelf, /ravenloft-phone|little-trouble\/assets\//);
+  const entry = renderCollection({ projects: [game] }, Site.esc, 0);
+  assert.match(entry, /Touch or mouse/);
+  assert.ok(entry.includes('src="' + game.film + '"'));
+  const folder = new URL(game.game.slice(1), root);
+  const manifest = JSON.parse(readFileSync(new URL('manifest.webmanifest', folder), 'utf8'));
+  assert.equal(manifest.scope, './');
+  assert.equal(manifest.start_url, './');
+  const worker = readFileSync(new URL('sw.js', folder), 'utf8');
+  const files = JSON.parse(worker.match(/const files=(\[.*\])/)[1]);
+  for (const file of ['index.html', 'credits.txt', ...files]) {
+    const url = new URL(file, folder);
+    assert.ok(url.href.startsWith(folder.href) && statSync(url).size > 0, file);
+  }
+  const html = readFileSync(new URL('index.html', folder), 'utf8');
+  assert.match(html, /<canvas id="toy"/);
+  for (const [, file] of html.matchAll(/(?:src|href)="(\.\/[^"]+)"/g)) assert.ok(files.includes(file), file);
 });

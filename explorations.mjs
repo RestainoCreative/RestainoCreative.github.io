@@ -35,7 +35,11 @@ function notesLink(p) {
   const path = notesURL(p);
   return p.pendingBuild ? base + '#' + p.slug : path;
 }
-const tone = (p) => (p.slug === 'slyde' ? 'violet' : gamePath(p) ? 'mint' : p.film ? 'pink' : 'sky');
+function tone(p) {
+  if (p.slug === 'little-trouble') return 'sky';
+  if (p.slug === 'slyde') return 'violet';
+  return gamePath(p) ? 'mint' : p.film ? 'pink' : 'sky';
+}
 const themeColor = { violet: '#c4adff', mint: '#8de6c1', pink: '#ff9dc4', sky: '#a4dafe' };
 const soundButton = () => `<button class="sound" type="button" aria-pressed="false" aria-label="Dog sounds">
  <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="sound-label">Sound off</span>
@@ -61,7 +65,7 @@ function gameLink(p, esc, shelf = false) {
 function gameSize(p, esc) {
   const availability = isRavenloft(p)
     ? '<strong class="ravenloft-phone" hidden>Computer only</strong><span class="ravenloft-desktop">Plays in your browser</span>'
-    : 'Plays in your browser';
+    : p.slug === 'little-trouble' ? 'Touch or mouse' : 'Plays in your browser';
   return `<div class="file-size">${availability}${p.download ? ' · ' + esc(p.download) : ''}</div>`;
 }
 function projectLink(p, esc) {
@@ -130,7 +134,7 @@ export function renderCollection(data, esc, initial = -1) {
       <button class="nose" type="button" aria-label="Boop the dog’s nose"></button>
       <span class="quip" role="status"></span>
      </div>
-     <nav class="rack count-${Math.min(projects.length, 3)}" aria-label="Creative projects">
+     <nav class="rack count-${Math.min(projects.length, 4)}" aria-label="Creative projects">
       <div class="stock">
        ${boothDoodles()}
        <ol class="tapes">${projects.map((p, i) => railItem(p, i, esc)).join('')}</ol>

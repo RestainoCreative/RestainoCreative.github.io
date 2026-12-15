@@ -232,6 +232,78 @@
           "image": "/media/slyde/film-comments.webp"
         }
       ]
+    },
+    {
+      "slug": "little-trouble",
+      "title": "Little Trouble",
+      "category": "Interactive playground",
+      "year": "2026",
+      "description": "Mr. Proper has one job. Keep Trouble Town in order. I gave him a very large red button and put a toddler in charge of it.",
+      "how": "I wanted kids to be able to play before they could read. So I turned the menu into a street of toy shops and built the challenges around pictures, sounds and things you can tap, drag or stack.",
+      "result": "There are 11 games and 66 picture challenges. Make a creature, take it down the street for a photo, then see who turns up for the parade.",
+      "filmLength": "1:00",
+      "cover": "/media/explorations/little-trouble/town.jpg",
+      "film": "/media/explorations/little-trouble/gameplay.mp4",
+      "game": "/explorations/little-trouble/",
+      "download": "6.2 MB",
+      "gallery": [
+        {
+          "title": "Welcome to Trouble Town",
+          "image": "/media/explorations/little-trouble/town.jpg"
+        },
+        {
+          "title": "The big red button",
+          "image": "/media/explorations/little-trouble/button.jpg"
+        },
+        {
+          "title": "Make a creature",
+          "image": "/media/explorations/little-trouble/maker.jpg"
+        },
+        {
+          "title": "Paint Everything",
+          "image": "/media/explorations/little-trouble/paint.jpg"
+        },
+        {
+          "title": "The band",
+          "image": "/media/explorations/little-trouble/band.jpg"
+        },
+        {
+          "title": "Building with blocks",
+          "image": "/media/explorations/little-trouble/blocks.jpg"
+        },
+        {
+          "title": "The kitchen",
+          "image": "/media/explorations/little-trouble/kitchen.jpg"
+        },
+        {
+          "title": "Playing with shapes",
+          "image": "/media/explorations/little-trouble/shapes.jpg"
+        },
+        {
+          "title": "The salon",
+          "image": "/media/explorations/little-trouble/salon.jpg"
+        },
+        {
+          "title": "Up in the balloon",
+          "image": "/media/explorations/little-trouble/flight.jpg"
+        },
+        {
+          "title": "Post Office Island",
+          "image": "/media/explorations/little-trouble/island.jpg"
+        },
+        {
+          "title": "The parade",
+          "image": "/media/explorations/little-trouble/parade.jpg"
+        },
+        {
+          "title": "Time for bed",
+          "image": "/media/explorations/little-trouble/nap.jpg"
+        },
+        {
+          "title": "The loo",
+          "image": "/media/explorations/little-trouble/loo.jpg"
+        }
+      ]
     }
   ]
 }

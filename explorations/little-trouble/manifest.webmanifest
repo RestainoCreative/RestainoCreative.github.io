@@ -1,0 +1,26 @@
+{
+  "name": "Little Trouble · Trouble Town",
+  "short_name": "Little Trouble",
+  "display": "standalone",
+  "start_url": "./",
+  "scope": "./",
+  "background_color": "#ffc247",
+  "theme_color": "#ffc247",
+  "icons": [
+    {
+      "src": "button.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
+}
