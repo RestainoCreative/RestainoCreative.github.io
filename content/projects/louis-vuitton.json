@@ -1,7 +1,7 @@
 {
   "slug": "louis-vuitton",
   "title": "Louis Vuitton × Riot Games",
-  "tagline": "For the 2019 League of Legends World Championship in Paris, we put the Summoner’s Cup center stage and hid it in plain sight.",
+  "tagline": "For the 2019 League of Legends World Championship in Paris, we put the Summoner’s Cup inside a prestigious Louis Vuitton trunk.",
   "tags": [
     "Brand Partnership",
     "Creative Direction",
@@ -37,13 +37,12 @@
   "challenge": {
     "body": [
       "Louis Vuitton had made trophy trunks for the World Cup and the French Open. This was the first one they’d made for esports.",
-      "We wanted to give fans a surprise when we opened it in Paris. The catch was that everyone who played League already knew exactly what was inside."
+      "We wanted to give fans a surprise when we opened it in Paris. "
     ]
   },
-  "feature": null,
   "approach": {
     "body": [
-      "I led creative direction and production for Riot’s opening ceremony. We put the closed trunk at center stage and choreographed the performance around it. From the audience, you could see the familiar Louis Vuitton monogram. All the tech was hidden inside.",
+      "I led creative direction and production for Riot’s opening ceremony, working directly with Louis Vuitton on the integration of the trunk into the opening ceremony. We put the closed trunk at center stage and choreographed the performance around it. From the audience, you could see the familiar Louis Vuitton monogram. All the tech was hidden inside.",
       "Louis Vuitton built a screen into each of the trunk’s five sides. On cue, the panels folded out, the screens lit up and a lift raised the Summoner’s Cup above them."
     ],
     "led": [
@@ -72,7 +71,6 @@
     "metrics": [
       {
         "n": "≈900",
-        "suffix": "",
         "k": "Hours of design and fabrication"
       },
       {
@@ -82,7 +80,6 @@
       },
       {
         "n": "5",
-        "suffix": "",
         "k": "Screens inside the trunk"
       }
     ],
