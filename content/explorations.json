@@ -156,7 +156,7 @@
       "year": "2025",
       "cover": "/media/lost-and-found/g01.webp",
       "description": "I gave myself six days to write and direct a short film with AI. It’s about a little girl, a dog and a robot at the end of the world.",
-      "how": "I storyboarded each shot, then kept tweaking my prompts in Google’s Veo 2 until the girl and her dog looked like themselves from one cut to the next.",
+      "how": "I utilized Google Veo2 for the video generation. This was back before the current models, so prompting was the only way to create proper character consistency. Exploring the limits of the video generation systems, I was able to optimize the workflows, write the script, develop the characters, and find the right ways to get emotion, action, and consitency.",
       "result": "The film got over a million impressions and more than 100 shares and reposts in its first week on LinkedIn. It also led to several job opportunities.",
       "filmLength": "3:50",
       "film": "/media/lost-and-found/lostandfound-film.mp4",
