@@ -87,6 +87,23 @@
       "short": "Riot Games – Paris"
     },
     {
+      "num": "15",
+      "slug": "louis-vuitton",
+      "title": "Louis Vuitton × Riot Games",
+      "client": "Riot Games",
+      "year": 2019,
+      "tags": [
+        "Brand Partnership",
+        "Creative Direction",
+        "Creative Production"
+      ],
+      "media": {
+        "type": "image",
+        "src": "/media/2019-worlds/g04.webp"
+      },
+      "short": "Louis Vuitton × Riot Games"
+    },
+    {
       "num": "12",
       "slug": "2020-worlds",
       "title": "Riot Games World Championship — Shanghai",

@@ -1,7 +1,7 @@
 {
   "slug": "2019-worlds",
   "title": "Riot Games World Championship — Paris",
-  "tagline": "One stage, two launches: Riot's new virtual band True Damage and a Louis Vuitton partnership.",
+  "tagline": "Five artists shared the stage with their League of Legends characters for the live debut of True Damage and their first single, “GIANTS.”",
   "tags": [
     "Brand Launch",
     "Creative Direction",
@@ -10,7 +10,8 @@
   ],
   "hero": {
     "type": "image",
-    "src": "/media/2019-worlds/hero.webp"
+    "src": "/media/2019-worlds/hero.webp",
+    "alt": "The five members of True Damage appear above the artists performing “GIANTS” in Paris."
   },
   "facts": [
     {
@@ -23,7 +24,7 @@
     },
     {
       "k": "Discipline",
-      "v": "Brand Launch + Luxury Partnership"
+      "v": "Live Music + Brand Launch"
     },
     {
       "k": "Year",
@@ -36,8 +37,8 @@
   ],
   "challenge": {
     "body": [
-      "This ceremony had to carry several major brand priorities in a single performance: the global debut of Riot's new virtual music group True Damage, a high-profile partnership with Louis Vuitton, and the celebration of the League of Legends World Championship, the pinnacle event in global esports.",
-      "Riot's opening ceremonies had become synonymous with spectacle, so fans expected to be surprised. The challenge was to push further creatively — and make the moment feel just as special in the arena as it did for the millions watching at home."
+      "We had one song to introduce fans to True Damage at the 2019 League of Legends World Championship. That meant fitting a virtual band, five recording artists and a whole crew of dancers on the same stage.",
+      "How do you get everyone in the arena to see them perform together, even from the top row?"
     ],
     "media": {
       "type": "image",
@@ -47,75 +48,50 @@
   "feature": null,
   "approach": {
     "body": [
-      "I led the creative and technical execution end to end, from concept development through live performance — directing a multidisciplinary team across design, animation, choreography and live production, presenting to stakeholders, and managing internal teams and external partners throughout.",
-      "Every element — stage and lighting design, hologram content and choreography — was aligned with Riot's business goals: launch True Damage as a band fans would want to follow, and give the Louis Vuitton partnership a moment worthy of both brands. On site, I made the real-time calls that kept the show flawless and on-brand."
+      "I led the opening ceremony from the first concept through the live show. We used a transparent projection screen called a Holonet to bring the League characters onstage alongside Becky G, Keke Palmer, SOYEON, DUCKWRTH and Thutmose.",
+      "The choreography had to work on both sides of the screen. Our animators and choreographers timed the characters’ movements to the live performance, right down to the final pose."
     ],
     "led": [
       "Directed a multidisciplinary team from concept to live performance",
-      "Aligned stage, lighting, holograms and choreography with Riot's launch goals",
+      "Brought stage design, lighting, animation and choreography together for the debut",
       "Presented to stakeholders and managed internal teams and external partners"
     ]
   },
   "gallery": [
     {
       "type": "image",
-      "src": "/media/2019-worlds/g01.webp",
-      "caption": ""
+      "src": "/media/2019-worlds/g12.webp",
+      "alt": "Red beams of light span the stage at the Paris final."
     },
     {
       "type": "image",
       "src": "/media/2019-worlds/g02.webp",
-      "caption": ""
-    },
-    {
-      "type": "image",
-      "src": "/media/2019-worlds/g03.webp",
-      "caption": ""
-    },
-    {
-      "type": "image",
-      "src": "/media/2019-worlds/g04.webp",
-      "caption": ""
+      "alt": "The view of the stage from the upper seats of the arena."
     },
     {
       "type": "image",
       "src": "/media/2019-worlds/g05.webp",
-      "caption": ""
-    },
-    {
-      "type": "image",
-      "src": "/media/2019-worlds/g06.webp",
-      "caption": ""
-    },
-    {
-      "type": "image",
-      "src": "/media/2019-worlds/g07.webp",
-      "caption": ""
+      "alt": "A glowing globe projected across the stage."
     },
     {
       "type": "image",
       "src": "/media/2019-worlds/g08.webp",
-      "caption": ""
+      "alt": "Live choreography under blue light during the opening ceremony."
     },
     {
       "type": "image",
-      "src": "/media/2019-worlds/g09.webp",
-      "caption": ""
+      "src": "/media/2019-worlds/g07.webp",
+      "alt": "A vocalist performs against a field of stars."
     },
     {
       "type": "image",
-      "src": "/media/2019-worlds/g10.webp",
-      "caption": ""
+      "src": "/media/2019-worlds/g03.webp",
+      "alt": "The World Championship emblem above the teams in Paris."
     },
     {
       "type": "image",
       "src": "/media/2019-worlds/g11.webp",
-      "caption": ""
-    },
-    {
-      "type": "image",
-      "src": "/media/2019-worlds/g12.webp",
-      "caption": ""
+      "alt": "Fans light up the arena with their phones."
     }
   ],
   "impact": {
@@ -146,19 +122,15 @@
     {
       "k": "Client",
       "v": "Riot Games"
-    },
-    {
-      "k": "Partner",
-      "v": "Louis Vuitton"
     }
   ],
   "next": {
-    "slug": "2020-worlds",
-    "title": "Riot Games World Championship — Shanghai",
-    "tagline": "Ten years of fandom, celebrated mid-pandemic, with K/DA's return in stadium-scale AR.",
+    "slug": "louis-vuitton",
+    "title": "Louis Vuitton × Riot Games",
+    "tagline": "For the 2019 League of Legends World Championship in Paris, we put the Summoner’s Cup center stage and hid it in plain sight.",
     "media": {
       "type": "image",
-      "src": "/media/2020-worlds/hero.webp"
+      "src": "/media/2019-worlds/g04.webp"
     }
   }
 }

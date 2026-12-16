@@ -1,0 +1,118 @@
+{
+  "slug": "louis-vuitton",
+  "title": "Louis Vuitton × Riot Games",
+  "tagline": "For the 2019 League of Legends World Championship in Paris, we put the Summoner’s Cup center stage and hid it in plain sight.",
+  "tags": [
+    "Brand Partnership",
+    "Creative Direction",
+    "Creative Production"
+  ],
+  "hero": {
+    "type": "image",
+    "src": "/media/2019-worlds/g10.webp",
+    "alt": "The Summoner’s Cup framed by the illuminated panels of the open Louis Vuitton trunk."
+  },
+  "facts": [
+    {
+      "k": "Client",
+      "v": "Riot Games"
+    },
+    {
+      "k": "Partner",
+      "v": "Louis Vuitton"
+    },
+    {
+      "k": "Role",
+      "v": "Creative Director, Creative Producer"
+    },
+    {
+      "k": "Location",
+      "v": "Paris, France"
+    },
+    {
+      "k": "Year",
+      "v": "2019"
+    }
+  ],
+  "challenge": {
+    "body": [
+      "Louis Vuitton had made trophy trunks for the World Cup and the French Open. This was the first one they’d made for esports.",
+      "We wanted to give fans a surprise when we opened it in Paris. The catch was that everyone who played League already knew exactly what was inside."
+    ]
+  },
+  "feature": null,
+  "approach": {
+    "body": [
+      "I led creative direction and production for Riot’s opening ceremony. We put the closed trunk at center stage and choreographed the performance around it. From the audience, you could see the familiar Louis Vuitton monogram. All the tech was hidden inside.",
+      "Louis Vuitton built a screen into each of the trunk’s five sides. On cue, the panels folded out, the screens lit up and a lift raised the Summoner’s Cup above them."
+    ],
+    "led": [
+      "Creative direction for the trophy reveal in Paris",
+      "Coordination of stage design, lighting and animation with the live performance"
+    ]
+  },
+  "gallery": [
+    {
+      "type": "image",
+      "src": "/media/2019-worlds/g09.webp",
+      "alt": "Performers surround the closed trunk at center stage in Paris."
+    },
+    {
+      "type": "image",
+      "src": "/media/2019-worlds/g06.webp",
+      "alt": "Becky G performs beside the trunk inside a gold ring."
+    },
+    {
+      "type": "image",
+      "src": "/media/2019-worlds/g04.webp",
+      "alt": "The monogrammed Louis Vuitton trophy trunk on its plinth before the reveal."
+    }
+  ],
+  "impact": {
+    "metrics": [
+      {
+        "n": "≈900",
+        "suffix": "",
+        "k": "Hours of design and fabrication"
+      },
+      {
+        "n": "25",
+        "suffix": "+",
+        "k": "People behind the trunk"
+      },
+      {
+        "n": "5",
+        "suffix": "",
+        "k": "Screens inside the trunk"
+      }
+    ],
+    "note": "We unveiled the Cup at the World Championship Final in Paris on November 10, 2019. During Worlds, players could earn the Prestige True Damage Qiyana skin designed by Nicolas Ghesquière. A month later, Louis Vuitton released a League of Legends collection of clothing and accessories."
+  },
+  "credits": [
+    {
+      "k": "Creative direction, live show",
+      "v": "Justin Restaino"
+    },
+    {
+      "k": "World Championship",
+      "v": "Riot Games"
+    },
+    {
+      "k": "Trophy trunk",
+      "v": "Louis Vuitton"
+    },
+    {
+      "k": "Prestige True Damage Qiyana",
+      "v": "Nicolas Ghesquière for Louis Vuitton"
+    }
+  ],
+  "next": {
+    "slug": "2020-worlds",
+    "title": "Riot Games World Championship — Shanghai",
+    "tagline": "Ten years of fandom, celebrated mid-pandemic, with K/DA's return in stadium-scale AR.",
+    "media": {
+      "type": "image",
+      "src": "/media/2020-worlds/hero.webp"
+    }
+  }
+}

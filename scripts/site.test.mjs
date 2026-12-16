@@ -21,14 +21,30 @@ test('esc escapes markup characters', () => {
   assert.equal(Site.esc(undefined), '');
 });
 
-test('home: 12 cards in work.json order, linking to static case pages', () => {
+test('home: cards in work.json order, linking to static case pages', () => {
   const h = Site.renderHome({ work, home });
-  assert.equal(count(h, /class="card"/g), 12);
+  assert.equal(count(h, /class="card"/g), work.length);
   const hrefs = [...h.matchAll(/class="card" href="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(hrefs, work.map((p) => `/project/${p.slug}/`));
   assert.match(h, /Phish – Sphere ’26/);
   assert.doesNotMatch(h, /class="metric"|150K\+/);
   assert.match(kase('phish-sphere-2026'), /<b>150K\+<\/b>/);
+});
+
+test('Paris and Louis Vuitton have separate work cards, stories and photos', () => {
+  const paris = '2019-worlds', louis = 'louis-vuitton';
+  const cards = work.filter(({ slug }) => slug === paris || slug === louis);
+  assert.equal(new Set(cards.map(p => p.slug)).size, 2);
+  assert.notEqual(cards[0].media.src, cards[1].media.src);
+  const body = slug => kase(slug).split('<a class="next"')[0];
+  assert.match(body(paris), /True Damage/);
+  assert.doesNotMatch(body(paris), /Louis Vuitton/);
+  assert.match(body(louis), /Summoner’s Cup/);
+  assert.doesNotMatch(body(louis), /Emmy Award|Social impressions/);
+  const photos = slug => [...body(slug).matchAll(/<img[^>]*src="([^"]+)"/g)].map(m => m[1]);
+  const parisPhotos = new Set(photos(paris));
+  assert.ok(photos(louis).length > 1);
+  assert.ok(photos(louis).every(src => !parisPhotos.has(src)));
 });
 
 test('home: record strip, intro, reel and logos', () => {
