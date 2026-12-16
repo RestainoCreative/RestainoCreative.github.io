@@ -2,306 +2,306 @@
   "intro": "A collection of side projects, from AI experiments to playable worlds.",
   "projects": [
     {
-      "slug": "castle-ravenloft",
       "title": "Castle Ravenloft",
+      "slug": "castle-ravenloft",
       "category": "First-person game",
       "year": "2026",
-      "description": "As a Dungeon Master, I wanted to know what it would feel like to walk through Castle Ravenloft. So I turned the maps from Curse of Strahd into a first-person game.",
-      "how": "I stacked the floor plans and traced the staircases from one level to the next. When two maps disagreed, I had to pick a landing and make sure you could actually walk there.",
-      "result": "You can explore all 88 numbered areas and 40 crypts in your browser. A card reading puts Strahd in one of 11 locations, so the next hunt can take a completely different route.",
-      "filmLength": "2:36",
       "cover": "/media/explorations/ravenloft/J.webp",
-      "film": "/media/explorations/ravenloft/the-castle-unfolds.mp4",
+      "description": "As a Dungeon Master, I wanted to know what it would feel like to walk through Castle Ravenloft. So I turned the maps from Curse of Strahd into a first-person game.",
+      "how": "Utilizing GPT Astra 6.3, I worked closely to direct the creation of a full 1:1 recreation of Castle Ravenloft. Developing the art direction, story telling, game direction.",
+      "result": "You can explore all 88 areas and 40 crypts in your browser. There is also a randomizer effect using the Tarrokka card reading from the book, allowing Strahd to be in a different location each time you open the game.",
+      "filmLength": "2:36",
       "game": "/explorations/castle-ravenloft/",
       "download": "280 MB",
+      "film": "/media/explorations/ravenloft/the-castle-unfolds.mp4",
       "soundtrack": "/media/explorations/ravenloft/vespers.m4a",
       "track": "Vespers in the Rain",
       "gallery": [
         {
-          "title": "The Drawbridge",
           "image": "/media/explorations/ravenloft/J.webp",
+          "title": "The Drawbridge",
           "thumb": "/media/explorations/ravenloft/J-thumb.webp"
         },
         {
-          "title": "Chapel",
           "image": "/media/explorations/ravenloft/K15.webp",
+          "title": "Chapel",
           "thumb": "/media/explorations/ravenloft/K15-thumb.webp"
         },
         {
-          "title": "Heart of Sorrow",
           "image": "/media/explorations/ravenloft/K20.webp",
+          "title": "Heart of Sorrow",
           "thumb": "/media/explorations/ravenloft/K20-thumb.webp"
         },
         {
-          "title": "Study",
           "image": "/media/explorations/ravenloft/K37.webp",
+          "title": "Study",
           "thumb": "/media/explorations/ravenloft/K37-thumb.webp"
         },
         {
-          "title": "Dining Hall",
           "image": "/media/explorations/ravenloft/K10.webp",
+          "title": "Dining Hall",
           "thumb": "/media/explorations/ravenloft/K10-thumb.webp"
         },
         {
-          "title": "Front Courtyard",
           "image": "/media/explorations/ravenloft/K1.webp",
+          "title": "Front Courtyard",
           "thumb": "/media/explorations/ravenloft/K1-thumb.webp"
         },
         {
-          "title": "Dungeon Hall",
           "image": "/media/explorations/ravenloft/K73.webp",
+          "title": "Dungeon Hall",
           "thumb": "/media/explorations/ravenloft/K73-thumb.webp"
         },
         {
-          "title": "Catacombs",
           "image": "/media/explorations/ravenloft/K84.webp",
+          "title": "Catacombs",
           "thumb": "/media/explorations/ravenloft/K84-thumb.webp"
         },
         {
-          "title": "Carriage House",
           "image": "/media/explorations/ravenloft/K4.webp",
+          "title": "Carriage House",
           "thumb": "/media/explorations/ravenloft/K4-thumb.webp"
         },
         {
-          "title": "Overlook",
           "image": "/media/explorations/ravenloft/K6.webp",
+          "title": "Overlook",
           "thumb": "/media/explorations/ravenloft/K6-thumb.webp"
         },
         {
-          "title": "Great Entry",
           "image": "/media/explorations/ravenloft/K8.webp",
+          "title": "Great Entry",
           "thumb": "/media/explorations/ravenloft/K8-thumb.webp"
         },
         {
-          "title": "Guests’ Hall",
           "image": "/media/explorations/ravenloft/K9.webp",
+          "title": "Guests’ Hall",
           "thumb": "/media/explorations/ravenloft/K9-thumb.webp"
         },
         {
-          "title": "Grand Landing",
           "image": "/media/explorations/ravenloft/K19.webp",
+          "title": "Grand Landing",
           "thumb": "/media/explorations/ravenloft/K19-thumb.webp"
         },
         {
-          "title": "Audience Hall",
           "image": "/media/explorations/ravenloft/K25.webp",
+          "title": "Audience Hall",
           "thumb": "/media/explorations/ravenloft/K25-thumb.webp"
         },
         {
-          "title": "King’s Accountant",
           "image": "/media/explorations/ravenloft/K30.webp",
+          "title": "King’s Accountant",
           "thumb": "/media/explorations/ravenloft/K30-thumb.webp"
         },
         {
-          "title": "Servants’ Upper Floor",
           "image": "/media/explorations/ravenloft/K34.webp",
+          "title": "Servants’ Upper Floor",
           "thumb": "/media/explorations/ravenloft/K34-thumb.webp"
         },
         {
-          "title": "Lounge",
           "image": "/media/explorations/ravenloft/K49.webp",
+          "title": "Lounge",
           "thumb": "/media/explorations/ravenloft/K49-thumb.webp"
         },
         {
-          "title": "Tower Roof",
           "image": "/media/explorations/ravenloft/K57.webp",
+          "title": "Tower Roof",
           "thumb": "/media/explorations/ravenloft/K57-thumb.webp"
         },
         {
-          "title": "North Tower Peak",
           "image": "/media/explorations/ravenloft/K60.webp",
+          "title": "North Tower Peak",
           "thumb": "/media/explorations/ravenloft/K60-thumb.webp"
         },
         {
-          "title": "Servants’ Hall",
           "image": "/media/explorations/ravenloft/K62.webp",
+          "title": "Servants’ Hall",
           "thumb": "/media/explorations/ravenloft/K62-thumb.webp"
         },
         {
-          "title": "Hall of Bones",
           "image": "/media/explorations/ravenloft/K67.webp",
+          "title": "Hall of Bones",
           "thumb": "/media/explorations/ravenloft/K67-thumb.webp"
         },
         {
-          "title": "Chamberlain’s Office",
           "image": "/media/explorations/ravenloft/K72.webp",
+          "title": "Chamberlain’s Office",
           "thumb": "/media/explorations/ravenloft/K72-thumb.webp"
         },
         {
-          "title": "Brazier Room",
           "image": "/media/explorations/ravenloft/K78.webp",
+          "title": "Brazier Room",
           "thumb": "/media/explorations/ravenloft/K78-thumb.webp"
         },
         {
-          "title": "Sergei’s Tomb",
           "image": "/media/explorations/ravenloft/K85.webp",
+          "title": "Sergei’s Tomb",
           "thumb": "/media/explorations/ravenloft/K85-thumb.webp"
         },
         {
-          "title": "Strahd’s Tomb",
           "image": "/media/explorations/ravenloft/K86.webp",
+          "title": "Strahd’s Tomb",
           "thumb": "/media/explorations/ravenloft/K86-thumb.webp"
         },
         {
-          "title": "Tomb of King Barov and Queen Ravenovia",
           "image": "/media/explorations/ravenloft/K88.webp",
+          "title": "Tomb of King Barov and Queen Ravenovia",
           "thumb": "/media/explorations/ravenloft/K88-thumb.webp"
         }
       ]
     },
     {
-      "slug": "lost-and-found",
       "title": "Lost and Found",
+      "slug": "lost-and-found",
       "category": "AI short film",
       "year": "2025",
+      "cover": "/media/lost-and-found/g01.webp",
       "description": "I gave myself six days to write and direct a short film with AI. It’s about a little girl, a dog and a robot at the end of the world.",
       "how": "I storyboarded each shot, then kept tweaking my prompts in Google’s Veo 2 until the girl and her dog looked like themselves from one cut to the next.",
       "result": "The film got over a million impressions and more than 100 shares and reposts in its first week on LinkedIn. It also led to several job opportunities.",
       "filmLength": "3:50",
-      "cover": "/media/lost-and-found/g01.webp",
       "film": "/media/lost-and-found/lostandfound-film.mp4",
       "gallery": [
         {
-          "title": "The girl and her dog",
-          "image": "/media/lost-and-found/g01.webp"
+          "image": "/media/lost-and-found/g01.webp",
+          "title": "The girl and her dog"
         },
         {
-          "title": "The robot",
-          "image": "/media/lost-and-found/hero.webp"
+          "image": "/media/lost-and-found/hero.webp",
+          "title": "The robot"
         },
         {
-          "title": "The girl",
-          "image": "/media/lost-and-found/g02.webp"
+          "image": "/media/lost-and-found/g02.webp",
+          "title": "The girl"
         },
         {
-          "title": "The dog",
-          "image": "/media/lost-and-found/g03.webp"
+          "image": "/media/lost-and-found/g03.webp",
+          "title": "The dog"
         }
       ]
     },
     {
-      "slug": "slyde",
       "title": "Slyde",
+      "slug": "slyde",
       "category": "Presentation studio",
       "year": "2026",
-      "description": "“Who has the deck with that one slide?” I built Slyde so the work you did on your last pitch could give you a head start on the next one.",
-      "how": "I gave Slyde a Brain. Feed it your old decks, case studies and website so it gets to know your company and how you talk. Give it a brief and it writes a first draft in your own slide templates.",
-      "result": "Six months after the idea, I launched Slyde. Your team can write and edit a deck together, then send the client a PowerPoint they can edit, too.",
-      "filmLength": "1:22",
       "cover": "/media/slyde/hero.webp",
       "heroVideo": "/media/slyde/slyde-film-v4-1080.mp4",
       "heroVideoSmall": "/media/slyde/slyde-film-v4-720.mp4",
       "heroPoster": "/media/slyde/slyde-film-v4-poster.webp",
+      "description": "“Who has the deck with that one slide?” I built Slyde so the work you did on your last pitch could give you a head start on the next one.",
+      "how": "I gave Slyde a Brain. Feed it your old decks, case studies and website so it gets to know your company and how you talk. Give it a brief and it writes a first draft in your own slide templates.",
+      "result": "Six months after the idea, I launched Slyde. Your team can write and edit a deck together, then send the client a PowerPoint they can edit, too.",
+      "filmLength": "1:22",
       "film": "/media/slyde/film.mp4",
       "link": "https://www.myslyde.com/",
       "gallery": [
         {
-          "title": "Slyde",
-          "image": "/media/slyde/hero.webp"
+          "image": "/media/slyde/hero.webp",
+          "title": "Slyde"
         },
         {
-          "title": "Three ways to build a company Brain",
-          "image": "/media/slyde/brain-doors.webp"
+          "image": "/media/slyde/brain-doors.webp",
+          "title": "Three ways to build a company Brain"
         },
         {
-          "title": "Writing slides from the Brain",
-          "image": "/media/slyde/editor-brain.webp"
+          "image": "/media/slyde/editor-brain.webp",
+          "title": "Writing slides from the Brain"
         },
         {
-          "title": "Adding a Brain cell to a slide",
-          "image": "/media/slyde/brain-cell.webp"
+          "image": "/media/slyde/brain-cell.webp",
+          "title": "Adding a Brain cell to a slide"
         },
         {
-          "title": "Editing together",
-          "image": "/media/slyde/team-collaboration.webp"
+          "image": "/media/slyde/team-collaboration.webp",
+          "title": "Editing together"
         },
         {
-          "title": "Adapting a deck for a new client",
-          "image": "/media/slyde/update.webp"
+          "image": "/media/slyde/update.webp",
+          "title": "Adapting a deck for a new client"
         },
         {
-          "title": "A deck made in Slyde",
-          "image": "/media/slyde/playbook.webp"
+          "image": "/media/slyde/playbook.webp",
+          "title": "A deck made in Slyde"
         },
         {
-          "title": "Chat in the launch film",
-          "image": "/media/slyde/film-chat.webp"
+          "image": "/media/slyde/film-chat.webp",
+          "title": "Chat in the launch film"
         },
         {
-          "title": "Comments in the launch film",
-          "image": "/media/slyde/film-comments.webp"
+          "image": "/media/slyde/film-comments.webp",
+          "title": "Comments in the launch film"
         }
       ]
     },
     {
-      "slug": "little-trouble",
       "title": "Little Trouble",
+      "slug": "little-trouble",
       "category": "Interactive playground",
       "year": "2026",
+      "cover": "/media/explorations/little-trouble/town.jpg",
       "description": "Mr. Proper has one job. Keep Trouble Town in order. I gave him a very large red button and put a toddler in charge of it.",
       "how": "I wanted kids to be able to play before they could read. So I turned the menu into a street of toy shops. A white glove points to the next move, and a tap on the picture plays the directions again.",
       "result": "There are 11 games and 66 picture challenges. Make a creature, take it down the street for a photo, then see who turns up for the parade.",
       "filmLength": "1:00",
-      "cover": "/media/explorations/little-trouble/town.jpg",
-      "film": "/media/explorations/little-trouble/gameplay.mp4",
       "game": "/explorations/little-trouble/",
       "download": "7.5 MB",
+      "film": "/media/explorations/little-trouble/gameplay.mp4",
       "gallery": [
         {
-          "title": "Welcome to Trouble Town",
-          "image": "/media/explorations/little-trouble/town.jpg"
+          "image": "/media/explorations/little-trouble/town.jpg",
+          "title": "Welcome to Trouble Town"
         },
         {
-          "title": "The big red button",
-          "image": "/media/explorations/little-trouble/button.jpg"
+          "image": "/media/explorations/little-trouble/button.jpg",
+          "title": "The big red button"
         },
         {
-          "title": "Make a creature",
-          "image": "/media/explorations/little-trouble/maker.jpg"
+          "image": "/media/explorations/little-trouble/maker.jpg",
+          "title": "Make a creature"
         },
         {
-          "title": "Paint Everything",
-          "image": "/media/explorations/little-trouble/paint.jpg"
+          "image": "/media/explorations/little-trouble/paint.jpg",
+          "title": "Paint Everything"
         },
         {
-          "title": "The band",
-          "image": "/media/explorations/little-trouble/band.jpg"
+          "image": "/media/explorations/little-trouble/band.jpg",
+          "title": "The band"
         },
         {
-          "title": "Building with blocks",
-          "image": "/media/explorations/little-trouble/blocks.jpg"
+          "image": "/media/explorations/little-trouble/blocks.jpg",
+          "title": "Building with blocks"
         },
         {
-          "title": "The kitchen",
-          "image": "/media/explorations/little-trouble/kitchen.jpg"
+          "image": "/media/explorations/little-trouble/kitchen.jpg",
+          "title": "The kitchen"
         },
         {
-          "title": "Playing with shapes",
-          "image": "/media/explorations/little-trouble/shapes.jpg"
+          "image": "/media/explorations/little-trouble/shapes.jpg",
+          "title": "Playing with shapes"
         },
         {
-          "title": "The salon",
-          "image": "/media/explorations/little-trouble/salon.jpg"
+          "image": "/media/explorations/little-trouble/salon.jpg",
+          "title": "The salon"
         },
         {
-          "title": "Up in the balloon",
-          "image": "/media/explorations/little-trouble/flight.jpg"
+          "image": "/media/explorations/little-trouble/flight.jpg",
+          "title": "Up in the balloon"
         },
         {
-          "title": "Post Office Island",
-          "image": "/media/explorations/little-trouble/island.jpg"
+          "image": "/media/explorations/little-trouble/island.jpg",
+          "title": "Post Office Island"
         },
         {
-          "title": "The parade",
-          "image": "/media/explorations/little-trouble/parade.jpg"
+          "image": "/media/explorations/little-trouble/parade.jpg",
+          "title": "The parade"
         },
         {
-          "title": "Time for bed",
-          "image": "/media/explorations/little-trouble/nap.jpg"
+          "image": "/media/explorations/little-trouble/nap.jpg",
+          "title": "Time for bed"
         },
         {
-          "title": "The loo",
-          "image": "/media/explorations/little-trouble/loo.jpg"
+          "image": "/media/explorations/little-trouble/loo.jpg",
+          "title": "The loo"
         }
       ]
     }
