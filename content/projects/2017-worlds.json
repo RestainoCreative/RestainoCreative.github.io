@@ -37,7 +37,7 @@
  "challenge": {
   "body": [
    "League of Legends is one of the most popular gaming IPs in the world, and Worlds 2017 at the Beijing Olympic Stadium was a chance to show its characters at a scale fans had never seen. How could we use one of the most iconic venues on earth as part of the story?",
-   "Augmented reality at this size, scope and scale had never been done. Live AR for broadcast had always meant flat graphics placed into 3D space — this needed custom character design, animation and software development."
+   "At the time, live AR for broadcast usually meant placing flat graphics in 3D space. Bringing a fully animated dragon into a stadium at this scale would take custom character design, animation and software."
   ],
   "media": {
    "type": "image",
@@ -52,7 +52,7 @@
  },
  "approach": {
   "body": [
-   "I pitched and led the creative ideation, development and execution of the AR Elder Dragon that flew into the stadium during the opening ceremony — working with composers, artists, choreographers and art directors to make a creature from the game feel real to fans in the stadium and the audience at home.",
+   "I pitched the idea of flying the Elder Dragon into the stadium during the opening ceremony and led the project from concept through show day. I worked with composers, artists, choreographers and art directors to make a creature from the game feel real to fans watching from the stadium and at home.",
    "It was treated as R&D until we proved it possible. I brought in the partners to make it real: Zero Density as the render engine, for its unique ability to cast live shadows across 3D geometry via a port of Unreal Engine, and Passion Republic for animation and design, for their expertise in real-time character optimization."
   ],
   "led": [
@@ -131,7 +131,7 @@
     "k": "Emmy for Live Graphic Design"
    }
   ],
-  "note": "The dragon became a cultural phenomenon overnight — covered by all major news outlets, posted by LeBron James, and winning Riot Games its first-ever Emmy. It put League of Legends in front of an audience far beyond gaming."
+  "note": "By the next morning, the dragon was all over the news. Even LeBron James posted about it. The performance reached well beyond the League of Legends audience and earned Riot Games its first Emmy."
  },
  "credits": [
   {
@@ -154,7 +154,7 @@
  "next": {
   "slug": "2018-worlds",
   "title": "K/DA Live Show Launch",
-  "tagline": "A brand activation that launched K/DA, Riot's virtual pop group, live on the biggest stage in esports — and drove the highest-grossing skin line in Riot history.",
+  "tagline": "We introduced K/DA, Riot’s virtual pop group, live at Worlds. Their debut helped launch the highest-grossing skin line in Riot’s history.",
   "media": {
    "type": "image",
    "src": "/media/2018-worlds/hero.webp"

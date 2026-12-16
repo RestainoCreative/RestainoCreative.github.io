@@ -1,7 +1,7 @@
 {
   "slug": "phish-at-sphere",
   "title": "Phish Residency at Sphere",
-  "tagline": "Real-time visuals that improvised with the band — a concert experience fans couldn't get anywhere else.",
+  "tagline": "We built visuals we could improvise with the band, so every Phish show at Sphere looked different.",
   "tags": [
     "Fan Experience",
     "Creative Direction",
@@ -36,7 +36,7 @@
   ],
   "challenge": {
     "body": [
-      "Phish is a jam band: songs can run anywhere from 4 to 30 minutes, and fans come precisely because every show is different. The visuals had to honor that — a real-time creative ecosystem that could follow the band live, with original content for 86 songs across four nights, each able to stretch past 30 minutes.",
+      "A Phish song can run four minutes one night and thirty the next. That’s why fans keep coming back. We needed original visuals for 86 songs across four nights, with enough room to follow any jam past the half-hour mark.",
       "Delivering it meant moving more than 400 terabytes of content from four countries to our onsite servers at Sphere in Las Vegas."
     ],
     "media": {
@@ -47,8 +47,8 @@
   "feature": null,
   "approach": {
     "body": [
-      "I led creative ideation, production and content delivery, all Unreal development and implementation, and the onsite technical innovation behind the show. The team blended scenographic elements, 360° live performance capture and real-time technology like Unreal and Notch with pre-rendered and AI-generated imagery — always in service of the band's identity, not the technology.",
-      "With three agencies — Sila Sveta, Fly Studios and Myreze — plus internal and external artists, we built 12+ hours of pre-rendered, real-time and AI-generated content, and pre-programmed hundreds of looks in Disguise and on a GrandMA2 console that could be layered and played live with the band. It felt like Phish's music made visible — a show fans filmed, shared and relived long after they left."
+      "I led concept development, production and content delivery, along with the Unreal development and technical work on site. We combined stage design and 360° live footage with real-time visuals in Unreal and Notch, pre-rendered sequences and AI-generated imagery. The band’s music guided how we used each one.",
+      "We worked with Sila Sveta, Fly Studios, Myreze and a mix of in-house and independent artists to create over 12 hours of pre-rendered, real-time and AI-generated content. We programmed hundreds of looks in Disguise and on a grandMA2 console so we could layer them live as the band played. Fans kept sharing their favorite moments long after the shows ended."
     ],
     "led": [
       "Led creative ideation, production and content delivery, working with three partner agencies",
@@ -131,7 +131,7 @@
         "k": "Sold-out nights"
       }
     ],
-    "note": "Four sold-out nights and 80,000 fans in the room — and clips viewed more than 20 million times across social, carrying the experience far beyond the venue."
+    "note": "Phish sold out four nights at Sphere and played to 80,000 fans. Clips from the shows drew more than 20 million views on social media."
   },
   "credits": [
     {

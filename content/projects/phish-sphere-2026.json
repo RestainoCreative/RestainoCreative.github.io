@@ -1,6 +1,6 @@
 {
  "slug": "phish-sphere-2026",
- "title": "Phish Residency at Sphere — 2026",
+ "title": "Phish Residency at Sphere (2026)",
  "tagline": "A nine night residency at Sphere that was a fan experience as unpredictable as the band.",
  "tags": [
   "Fan Experience",
@@ -14,8 +14,8 @@
  },
  "challenge": {
   "body": [
-   "Phish fans follow the band from city to city because no two shows are ever the same — that unpredictability is the brand. Two years after our first run, Phish returned to Sphere for nine shows over three weekends with not one song repeated: 161 unique songs, more than 27 hours of music, and a fanbase that would notice anything that felt recycled.",
-   "Any jam could stretch from four minutes to thirty, so the visuals couldn't be playback — they had to follow the band in the moment, the way the fans do. And our 2024 run had already set the bar: every song needed its own world, on the largest high-resolution screen on the planet, every single night."
+   "Phish fans follow the band from city to city because they never get the same show twice. Two years after our first run at Sphere, Phish came back for nine shows over three weekends. They played 161 different songs in more than 27 hours without repeating one. Fans would notice if we repeated ourselves, too.",
+   "A four-minute song could turn into a thirty-minute jam. We needed visuals we could play live to follow every turn. After our 2024 run, the challenge was giving each song a world of its own on the largest high-resolution screen on the planet."
   ],
   "media": {
    "src": "/media/2_Phish_FURY_042326_1102.webp"
@@ -25,18 +25,18 @@
   "type": "video",
   "src": "/media/sigma-oasis-cutdown.mp4",
   "poster": "/media/12_PHISH_SPHERE2026_0418_223933-0161_ALIVE.webp",
-  "caption": "Sigma Oasis — live at Sphere."
+  "caption": "“Sigma Oasis” live at Sphere."
  },
  "approach": {
   "body": [
-   "The idea was to make the venue feel like part of the band. I led the project end to end as creative and delivery lead, directing a global team of 50+ artists across multiple studios and steering 70+ visual pieces from concept through nine nights of show direction — with one rule: everything had to feel like Phish, never like a tech demo.",
-   "The centerpiece was a virtual light rig: a real-time engine that recreated a physical light show across Sphere's 160,000 sq ft screen, with 7,000+ virtual lights played live by the band's longtime lighting designer, so the visuals improvised alongside the music. Around it we built worlds drawn from the band's own lore — iridescent spiderwebs, bubblegum universes, a hot-dog spaceship odyssey — anchored by high-resolution capture of The Barn, Phish's Vermont studio. Every night became something fans could only have caught in that room."
+   "I wanted Sphere to feel like part of the band. As creative and delivery lead, I directed more than 50 artists across multiple studios worldwide. I guided more than 70 visual pieces from the first concepts through nine nights of show direction. I kept coming back to one question. Does it feel like Phish?",
+   "We built a virtual lighting rig across Sphere’s 160,000-square-foot screen. The band’s longtime lighting designer could play more than 7,000 virtual lights live, improvising alongside Phish. We drew on the band’s history for the worlds around those lights, from iridescent spiderwebs and a bubblegum universe to a trip through space in a flying hot dog. High-resolution captures of The Barn, the band’s Vermont studio, grounded those scenes in a place the band knew well."
   ],
   "led": [
-   "01 — Creative and delivery lead, accountable for the fan experience every night",
-   "02 — Directed 50+ artists across multiple studios and 70+ visual pieces",
-   "03 — Created the real-time virtual light rig that let the visuals improvise with the band",
-   "04 — Led show direction across nine sold-out nights"
+   "Led the creative team and oversaw delivery of the fan experience each night",
+   "Directed more than 50 artists across multiple studios on over 70 visual pieces",
+   "Created a virtual lighting rig the team could play live with the band",
+   "Directed all nine sold-out shows"
   ]
  },
  "gallery": [
@@ -138,12 +138,12 @@
     "k": "Sold-out nights"
    }
   ],
-  "note": "GQ said we \"reinvented Sphere forever.\" Nine sold-out nights, 150,000+ fans in the room and 161 songs without a single repeat — proof that a show can deepen a fanbase's bond with a band, not just entertain it."
+  "note": "GQ said we “reinvented Sphere forever.” Phish sold out all nine nights and played 161 songs for more than 150,000 fans without repeating a single one."
  },
  "next": {
   "slug": "phish-at-sphere",
   "title": "Phish Residency at Sphere",
-  "tagline": "Real-time visuals that improvised with the band — a concert experience fans couldn't get anywhere else.",
+  "tagline": "We built visuals we could improvise with the band, so every Phish show at Sphere looked different.",
   "media": {
    "type": "image",
    "src": "/media/phish-at-sphere/hero.webp"

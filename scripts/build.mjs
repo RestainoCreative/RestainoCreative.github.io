@@ -35,7 +35,7 @@ const collection = json('content/explorations.json');
 const edition = ['explorations.mjs', 'fetch.mjs', 'pup.mjs', 'tape-art.mjs', 'explorations.css'].map(ver).join('');
 const builtTapes = collection.projects.map(p => p.slug).join(' ');
 const client = `<script src="${JS}" data-explorations="/explorations.mjs?v=${edition}" data-tapes="${esc(builtTapes)}" defer></script>`;
-const HOME_TITLE = 'Justin Restaino — Creative Director, Brand + Technology';
+const HOME_TITLE = 'Justin Restaino | Creative Director, Brand + Technology';
 const HOME_DESC = [home.intro?.lead, home.intro?.sub].filter(Boolean).join(' ') || HOME_TITLE;
 const DEFAULT_OG = `${SITE}/media/og-image.jpg`;
 
@@ -144,9 +144,9 @@ out('index.html', page({
 function explorationPage(index = -1) {
   const p = collection.projects[index];
   const path = p ? notesURL(p) : '/explorations/';
-  const label = 'Creative Explorations — Justin Restaino';
+  const label = 'Creative Explorations | Justin Restaino';
   const meta = head({
-    title: p ? `${p.title} — ${label}` : label, desc: p?.description || collection.intro, path,
+    title: p ? `${p.title} | ${label}` : label, desc: p?.description || collection.intro, path,
     image: p ? ogImage({ hero: { type: 'image', src: p.cover } }) : `${SITE}/media/explorations/fetch/creative-explorations.jpg`,
     extra: `\n<meta property="og:image:alt" content="${p ? esc(p.title) : 'A red dog beside the hand-lettered Creative Explorations title.'}" />\n<link rel="stylesheet" href="/explorations.css?v=${edition}" />`,
   });
@@ -163,11 +163,11 @@ explorationPage();
 collection.projects.forEach((_, index) => explorationPage(index));
 
 
-// Case studies — every case file, listed or not, so old links keep working.
+// Case studies. every case file, listed or not, so old links keep working.
 for (const [slug, c] of Object.entries(cases)) {
   out(`project/${slug}/index.html`, page({
     kind: 'case', active: 'work', path: `/project/${slug}/`,
-    title: `${Site.caseTitle(slug, c, work)} — Justin Restaino`,
+    title: `${Site.caseTitle(slug, c, work)} | Justin Restaino`,
     desc: c.tagline || 'Case study by Justin Restaino, Creative Director.',
     image: ogImage(c),
     main: Site.renderCase({ slug, c, work, dupes: dupes[slug] || [] }),
@@ -175,9 +175,9 @@ for (const [slug, c] of Object.entries(cases)) {
   }));
 }
 
-// About — /about/ is canonical; /about.html serves the same page for old links.
+// About. /about/ is canonical; /about.html serves the same page for old links.
 const aboutPage = page({
-  kind: 'about', active: 'about', path: '/about/', title: 'About — Justin Restaino',
+  kind: 'about', active: 'about', path: '/about/', title: 'About | Justin Restaino',
   desc: about.bio || HOME_DESC,
   main: Site.renderAbout({ about }),
   data: { key: Site.fp(Site.aboutKey({ about })) },
@@ -186,14 +186,14 @@ out('about/index.html', aboutPage);
 out('about.html', aboutPage);
 
 // Old addresses that now live on the homepage grid.
-out('work/index.html', redirect('/#work', 'Work — Justin Restaino'));
-out('work.html', redirect('/#work', 'Work — Justin Restaino'));
-out('project/index.html', redirect('/#work', 'Work — Justin Restaino'));
+out('work/index.html', redirect('/#work', 'Work | Justin Restaino'));
+out('work.html', redirect('/#work', 'Work | Justin Restaino'));
+out('project/index.html', redirect('/#work', 'Work | Justin Restaino'));
 out('project.html', `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>Work — Justin Restaino</title>
+<title>Work | Justin Restaino</title>
 <meta name="robots" content="noindex" />
 <script>
   var p = new URLSearchParams(location.search), s = p.get('p') || p.get('slug');
@@ -205,9 +205,9 @@ out('project.html', `<!doctype html>
 </html>
 `);
 
-// 404 — GitHub Pages serves this for any missing path.
+// 404. GitHub Pages serves this for any missing path.
 out('404.html', page({
-  kind: 'notfound', active: '', path: '/404.html', noindex: true, title: 'Page not found — Justin Restaino',
+  kind: 'notfound', active: '', path: '/404.html', noindex: true, title: 'Page not found | Justin Restaino',
   desc: 'This page doesn’t exist or has moved.',
   main: `<section class="title missing"><div class="bar"><span class="mono">404</span></div><h1>Page not found.</h1>` +
     `<p>This page doesn’t exist or has moved.</p><div class="links"><a href="/">Home</a><a href="/#work">See the work</a></div></section>`,

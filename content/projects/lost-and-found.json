@@ -1,7 +1,7 @@
 {
  "slug": "lost-and-found",
  "title": "Lost and Found",
- "tagline": "A 100% AI-generated short film — and a proof of concept for AI-native brand storytelling.",
+ "tagline": "I made a short film entirely with AI to see how the same process could work for brand films.",
  "tags": [
   "AI",
   "Creative Direction",
@@ -36,7 +36,7 @@
  ],
  "challenge": {
   "body": [
-   "AI video carries a stigma: people assume it can't look good, and that it's limited to slow zooms and sci-fi landscapes. For brands, that perception is the real barrier — nobody wants their story to look like a tech demo. I set out to break it with camera work that felt natural and cinematic, in service of a story that felt grounded and real.",
+   "A lot of people picture slow zooms and sci-fi landscapes when they hear “AI video.” I wanted to see if I could get the camera to move naturally and tell a story that felt real enough for a brand to put its name on.",
    "Most AI content online is a string of short clips with no depth or meaning. I wanted to show what happens when you bring a creative director's discipline to the tools: a real story, a fully realized world and characters an audience could care about, built with nothing but text-to-video prompting."
   ],
   "media": {
@@ -48,12 +48,12 @@
   "type": "video",
   "src": "/media/lost-and-found/lostandfound-film.mp4",
   "poster": "/media/lost-and-found/hero.webp",
-  "caption": "Lost and Found — AI short film."
+  "caption": "Lost and Found, an AI short film."
  },
  "approach": {
   "body": [
-   "I gave myself six days to make a 100% AI-generated short film — to learn the tools firsthand, find their limits, and work out a repeatable process I could bring to brand and marketing work.",
-   "I wrote and storyboarded a post-apocalyptic thriller following a dog, a robot and a little girl on a haunting journey. Using a range of tools — primarily Google's Veo 2 — I generated every clip, spending much of the process on prompt-engineering R&D to keep characters and environments consistent from shot to shot, the same way a brand world has to hold together across a campaign."
+   "I gave myself six days to make a short film entirely with AI. I wanted to learn where the tools fell short and find a process I could use again on a brand campaign.",
+   "I wrote and storyboarded a post-apocalyptic thriller about a dog, a robot and a little girl. I generated every shot using several tools, mostly Google’s Veo 2. I spent much of those six days testing prompts so the characters and locations would look the same from shot to shot. That consistency matters just as much across a brand campaign."
   ],
   "led": [
    "Wrote, storyboarded and directed the film",

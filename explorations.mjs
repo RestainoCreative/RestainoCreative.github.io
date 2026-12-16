@@ -15,7 +15,7 @@ import {
   titleArt,
 } from './tape-art.mjs';
 
-const title = 'Creative Explorations — Justin Restaino';
+const title = 'Creative Explorations | Justin Restaino';
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const pad = (n) => String(n).padStart(2, '0');
 const base = '/explorations/';
@@ -60,7 +60,7 @@ function gameLink(p, esc, shelf = false) {
   const game = gamePath(p);
   if (!game || p.computerOnly) return '';
   const note = shelf && isRavenloft(p) ? '<small class="ravenloft-phone" hidden>Computer only</small>' : '';
-  return `<a href="${esc(game)}" class="game-link ticket">${icon('controller')}<span>Play game<span class="audible"> — ${esc(p.title)}${p.download ? ' (' + esc(p.download) + ')' : ''}</span>${note}</span></a>`;
+  return `<a href="${esc(game)}" class="game-link ticket">${icon('controller')}<span>Play game<span class="audible"> ${esc(p.title)}${p.download ? ' (' + esc(p.download) + ')' : ''}</span>${note}</span></a>`;
 }
 function gameSize(p, esc) {
   const availability = isRavenloft(p)
@@ -80,14 +80,14 @@ function quickAction(p, esc) {
     gameLink(p, esc, true) ||
     projectLink(p, esc) ||
     (p.film
-      ? `<a href="${notesLink(p)}" class="quick-film ticket" aria-label="Watch film — ${esc(p.title)}">${icon('play')}Watch film</a>`
+      ? `<a href="${notesLink(p)}" class="quick-film ticket" aria-label="Watch ${esc(p.title)}">${icon('play')}Watch film</a>`
       : '')
   );
 }
 function railItem(p, i, esc) {
   const quick = quickAction(p, esc);
   return `<li class="rental tone-${tone(p)} ${quick ? '' : 'single'}" data-slug="${esc(p.slug)}" style="--delay:${Math.min(i, 5) * 90}ms">
-  <a href="${notesLink(p)}" class="tape" aria-label="${esc(p.title)} — Project notes" data-notes>
+  <a href="${notesLink(p)}" class="tape" aria-label="${esc(p.title)} project notes" data-notes>
    <span class="audible">${esc(p.title)}</span>
    ${tapeFace({ ...p, game: gamePath(p) }, i, esc)}
    <span class="note-link"><span class="audible">Project notes</span>${pen('Project notes', 5.5)}${icon('out')}${scribble()}</span>
@@ -166,7 +166,7 @@ function story(p, esc) {
 }
 function soundtrack(project, esc) {
   return project.soundtrack
-    ? `<button class="sound score" type="button" aria-label="Play score — ${esc(project.track || project.title)}" aria-pressed="false">${icon('note')}<span class="sound-label">Play score</span></button>`
+    ? `<button class="sound score" type="button" aria-label="Play score, ${esc(project.track || project.title)}" aria-pressed="false">${icon('note')}<span class="sound-label">Play score</span></button>`
     : '';
 }
 function projectNav(projects, index, esc) {
@@ -176,7 +176,7 @@ function projectNav(projects, index, esc) {
   ${back('All tapes', base, 'world-back')}
   <div class="tools">
    ${soundtrack(p, esc)}
-   ${projects.length > 1 ? `<a class="next-tape" data-notes href="${notesLink(next)}" aria-label="Next project — ${esc(next.title)}"><span>${esc(next.title)}</span>${icon('right')}</a>` : ''}
+   ${projects.length > 1 ? `<a class="next-tape" data-notes href="${notesLink(next)}" aria-label="Next project, ${esc(next.title)}"><span>${esc(next.title)}</span>${icon('right')}</a>` : ''}
   </div>
  </header>`;
 }
@@ -324,7 +324,7 @@ function soundState(root, playing, label) {
         ? 'Sound on'
         : 'Sound off';
     button.querySelector('.sound-label').textContent = action;
-    if (button.matches('.score')) button.setAttribute('aria-label', action + (label ? ' — ' + label : ''));
+    if (button.matches('.score')) button.setAttribute('aria-label', action + (label ? ', ' + label : ''));
     button.title = label || 'Sound';
   });
 }
@@ -762,7 +762,7 @@ export async function prepare(esc, baked) {
       mix.stop();
       section.inert = true;
       root.classList.add('inside');
-      meta(p.title + ' — ' + title, themeColor[tone(p)]);
+      meta(p.title + ' | ' + title, themeColor[tone(p)]);
       article = root.querySelector('.encounter');
       if (article && article.dataset.slug !== p.slug) {
         article.remove();

@@ -11,12 +11,12 @@
  "hero": {
   "type": "image",
   "src": "/media/lcs-rebrand/hero.webp",
-  "alt": "LCS reflective apparel lit by a single spotlight against black — the brand's core idea of shining a light on all-star players."
+  "alt": "A single spotlight catches reflective LCS apparel against a black background."
  },
  "facts": [
   {
    "k": "Client",
-   "v": "Riot Games — LCS"
+   "v": "Riot Games (LCS)"
   },
   {
    "k": "Role",
@@ -37,8 +37,8 @@
  ],
  "challenge": {
   "body": [
-   "The LCS is North America's top League of Legends competition, but its identity no longer matched its ambition. It needed to stand shoulder to shoulder with traditional sports leagues while feeling unmistakably native to gaming — and it had to hold up everywhere, from a stadium finals stage to a phone screen mid-match.",
-   "The hardest part: ten pro teams, each with fierce fan bases and loud color palettes, all living under one league brand. The system had to unify them without flattening them — and keep the players, not the logo, as the stars of the show."
+   "The LCS is North America’s top League of Legends competition. We wanted an identity that could stand alongside the biggest sports leagues and still feel like it belonged to the people who play League. It had to work on a stadium stage and on a phone screen mid-match.",
+   "Ten teams meant ten sets of colors and ten fiercely loyal fan bases. We had to give the league a recognizable look while leaving room for each team’s identity and keeping the players in the spotlight."
   ],
   "media": {
    "type": "image",
@@ -48,14 +48,14 @@
  "feature": {
   "type": "image",
   "src": "/media/lcs-rebrand/feature.webp",
-  "caption": "Out-of-home — the identity carried into the physical world.",
+  "caption": "The LCS identity in outdoor advertising.",
   "alt": "LCS out-of-home poster panels installed in a concrete concourse."
  },
  "approach": {
   "body": [
-   "We built the brand around a single organizing idea: the LCS is a spotlight illuminating the all-star characters who fuel the league — 'where you make your name.' That concept drove everything, starting with a new logo mark that reads as both a rising arrow and a beam of light pointing to the top.",
+   "The idea behind “where you make your name” was simple. The LCS shines a spotlight on the players who make the league what it is. We started with a logo that doubles as a rising arrow and a beam of light.",
    "From there I directed a full, end-to-end system: a bold PP Formula Condensed typographic voice, a neutral core palette engineered so the ten team colors could always be the loudest thing on screen, a 'Superstar Energy' art-direction and photography language, a modular grid, a broadcast graphics package with a signature live ticker device, and extensions across apparel, out-of-home, social, and digital.",
-   "The result is a 148-page brand system covering strategy, tone of voice, logo, type, color, art direction, graphic language, broadcast, and brand extensions — a single source of truth the whole league could build on."
+   "We pulled everything into a 148-page guide the whole league could use. It covers strategy, voice, logo, typography, color, art direction, graphic elements, broadcast and how the identity works beyond the screen."
   ],
   "led": [
    "Owned creative direction across the entire brand development",
@@ -70,7 +70,7 @@
   {
    "type": "image",
    "src": "/media/lcs-rebrand/logo.webp",
-   "caption": "The mark — a rising spotlight pointing to the top.",
+   "caption": "The LCS mark doubles as a spotlight and an upward arrow.",
    "alt": "LCS logo lockup."
   },
   {
@@ -82,13 +82,13 @@
   {
    "type": "image",
    "src": "/media/lcs-rebrand/type.webp",
-   "caption": "PP Formula Condensed — the league's bold typographic voice.",
+   "caption": "PP Formula Condensed gives the league its bold type.",
    "alt": "PP Formula Condensed type specimen."
   },
   {
    "type": "image",
    "src": "/media/lcs-rebrand/superstar.webp",
-   "caption": "'Superstar Energy' — the art-direction principle.",
+   "caption": "“Superstar Energy” guided the art direction.",
    "alt": "Superstar Energy art direction title slide."
   },
   {
@@ -106,7 +106,7 @@
   {
    "type": "image",
    "src": "/media/lcs-rebrand/standings.webp",
-   "caption": "Broadcast graphics — standings, built for live.",
+   "caption": "Live standings for the broadcast.",
    "alt": "LCS summer split standings broadcast graphic."
   },
   {
@@ -118,7 +118,7 @@
   {
    "type": "image",
    "src": "/media/lcs-rebrand/finals.webp",
-   "caption": "LCS Finals — event identity at scale.",
+   "caption": "The LCS identity at the Finals.",
    "alt": "LCS Finals NYC event screens."
   },
   {
@@ -130,7 +130,7 @@
   {
    "type": "image",
    "src": "/media/lcs-rebrand/cap.webp",
-   "caption": "Apparel — the brand as a badge of belonging.",
+   "caption": "Apparel gives fans a way to wear their league colors.",
    "alt": "Person wearing an LCS cap."
   },
   {
@@ -142,7 +142,7 @@
   {
    "type": "image",
    "src": "/media/lcs-rebrand/tote.webp",
-   "caption": "Merch — the mark as pure graphic language.",
+   "caption": "The LCS mark as a graphic on merchandise.",
    "alt": "LCS tote bag."
   },
   {
@@ -182,7 +182,7 @@
     "k": "Sections, end to end"
    }
   ],
-  "note": "A complete, end-to-end identity — strategy, logo, type, color, art direction, broadcast, apparel and out-of-home — built so fans connect with the league through its all-star players, everywhere they meet it."
+  "note": "We gave the league a consistent way to put its players in the spotlight, from broadcast graphics to apparel and outdoor advertising. The new identity covered strategy, logo, type, color and art direction."
  },
  "credits": [
   {
@@ -195,7 +195,7 @@
   },
   {
    "k": "Client",
-   "v": "Riot Games — LCS"
+   "v": "Riot Games (LCS)"
   }
  ],
  "next": {

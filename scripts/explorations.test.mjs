@@ -149,7 +149,7 @@ test('the game tape links straight to play while film and gallery stay separate'
   assert.ok(html.includes('href="/explorations/castle-ravenloft/" class="game-link ticket"'));
   assert.ok(
     html.includes(
-      'href="/explorations/notes/castle-ravenloft/" class="tape" aria-label="Castle Ravenloft — Project notes"'
+      'href="/explorations/notes/castle-ravenloft/" class="tape" aria-label="Castle Ravenloft project notes"'
     )
   );
   assert.doesNotMatch(html, /<iframe|castle-ravenloft\/assets\/|[\t ]+\n/);
@@ -192,7 +192,7 @@ test('Lost and Found uses the original film and stills and has its own playable 
   const html = collection([film]);
   assert.ok(
     html.includes(
-      'href="/explorations/notes/lost-and-found/" class="quick-film ticket" aria-label="Watch film — Lost and Found"'
+      'href="/explorations/notes/lost-and-found/" class="quick-film ticket" aria-label="Watch Lost and Found"'
     )
   );
   assert.ok(html.includes('<video src="' + film.film + '"'));

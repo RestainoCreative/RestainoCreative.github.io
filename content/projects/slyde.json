@@ -1,7 +1,7 @@
 {
  "slug": "slyde",
  "title": "Slyde",
- "tagline": "A presentation studio that knows your company — so every pitch starts from your best work, not a blank slide.",
+ "tagline": "A presentation studio that knows your company and starts each pitch with your best work.",
  "tags": [
   "Product",
   "Brand Identity",
@@ -36,8 +36,8 @@
  ],
  "challenge": {
   "body": [
-   "Teams lose days rebuilding the same presentations. Their best decks, case studies and positioning live in old files and people's heads, so every new pitch starts from a blank slide — and the tools that promise speed hand back something generic that doesn't sound like the company at all.",
-   "I wanted to fix that end to end: one place that holds what a company knows and how it talks, and turns it into on-brand presentations in its own templates — fast enough for a same-day RFP, good enough to send."
+   "Teams lose days rebuilding presentations. The best case studies and the clearest explanations of what the company does are buried in old decks or in someone’s head. Most tools can draft a pitch quickly, but the result rarely sounds like the people giving it.",
+   "I wanted one place to keep what a company knows and how it speaks. If an RFP came in that morning, the team should be able to send a finished presentation in its own template that same day."
   ]
  },
  "feature": {
@@ -48,17 +48,17 @@
  },
  "approach": {
   "body": [
-   "The answer is a company Brain. Slyde gathers a team's past decks, case studies, website and voice into an organized knowledge base, then builds new presentations from it — a brief goes in, a finished deck in the company's own templates comes out. That idea shaped the positioning and the line that leads the brand: \"Stop being generic. Use your brain.\"",
-   "Around it sits a complete product: a Keynote-grade editor with smart guides and charts, real-time collaboration with live cursors, chat, comments and assignments, a slide library the whole team can search, PowerPoint and PDF import, editable PowerPoint export, and workspaces with roles and paid plans. I led all of it — the vision, the product and design calls, and every feature review — across more than 2,800 commits.",
-   "The brand was mine end to end: the name (DeckForge, then Slydra, then Slyde), three design systems that landed on Product Pop's violet and paper, the messaging and the marketing site. I directed the launch film like any shoot — concept, script, look and edit — built in Blender and After Effects and taken through 146 versions until every frame landed."
+   "I built Slyde around what I call the company Brain. It brings a team’s past decks, case studies, website content and writing style into one knowledge base. Give Slyde a brief and it uses that knowledge to build a presentation in the company’s own templates. That’s where the line “Stop being generic. Use your brain.” came from.",
+   "I led product design and reviewed every feature across more than 2,800 commits. The Keynote-style editor includes smart guides, charts and a searchable slide library. Teams can work together in real time with live cursors, chat, comments and assignments. They can also import PowerPoint files and PDFs, export editable PowerPoint decks and manage roles and paid plans in their workspaces.",
+   "I named the product DeckForge, then Slydra, then Slyde. I went through three design systems before landing on Product Pop’s violet and paper palette. I wrote the messaging, built the marketing site and directed the launch film from the first script through the final edit. The film took 146 versions in Blender and After Effects."
   ],
   "led": [
-   "01 — Defined the problem, the product and the positioning",
-   "02 — Directed the product: vision, briefs, design calls and every feature review",
-   "03 — Designed the brand: name, identity, three design systems and messaging",
-   "04 — Built the marketing site and pricing, with paid plans live on Stripe",
-   "05 — Directed the launch film: concept, script, look and edit, through 146 versions",
-   "06 — Took it from idea to live product, solo, in six months"
+   "Defined the problem, the product and its positioning",
+   "Directed the product vision, wrote briefs, made design decisions and reviewed every feature",
+   "Named Slyde and developed its identity, messaging and three design systems",
+   "Built the marketing site, set pricing and launched paid plans on Stripe",
+   "Directed the concept, script, look and edit of the launch film through 146 versions",
+   "Took Slyde from idea to launch on my own in six months"
   ]
  },
  "gallery": [
@@ -166,7 +166,7 @@
     "k": "Lines of code"
    }
   ],
-  "note": "Slyde is live at myslyde.com in private beta, with paid plans running on Stripe — a full product, brand and launch, led by one creative director."
+  "note": "I took Slyde from an idea to a working product in six months, including the brand and launch. It’s live in private beta at myslyde.com with paid plans running on Stripe."
  },
  "credits": [
   {
@@ -180,7 +180,7 @@
  ],
  "next": {
   "slug": "phish-sphere-2026",
-  "title": "Phish Residency at Sphere — 2026",
+  "title": "Phish Residency at Sphere (2026)",
   "tagline": "A nine night residency at Sphere that was a fan experience as unpredictable as the band.",
   "media": {
    "type": "image",

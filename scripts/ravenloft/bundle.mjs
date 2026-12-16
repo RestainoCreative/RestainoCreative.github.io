@@ -132,9 +132,9 @@ change('index.html', [
   ['<small>The mists part</small>', '<small data-progress="0%">The mists part</small>'],
   [
     '<title>Castle Ravenloft · Curse of Strahd</title>',
-    `<title>Play Castle Ravenloft — Justin Restaino</title>
+    `<title>Play Castle Ravenloft | Justin Restaino</title>
   <meta property="og:image" content="https://justinrestaino.com/media/explorations/ravenloft/J.jpg">
-  <meta property="og:title" content="Play Castle Ravenloft — Justin Restaino">
+  <meta property="og:title" content="Play Castle Ravenloft | Justin Restaino">
   <link rel="preload" as="image" href="./assets/gate.jpg">
   <link rel="stylesheet" href="/explorations/ravenloft-phone.css">`,
   ],

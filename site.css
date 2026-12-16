@@ -1,4 +1,4 @@
-/* justinrestaino.com — light, plain, work first. */
+/* justinrestaino.com. Light, plain, work first. */
 :root {
   --bg: #FAFAF8; --ink: #111; --mute: #707070; --line: #E4E4E0; --wash: #ECECE8;
   --pad: clamp(20px, 3vw, 44px);
@@ -74,7 +74,7 @@ img, video { display: block; max-width: 100%; }
 .sec .led { margin-top: 36px; }
 .sec ul { list-style: none; padding: 0; margin-top: 14px; border-top: 1px solid var(--line); }
 .sec li { display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
-.sec li::before { content: "—"; color: var(--mute); }
+.sec li::before { content: "•"; color: var(--mute); }
 .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: clamp(40px, 5vw, 72px) var(--pad); }
 .gallery figure { overflow: hidden; border-radius: 3px; background: var(--wash); }
 .gallery figure:not(.wide) img, .gallery figure:not(.wide) video { aspect-ratio: 3 / 2; }
