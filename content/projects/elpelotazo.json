@@ -1,134 +1,127 @@
 {
- "slug": "elpelotazo",
- "title": "El Pelotazo Brand Launch",
- "tagline": "Giving a brand-new Telemundo sports show an identity fans could recognize in a second.",
- "tags": [
-  "Brand Identity",
-  "Creative Direction",
-  "Creative Producer",
-  "Strategy"
- ],
- "hero": {
-  "type": "image",
-  "src": "/media/elpelotazo/hero.webp"
- },
- "facts": [
-  {
-   "k": "Client",
-   "v": "Telemundo Deportes"
-  },
-  {
-   "k": "Role",
-   "v": "Creative Director, Creative Producer"
-  },
-  {
-   "k": "Discipline",
-   "v": "Brand Identity + Graphics Package"
-  },
-  {
-   "k": "Year",
-   "v": "2025"
-  },
-  {
-   "k": "Timeframe",
-   "v": "8 weeks"
-  }
- ],
- "challenge": {
-  "body": [
-   "El Pelotazo was a new sports talk show on Telemundo. We could take the identity anywhere, as long as viewers could pick it out of a crowded sports lineup.",
-   "With only a few weeks from ideation to delivery, keeping the client and the artist team aligned on one clear brand direction was critical."
+  "slug": "elpelotazo",
+  "title": "El Pelotazo Brand Launch",
+  "tagline": "Giving a brand-new Telemundo sports show an identity fans could recognize be excited about.",
+  "tags": [
+    "Brand Identity",
+    "Creative Direction",
+    "Creative Producer",
+    "Strategy"
   ],
-  "media": {
-   "type": "image",
-   "src": "/media/elpelotazo/g01.webp"
-  }
- },
- "feature": {
-  "type": "video",
-  "src": "/media/elpelotazo/feature.mp4",
-  "poster": "/media/elpelotazo/hero.webp",
-  "caption": "Telemundo · El Pelotazo."
- },
- "approach": {
-  "body": [
-   "I worked directly with Telemundo to understand what they wanted viewers to feel when they tuned in. As Creative Director, I led the concept and motion artists who built the show’s identity and studio graphics from the first sketches through delivery.",
-   "We landed on bright colors, oversized 3D sets and machines inspired by Rube Goldberg. The camera raced through each setup as balls flew across the frame. You knew you were watching El Pelotazo before a host said a word."
+  "hero": {
+    "type": "image",
+    "src": "/media/elpelotazo/hero.webp"
+  },
+  "facts": [
+    {
+      "k": "Client",
+      "v": "Telemundo Deportes"
+    },
+    {
+      "k": "Role",
+      "v": "Creative Director, Creative Producer"
+    },
+    {
+      "k": "Discipline",
+      "v": "Brand Identity + Graphics Package"
+    },
+    {
+      "k": "Year",
+      "v": "2025"
+    },
+    {
+      "k": "Timeframe",
+      "v": "8 weeks"
+    }
   ],
-  "led": [
-   "Led the brand vision from concept to delivery",
-   "Directed concept and motion artists on a bold, kinetic 3D look",
-   "Ran weekly client reviews to keep the brand on course"
-  ]
- },
- "gallery": [
-  {
-   "type": "image",
-   "src": "/media/elpelotazo/g01.webp",
-   "caption": ""
+  "challenge": {
+    "body": [
+      "El Pelotazo was a new sports talk show on Telemundo. We could take the identity anywhere, as long as viewers could pick it out of a crowded sports lineup.",
+      "With only a few weeks from ideation to delivery, keeping the client and the artist team aligned on one clear brand direction was critical."
+    ],
+    "media": {
+      "type": "image",
+      "src": "/media/elpelotazo/g01.webp"
+    }
   },
-  {
-   "type": "image",
-   "src": "/media/elpelotazo/g02.webp",
-   "caption": ""
+  "feature": {
+    "type": "video",
+    "src": "/media/elpelotazo/feature.mp4",
+    "poster": "/media/elpelotazo/hero.webp",
+    "caption": "Telemundo · El Pelotazo."
   },
-  {
-   "type": "image",
-   "src": "/media/elpelotazo/g03.webp",
-   "caption": ""
+  "approach": {
+    "body": [
+      "I worked directly with Telemundo to understand what they wanted viewers to feel when they tuned in. As Creative Director, I led the concept and motion artists who built the show’s identity and studio graphics from the first sketches through delivery.",
+      "We landed on bright colors, oversized 3D sets and machines inspired by Rube Goldberg. The camera raced through each setup as balls flew across the frame. You knew you were watching El Pelotazo before a host said a word."
+    ],
+    "led": [
+      "Led the brand vision from concept to delivery",
+      "Directed concept and motion artists on a bold, kinetic 3D look",
+      "Ran weekly client reviews to keep the brand on course"
+    ]
   },
-  {
-   "type": "image",
-   "src": "/media/elpelotazo/g04.webp",
-   "caption": ""
-  },
-  {
-   "type": "image",
-   "src": "/media/elpelotazo/g05.webp",
-   "caption": ""
-  },
-  {
-   "type": "image",
-   "src": "/media/elpelotazo/g06.webp",
-   "caption": ""
-  },
-  {
-   "type": "image",
-   "src": "/media/elpelotazo/g07.webp",
-   "caption": ""
-  }
- ],
- "impact": {
-  "metrics": [
-   {
-    "n": "8",
-    "suffix": " weeks",
-    "k": "Concept to delivery"
-   }
+  "gallery": [
+    {
+      "type": "image",
+      "src": "/media/elpelotazo/g01.webp"
+    },
+    {
+      "type": "image",
+      "src": "/media/elpelotazo/g02.webp"
+    },
+    {
+      "type": "image",
+      "src": "/media/elpelotazo/g03.webp"
+    },
+    {
+      "type": "image",
+      "src": "/media/elpelotazo/g04.webp"
+    },
+    {
+      "type": "image",
+      "src": "/media/elpelotazo/g05.webp"
+    },
+    {
+      "type": "image",
+      "src": "/media/elpelotazo/g06.webp"
+    },
+    {
+      "type": "image",
+      "src": "/media/elpelotazo/g07.webp"
+    }
   ],
-  "note": "The client and stakeholders loved the direction. The new look helped the show stand out and helped us secure more work."
- },
- "credits": [
-  {
-   "k": "Creative Direction",
-   "v": "Justin Restaino"
+  "impact": {
+    "metrics": [
+      {
+        "n": "8",
+        "suffix": " weeks",
+        "k": "Concept to delivery"
+      }
+    ],
+    "note": "The client and stakeholders loved the direction. The new look helped the show stand out and helped us secure more work."
   },
-  {
-   "k": "Creative Production",
-   "v": "Justin Restaino"
-  },
-  {
-   "k": "Client",
-   "v": "Telemundo Deportes"
+  "credits": [
+    {
+      "k": "Creative Direction",
+      "v": "Justin Restaino"
+    },
+    {
+      "k": "Creative Production",
+      "v": "Justin Restaino"
+    },
+    {
+      "k": "Client",
+      "v": "Telemundo Deportes"
+    }
+  ],
+  "next": {
+    "slug": "slyde",
+    "title": "Slyde",
+    "tagline": "A presentation studio that knows your company and starts each pitch with your best work.",
+    "media": {
+      "type": "image",
+      "src": "/media/slyde/hero.webp"
+    }
   }
- ],
- "next": {
-  "slug": "slyde",
-  "title": "Slyde",
-  "tagline": "A presentation studio that knows your company and starts each pitch with your best work.",
-  "media": {
-   "type": "image",
-   "src": "/media/slyde/hero.webp"
-  }
- }
 }
