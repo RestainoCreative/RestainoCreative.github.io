@@ -1,10 +1,10 @@
 {
   "projects": [
     {
-      "num": "01",
       "slug": "phish-sphere-2026",
       "title": "Phish Residency at Sphere (2026)",
       "client": "Phish",
+      "short": "Phish – Sphere ’26",
       "year": 2026,
       "tags": [
         "Fan Experience",
@@ -15,14 +15,13 @@
       "media": {
         "type": "image",
         "src": "/media/3_PHISH_SPHERE2026_0418_204715-7548_ALIVE-1.webp"
-      },
-      "short": "Phish – Sphere ’26"
+      }
     },
     {
-      "num": "01",
       "slug": "phish-at-sphere",
       "title": "Phish Residency at Sphere",
       "client": "Moment Factory",
+      "short": "Phish – Sphere ’24",
       "year": 2024,
       "tags": [
         "Fan Experience",
@@ -32,150 +31,29 @@
       "media": {
         "type": "image",
         "src": "/media/phish-at-sphere/hero.webp"
-      },
-      "short": "Phish – Sphere ’24"
+      }
     },
     {
-      "num": "06",
-      "slug": "2017-worlds",
-      "title": "AR Elder Dragon",
-      "client": "Riot Games",
-      "year": 2017,
+      "slug": "elpelotazo",
+      "title": "El Pelotazo Brand Launch",
+      "client": "Telemundo Deportes",
+      "short": "Telemundo – El Pelotazo",
+      "year": 2025,
       "tags": [
-        "IP Activation",
+        "Brand Identity",
         "Creative Direction",
         "Creative Producer"
       ],
       "media": {
         "type": "image",
-        "src": "/media/2017-worlds/hero.webp"
-      },
-      "short": "Riot Games – Elder Dragon"
+        "src": "/media/elpelotazo/hero.webp"
+      }
     },
     {
-      "num": "10",
-      "slug": "2018-worlds",
-      "title": "K/DA Live Show Launch",
-      "client": "Riot Games",
-      "year": 2018,
-      "tags": [
-        "Brand Activation",
-        "Creative Direction",
-        "Creative Producer"
-      ],
-      "media": {
-        "type": "image",
-        "src": "/media/2018-worlds/hero.webp"
-      },
-      "short": "Riot Games – K/DA"
-    },
-    {
-      "num": "03",
-      "slug": "2019-worlds",
-      "title": "Riot Games World Championship in Paris",
-      "client": "Riot Games",
-      "year": 2019,
-      "tags": [
-        "Brand Launch",
-        "Creative Direction",
-        "Creative Producer"
-      ],
-      "media": {
-        "type": "image",
-        "src": "/media/2019-worlds/hero.webp"
-      },
-      "short": "Riot Games – Paris"
-    },
-    {
-      "num": "15",
-      "slug": "louis-vuitton",
-      "title": "Louis Vuitton × Riot Games",
-      "client": "Riot Games",
-      "year": 2019,
-      "tags": [
-        "Brand Partnership",
-        "Creative Direction",
-        "Creative Production"
-      ],
-      "media": {
-        "type": "image",
-        "src": "/media/2019-worlds/g04.webp"
-      },
-      "short": "Louis Vuitton × Riot Games"
-    },
-    {
-      "num": "12",
-      "slug": "2020-worlds",
-      "title": "Riot Games World Championship in Shanghai",
-      "client": "Riot Games",
-      "year": 2020,
-      "tags": [
-        "Brand Experience",
-        "Creative Direction",
-        "Creative Producer"
-      ],
-      "media": {
-        "type": "image",
-        "src": "/media/2020-worlds/hero.webp"
-      },
-      "short": "Riot Games – Shanghai"
-    },
-    {
-      "num": "11",
-      "slug": "2022-spring-finals",
-      "title": "Tyler1 Ad Spot",
-      "client": "Riot Games",
-      "year": 2022,
-      "tags": [
-        "Influencer Campaign",
-        "Creative Direction",
-        "Creative Producer"
-      ],
-      "media": {
-        "type": "image",
-        "src": "/media/2022-spring-finals/hero.webp"
-      },
-      "short": "Riot Games – Tyler1"
-    },
-    {
-      "num": "08",
-      "slug": "tomorrow-we-fight",
-      "title": "Tomorrow We Fight (LCS 10-Year Anniversary Spot)",
-      "client": "Riot Games",
-      "year": 2022,
-      "tags": [
-        "Brand Film",
-        "Creative Direction",
-        "Creative Producer"
-      ],
-      "media": {
-        "type": "image",
-        "src": "/media/tomorrow-we-fight/hero.webp"
-      },
-      "short": "Riot Games – LCS Anniversary"
-    },
-    {
-      "num": "09",
-      "slug": "igniteupriseunleash",
-      "title": "Ignite. Uprise. Unleash. (LCS Kickoff Video)",
-      "client": "Riot Games",
-      "year": 2022,
-      "tags": [
-        "Brand Campaign",
-        "Creative Direction",
-        "Creative Producer"
-      ],
-      "media": {
-        "type": "image",
-        "src": "/media/igniteupriseunleash/hero.webp"
-      },
-      "short": "Riot Games – LCS Kickoff"
-    },
-    {
-      "num": "13",
       "slug": "lcs-rebrand",
       "title": "League Championship Series: 2024 Rebrand",
       "client": "Riot Games (LCS)",
+      "short": "Riot Games – LCS Rebrand",
       "year": 2024,
       "tags": [
         "Brand Development",
@@ -186,31 +64,141 @@
       "media": {
         "type": "image",
         "src": "/media/lcs-rebrand/hero.webp"
-      },
-      "short": "Riot Games – LCS Rebrand"
+      }
     },
     {
-      "num": "02",
-      "slug": "elpelotazo",
-      "title": "El Pelotazo Brand Launch",
-      "client": "Telemundo Deportes",
-      "year": 2025,
+      "slug": "2017-worlds",
+      "title": "AR Elder Dragon",
+      "client": "Riot Games",
+      "short": "Riot Games – Elder Dragon",
+      "year": 2017,
       "tags": [
-        "Brand Identity",
+        "IP Activation",
         "Creative Direction",
         "Creative Producer"
       ],
       "media": {
         "type": "image",
-        "src": "/media/elpelotazo/hero.webp"
-      },
-      "short": "Telemundo – El Pelotazo"
+        "src": "/media/2017-worlds/hero.webp"
+      }
     },
     {
-      "num": "14",
+      "slug": "2018-worlds",
+      "title": "K/DA Live Show Launch",
+      "client": "Riot Games",
+      "short": "Riot Games – K/DA",
+      "year": 2018,
+      "tags": [
+        "Brand Activation",
+        "Creative Direction",
+        "Creative Producer"
+      ],
+      "media": {
+        "type": "image",
+        "src": "/media/2018-worlds/hero.webp"
+      }
+    },
+    {
+      "slug": "2019-worlds",
+      "title": "Riot Games World Championship in Paris",
+      "client": "Riot Games",
+      "short": "Riot Games – Paris",
+      "year": 2019,
+      "tags": [
+        "Brand Launch",
+        "Creative Direction",
+        "Creative Producer"
+      ],
+      "media": {
+        "type": "image",
+        "src": "/media/2019-worlds/hero.webp"
+      }
+    },
+    {
+      "slug": "louis-vuitton",
+      "title": "Louis Vuitton × Riot Games",
+      "client": "Riot Games",
+      "short": "Louis Vuitton × Riot Games",
+      "year": 2019,
+      "tags": [
+        "Brand Partnership",
+        "Creative Direction",
+        "Creative Production"
+      ],
+      "media": {
+        "type": "image",
+        "src": "/media/2019-worlds/g04.webp"
+      }
+    },
+    {
+      "slug": "2020-worlds",
+      "title": "Riot Games World Championship in Shanghai",
+      "client": "Riot Games",
+      "short": "Riot Games – Shanghai",
+      "year": 2020,
+      "tags": [
+        "Brand Experience",
+        "Creative Direction",
+        "Creative Producer"
+      ],
+      "media": {
+        "type": "image",
+        "src": "/media/2020-worlds/hero.webp"
+      }
+    },
+    {
+      "slug": "2022-spring-finals",
+      "title": "Tyler1 Ad Spot",
+      "client": "Riot Games",
+      "short": "Riot Games – Tyler1",
+      "year": 2022,
+      "tags": [
+        "Influencer Campaign",
+        "Creative Direction",
+        "Creative Producer"
+      ],
+      "media": {
+        "type": "image",
+        "src": "/media/2022-spring-finals/hero.webp"
+      }
+    },
+    {
+      "slug": "tomorrow-we-fight",
+      "title": "Tomorrow We Fight (LCS 10-Year Anniversary Spot)",
+      "client": "Riot Games",
+      "short": "Riot Games – LCS Anniversary",
+      "year": 2022,
+      "tags": [
+        "Brand Film",
+        "Creative Direction",
+        "Creative Producer"
+      ],
+      "media": {
+        "type": "image",
+        "src": "/media/tomorrow-we-fight/hero.webp"
+      }
+    },
+    {
+      "slug": "igniteupriseunleash",
+      "title": "Ignite. Uprise. Unleash. (LCS Kickoff Video)",
+      "client": "Riot Games",
+      "short": "Riot Games – LCS Kickoff",
+      "year": 2022,
+      "tags": [
+        "Brand Campaign",
+        "Creative Direction",
+        "Creative Producer"
+      ],
+      "media": {
+        "type": "image",
+        "src": "/media/igniteupriseunleash/hero.webp"
+      }
+    },
+    {
       "slug": "slyde",
       "title": "Slyde",
       "client": "Self-initiated",
+      "short": "Slyde",
       "year": 2026,
       "tags": [
         "Product",
@@ -221,8 +209,7 @@
       "media": {
         "type": "image",
         "src": "/media/slyde/hero.webp"
-      },
-      "short": "Slyde"
+      }
     }
   ]
 }
