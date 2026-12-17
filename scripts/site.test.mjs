@@ -147,3 +147,8 @@ test('WITHIN launches from an independent case study without loading its player'
     assert.doesNotMatch(Site.renderCase({slug:'within', c, work}), /class="launch"|Launch experience/);
   }
 });
+
+test('WITHIN uses a Summary heading while other cases default to Results', () => {
+  assert.ok(kase('within').includes('<section class="note"><div class="mono">Summary</div>'));
+  assert.ok(kase('2019-worlds').includes('<section class="note"><div class="mono">Results</div>'));
+});

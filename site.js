@@ -130,7 +130,7 @@
       (experience ? `<div class="experience"><a href="${attr(experience)}">Launch experience ↗</a><span>Scroll or swipe · Headphones recommended</span></div>` : '') + '</section>' +
       (lead ? `<section class="lead">${lead}</section>` : '') +
       strip('results', metrics.map((m) => `<div><b>${metric(m)}</b><span class="mono">${esc(m.k)}</span></div>`)) +
-      (note ? `<section class="note"><div class="mono">Results</div><p>${esc(note)}</p></section>` : '') +
+      (note ? `<section class="note"><div class="mono">${esc(trim(c.impact.heading) || 'Results')}</div><p>${esc(note)}</p></section>` : '') +
       strip('facts', facts.map((x) => `<div><span class="mono">${esc(x.k)}</span><div class="v">${esc(x.v)}</div></div>`)) +
       ((c.challenge && (c.challenge.body || []).length) ? sec('Challenge', paras(c.challenge.body)) : '') +
       ((approach.body || []).length || led.length ? sec('Approach', paras(approach.body) +

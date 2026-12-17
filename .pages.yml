@@ -271,9 +271,10 @@ content:
           - { name: alt,     label: "Alt text (describe for screen readers)", type: string }
 
       - name: impact
-        label: Results
+        label: Results or summary
         type: object
         fields:
+          - { name: heading, label: "Section heading (defaults to Results)", type: string }
           - name: metrics
             label: Metrics
             type: object
@@ -282,7 +283,7 @@ content:
               - { name: n,      label: "Number (e.g. 80)", type: string }
               - { name: suffix, label: "Suffix (e.g. K, M+)", type: string }
               - { name: k,      label: Label, type: string }
-          - { name: note, label: Results paragraph, type: text }
+          - { name: note, label: Paragraph, type: text }
 
       - name: credits
         label: Credits
