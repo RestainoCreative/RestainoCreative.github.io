@@ -1,0 +1,132 @@
+{
+  "slug": "within",
+  "title": "The North Face – WITHIN",
+  "tagline": "How far could you travel inside a jacket? I built an audiovisual experience that starts with a single thread and takes you all the way back to the mountain.",
+  "tags": [
+    "Proof of Concept",
+    "Creative Direction",
+    "Interactive Design",
+    "Sound Design"
+  ],
+  "experience": "/within/",
+  "hero": {
+    "type": "image",
+    "src": "/media/within/camp.webp",
+    "alt": "A climber in a yellow jacket warms his hands beside a tent in the snow."
+  },
+  "facts": [
+    {
+      "k": "Brand",
+      "v": "The North Face"
+    },
+    {
+      "k": "Project",
+      "v": "Independent concept"
+    },
+    {
+      "k": "Role",
+      "v": "Creative Director, Creative Technologist"
+    },
+    {
+      "k": "Format",
+      "v": "Interactive WebGL"
+    },
+    {
+      "k": "Year",
+      "v": "2026"
+    }
+  ],
+  "challenge": {
+    "body": [
+      "I wanted to see what “Never Stop Exploring” could feel like if you put the audience in control. The idea for WITHIN came down to a small detail. What difference could an extra inch of fabric make to someone climbing a mountain?",
+      "The answer comes near the end, when the climber reaches for the next hold. I wanted people to be able to take as long as they liked getting there."
+    ]
+  },
+  "feature": null,
+  "approach": {
+    "body": [
+      "I started at a campfire and followed the stitching on a climber’s sleeve into the weave of his jacket. The threads lead to a city, then through a window to a designer’s sketchbook. On the page, a red pencil marks the extra inch.",
+      "I built the journey as one continuous scroll. You can stop to stir the fire, spin a station clock or follow a drop of water into the ocean. The sound changes as you move. Turn away from the fire and you can hear it behind you.",
+      "By the time you get back to the climber, he’s reaching up over a snowy ledge. That extra inch keeps the snow out."
+    ],
+    "led": [
+      "Creative concept, art direction and voiceover script",
+      "Real-time 3D environments, camera movement and interactions",
+      "Spatial sound design and the timing of the narrated journey"
+    ]
+  },
+  "gallery": [
+    {
+      "type": "image",
+      "src": "/media/within/thread.webp",
+      "alt": "Fine threads catch the light between two layers of fabric."
+    },
+    {
+      "type": "image",
+      "src": "/media/within/city.webp",
+      "alt": "The sun sets behind the towers of a city in the mountains."
+    },
+    {
+      "type": "image",
+      "src": "/media/within/studio.webp",
+      "alt": "Jackets hang above a designer’s worktable covered in sketches."
+    },
+    {
+      "type": "image",
+      "src": "/media/within/drop.webp",
+      "alt": "An ocean swell appears inside a drop of water at the edge of a leaf."
+    },
+    {
+      "type": "image",
+      "src": "/media/within/whale.webp",
+      "alt": "A whale breaks the surface in the open ocean."
+    },
+    {
+      "type": "image",
+      "src": "/media/within/reef.webp",
+      "alt": "A jellyfish drifts among the fish above a coral reef."
+    },
+    {
+      "type": "image",
+      "src": "/media/within/galaxy.webp",
+      "alt": "A spiral galaxy glows against a field of stars."
+    },
+    {
+      "type": "image",
+      "src": "/media/within/forest.webp",
+      "alt": "Light filters through the trees above a forest stream."
+    },
+    {
+      "type": "image",
+      "src": "/media/within/climb.webp",
+      "alt": "A climber in a yellow shell reaches for the next hold on an icy ridge."
+    },
+    {
+      "type": "image",
+      "src": "/media/within/return.webp",
+      "alt": "The North Face mark above the campfire at the start of the loop."
+    }
+  ],
+  "impact": {
+    "metrics": [],
+    "note": "WITHIN is an independent proof of concept inspired by The North Face. You can explore 18 scenes in either direction or take a two-minute narrated journey. Both routes bring you back to the same campfire."
+  },
+  "credits": [
+    {
+      "k": "Concept and direction",
+      "v": "Justin Restaino"
+    },
+    {
+      "k": "Script and interactive design",
+      "v": "Justin Restaino"
+    },
+    {
+      "k": "Narration",
+      "v": "Preston Hartley (synthetic voice)"
+    },
+    {
+      "k": "Project status",
+      "v": "Independent study, unaffiliated with The North Face"
+    }
+  ]
+}

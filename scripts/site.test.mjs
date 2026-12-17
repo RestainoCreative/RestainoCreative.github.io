@@ -135,3 +135,15 @@ test('header marks the active page; footer carries email and socials', () => {
   assert.match(f, /LinkedIn/);
   assert.match(f, /Instagram/);
 });
+
+test('WITHIN launches from an independent case study without loading its player', () => {
+  assert.ok(work.some(p => p.slug === 'within' && p.tags[0] === 'Proof of Concept'));
+  const html = kase('within');
+  assert.match(html, /Proof of Concept/);
+  assert.match(html, /href="\/within\/">Launch experience/);
+  assert.doesNotMatch(html, /<iframe|\/within\/assets\//);
+  for (const experience of ['javascript:alert(1)', '//example.com/', '/../']) {
+    const c = { ...cases.within, experience };
+    assert.doesNotMatch(Site.renderCase({slug:'within', c, work}), /class="launch"|Launch experience/);
+  }
+});

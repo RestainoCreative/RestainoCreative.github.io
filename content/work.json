@@ -34,6 +34,23 @@
       }
     },
     {
+      "slug": "within",
+      "title": "The North Face – WITHIN",
+      "client": "The North Face",
+      "short": "The North Face – WITHIN",
+      "year": 2026,
+      "tags": [
+        "Proof of Concept",
+        "Creative Direction",
+        "Interactive Design",
+        "Sound Design"
+      ],
+      "media": {
+        "type": "image",
+        "src": "/media/within/return.webp"
+      }
+    },
+    {
       "slug": "elpelotazo",
       "title": "El Pelotazo Brand Launch",
       "client": "Telemundo Deportes",

@@ -36,7 +36,7 @@ content:
           - { name: film, label: "Film (optional)", type: file }
           - { name: soundtrack, label: "Music (optional)", type: file }
           - { name: track, label: "Track title", type: string }
-          - { name: link, label: "External project URL (optional)", type: string }
+          - { name: link, label: "Project link (optional)", description: "Use an https URL or a local path such as /within/.", type: string }
           - name: gallery
             label: Gallery
             type: object
@@ -210,6 +210,7 @@ content:
       - { name: slug,    label: "Slug (URL id, e.g. phish-at-sphere)", type: string }
       - { name: title,   label: "Case study title", type: string, description: "For listed projects, edit the visible heading under Selected work." }
       - { name: tagline, label: "Intro below the project name", type: text }
+      - { name: experience, label: "Interactive experience (optional)", type: string, description: "Enter the local project path, such as /within/, to add a launch button." }
       - { name: tags,    label: Tags,    type: string, list: true }
 
       - name: hero

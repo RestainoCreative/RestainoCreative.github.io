@@ -2,6 +2,63 @@
   "intro": "A collection of side projects, from AI experiments to playable worlds.",
   "projects": [
     {
+      "title": "WITHIN",
+      "slug": "within",
+      "category": "Proof of Concept",
+      "year": "2026",
+      "cover": "/media/within/return.webp",
+      "description": "I wanted to turn “Never Stop Exploring” into something you could actually do. WITHIN is my independent audiovisual proof of concept for The North Face. It starts beside a campfire, with a loose thread to follow.",
+      "how": "I stitched 18 real-time 3D scenes into one continuous scroll. The sound moves with you. Get close to the fire and you’ll hear the wood crackle. Tap the flames and watch the sparks fly.",
+      "result": "You can follow a thread into a city, dive through a drop of water and find your way back to camp. Scroll or swipe in either direction, or put on headphones and let the two-minute narrated journey take you through.",
+      "link": "/within/",
+      "gallery": [
+        {
+          "image": "/media/within/camp.webp",
+          "title": "Base camp"
+        },
+        {
+          "image": "/media/within/thread.webp",
+          "title": "Inside the weave"
+        },
+        {
+          "image": "/media/within/city.webp",
+          "title": "The city"
+        },
+        {
+          "image": "/media/within/studio.webp",
+          "title": "The designer’s studio"
+        },
+        {
+          "image": "/media/within/drop.webp",
+          "title": "An ocean in a drop"
+        },
+        {
+          "image": "/media/within/whale.webp",
+          "title": "Open water"
+        },
+        {
+          "image": "/media/within/reef.webp",
+          "title": "The reef"
+        },
+        {
+          "image": "/media/within/galaxy.webp",
+          "title": "The galaxy"
+        },
+        {
+          "image": "/media/within/forest.webp",
+          "title": "The forest"
+        },
+        {
+          "image": "/media/within/climb.webp",
+          "title": "The climb"
+        },
+        {
+          "image": "/media/within/return.webp",
+          "title": "Back to camp"
+        }
+      ]
+    },
+    {
       "title": "Castle Ravenloft",
       "slug": "castle-ravenloft",
       "category": "First-person game",

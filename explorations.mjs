@@ -36,11 +36,12 @@ function notesLink(p) {
   return p.pendingBuild ? base + '#' + p.slug : path;
 }
 function tone(p) {
+  if (p.slug === 'within') return 'apricot';
   if (p.slug === 'little-trouble') return 'sky';
   if (p.slug === 'slyde') return 'violet';
   return gamePath(p) ? 'mint' : p.film ? 'pink' : 'sky';
 }
-const themeColor = { violet: '#c4adff', mint: '#8de6c1', pink: '#ff9dc4', sky: '#a4dafe' };
+const themeColor = { apricot: '#ffb274', violet: '#c4adff', mint: '#8de6c1', pink: '#ff9dc4', sky: '#a4dafe' };
 const soundButton = () => `<button class="sound" type="button" aria-pressed="false" aria-label="Dog sounds">
  <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="sound-label">Sound off</span>
 </button>`;
@@ -68,7 +69,10 @@ function gameSize(p, esc) {
     : p.slug === 'little-trouble' ? 'Touch or mouse' : 'Plays in your browser';
   return `<div class="file-size">${availability}${p.download ? ' · ' + esc(p.download) : ''}</div>`;
 }
-function projectLink(p, esc) {
+function projectLink(p, esc, shelf = false) {
+  if (/^\/[a-z0-9-]+\/$/.test(p.link || '')) {
+    return `<a class="outbound ticket" href="${esc(p.link)}" aria-label="Explore ${esc(p.title)}">${shelf ? 'Explore' : 'Launch experience'} ${icon('out')}</a>`;
+  }
   return /^https?:\/\//i.test(p.link || '')
     ? `<a class="outbound ticket" href="${esc(p.link)}" target="_blank" rel="me noopener">${p.slug === 'slyde' ? 'Visit Slyde' : 'Open project'} ${icon('out')}</a>`
     : '';
@@ -78,7 +82,7 @@ function quickAction(p, esc) {
     return `<a href="${notesLink(p)}" class="quick-film ticket">${icon('play')}<span>Watch film<small>Game on computer only</small></span></a>`;
   return (
     gameLink(p, esc, true) ||
-    projectLink(p, esc) ||
+    projectLink(p, esc, true) ||
     (p.film
       ? `<a href="${notesLink(p)}" class="quick-film ticket" aria-label="Watch ${esc(p.title)}">${icon('play')}Watch film</a>`
       : '')
@@ -134,7 +138,7 @@ export function renderCollection(data, esc, initial = -1) {
       <button class="nose" type="button" aria-label="Boop the dog’s nose"></button>
       <span class="quip" role="status"></span>
      </div>
-     <nav class="rack count-${Math.min(projects.length, 4)}" aria-label="Creative projects">
+     <nav class="rack count-${Math.min(projects.length, 4)}${projects.length === 5 ? ' five' : ''}" aria-label="Creative projects">
       <div class="stock">
        ${boothDoodles()}
        <ol class="tapes">${projects.map((p, i) => railItem(p, i, esc)).join('')}</ol>
@@ -250,7 +254,7 @@ function renderProject(projects, index, esc) {
      <div class="project-info">
        <div class="byline">
         <span class="serial">Tape ${pad(index + 1)}</span>
-        <span>${esc(p.category)} · ${esc(p.year)}</span>
+        <span>${p.slug === 'within' ? 'The North Face · ' : ''}${esc(p.category)}&nbsp;·&nbsp;${esc(p.year)}</span>
        </div>
        <h1 id="entry-name">${titleArt(p.title, esc)}${spark('seal-star')}</h1>
        <div class="actions">
@@ -258,6 +262,7 @@ function renderProject(projects, index, esc) {
         ${projectLink(p, esc)}
         ${p.film ? `<button class="ticket watch" type="button">${icon('play')}${p.slug === 'slyde' ? 'Launch film' : 'Watch film'}${p.filmLength ? `<small>${esc(p.filmLength)}</small>` : ''}</button>` : ''}
        </div>
+       ${p.slug === 'within' ? '<div class="file-size">Scroll or swipe · Headphones recommended</div>' : ''}
        ${p.computerOnly ? '<div class="file-size">Game available on <strong>computer only</strong>.</div>' : play && (p.download || isRavenloft(p)) ? gameSize(p, esc) : ''}
      </div>
      <div class="photo-wrap">${displayHero(p, esc)}${fleck('rays')}${shine('twinkle')}</div>

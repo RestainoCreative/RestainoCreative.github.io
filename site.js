@@ -87,7 +87,7 @@
   function renderCase({ slug, c, work, dupes }) {
     const e = entry(work, slug) || {};
     const title = caseTitle(slug, c, work);
-    const eyebrow = [fact(c, 'Client') || trim(e.client), fact(c, 'Year') || trim(e.year), trim((c.tags || e.tags || [])[0])].filter(Boolean).map(esc).join(' · ');
+    const eyebrow = [fact(c, 'Client') || fact(c, 'Brand') || trim(e.client), fact(c, 'Year') || trim(e.year), trim((c.tags || e.tags || [])[0])].filter(Boolean).map(esc).join(' · ');
     const f = c.feature && c.feature.src ? c.feature : null;
     const hero = c.hero && c.hero.src ? c.hero : null;
 
@@ -100,6 +100,12 @@
     } else if (hero) {
       leadSrc = hero.src;
       lead = `<img decoding="async" fetchpriority="high" src="${attr(hero.src)}" alt="${attr(hero.alt || title)}">`;
+    }
+
+    // Keep the WebGL player off the case page until the visitor launches it.
+    const experience = /^\/[a-z0-9-]+\/$/.test(c.experience || '') ? c.experience : '';
+    if (experience && leadSrc) {
+      lead = `<a class="launch" href="${attr(experience)}" aria-label="Launch ${attr(title)}">${lead}</a>`;
     }
 
     const skip = new Set(dupes || []);
@@ -120,7 +126,8 @@
     const nx = (work || [])[idx < 0 ? 0 : (idx + 1) % work.length];
 
     return `<section class="title"><div class="bar"><span class="mono">${eyebrow}</span><a class="mono" href="/#work">← All work</a></div>` +
-      `<h1>${esc(title)}</h1>${c.tagline ? `<p>${esc(c.tagline)}</p>` : ''}</section>` +
+      `<h1>${esc(title)}</h1>${c.tagline ? `<p>${esc(c.tagline)}</p>` : ''}` +
+      (experience ? `<div class="experience"><a href="${attr(experience)}">Launch experience ↗</a><span>Scroll or swipe · Headphones recommended</span></div>` : '') + '</section>' +
       (lead ? `<section class="lead">${lead}</section>` : '') +
       strip('results', metrics.map((m) => `<div><b>${metric(m)}</b><span class="mono">${esc(m.k)}</span></div>`)) +
       (note ? `<section class="note"><div class="mono">Results</div><p>${esc(note)}</p></section>` : '') +

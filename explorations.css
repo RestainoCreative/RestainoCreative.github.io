@@ -22,6 +22,7 @@ dialog.gateway::backdrop { background:transparent; }
 .tone-mint { --accent:var(--mint); }
 .tone-pink { --accent:var(--pink); }
 .tone-violet { --accent:#c4adff; }
+.tone-apricot { --accent:#ffb274; }
 .tone-sky { --accent:var(--sky); }
 .universe button,.universe a { color:inherit; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
 .universe button { font:inherit; cursor:pointer; border:0; background:transparent; padding:0; }
@@ -313,6 +314,24 @@ dialog.gateway::backdrop { background:transparent; }
 @media (min-width:721px) and (max-width:999px) and (min-height:531px) and (min-aspect-ratio:10/9),
        (min-width:721px) and (min-aspect-ratio:9/10) and (max-aspect-ratio:10/9) {
   .count-4 .tapes { width:min(82%,770px); grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px 5vw; }
+}
+
+/* Five projects share the desktop shelf. Center the last pair on tablets. */
+@media (min-width:1000px) and (min-height:531px) and (min-aspect-ratio:10/9) {
+  .rack.five .stock { max-width:1920px; }
+  .rack.five .tapes { grid-template-columns:repeat(5,minmax(0,1fr)); gap:2vw; width:95%; }
+  .universe .rack.five .rental .ticket { font-size:clamp(13px,1.02vw,20px); white-space:nowrap; }
+}
+@media (min-width:1000px) and (max-width:1210px) and (min-aspect-ratio:10/9) {
+  .rack.five .rental .ticket .glyph { display:none; }
+}
+@media (min-width:721px) and (min-height:531px) and (min-aspect-ratio:9/10) and (max-width:999px),
+       (min-width:1000px) and (min-aspect-ratio:9/10) and (max-aspect-ratio:10/9) {
+  .poster:has(.rack.five) { --ledge:clamp(260px,calc(100dvh - 33vw - 220px),42vw); }
+  .rack.five .tapes { width:93%; grid-template-columns:repeat(6,minmax(0,1fr)); gap:30px 3vw; }
+  .rack.five .rental { grid-column:span 2; }
+  .rack.five .rental:nth-child(4) { grid-column:2 / span 2; }
+  .universe .rack.five .rental .ticket { font-size:clamp(13px,1.32vw,18px); }
 }
 
 /* Project notes. A colored jacket, a taped photograph and one torn sheet. */
@@ -610,11 +629,19 @@ dialog.gateway::backdrop { background:transparent; }
     --spine:clamp(min(86vw,306px),min(86vw,39.5dvh),600px);
     --ledge:clamp(262px,calc(100dvh - .8 * var(--spine) - 282px - max(16px,env(safe-area-inset-bottom))),48dvh);
   }
+  .poster:has(.rack.five) {
+    --spine:clamp(min(85vw,306px),min(86vw,34dvh),530px);
+    --ledge:clamp(238px,calc(100dvh - var(--spine) - 325px - var(--safe-bottom)),44dvh);
+  }
   .universe :is(.count-3,.count-4) .stock { padding-top:34px; }
   .universe :is(.count-3,.count-4) .tapes { width:var(--spine); gap:15px; }
   .universe .count-4 .tapes { gap:12px; }
   .universe :is(.count-3,.count-4) .note-link { margin-top:11px; }
   .universe .count-4 .note-link { margin-top:9px; }
+  .universe .rack.five .stock { padding-top:28px; }
+  .universe .rack.five .tapes { gap:10px; }
+  .universe .rack.five .note-link { margin-top:7px; }
+  .rack.five .cassette { height:clamp(44px,calc((100dvh - var(--ledge) - 323px - var(--safe-bottom)) / 5),20cqw); }
   .universe :is(.count-3,.count-4) .note-link,.universe :is(.count-3,.count-4) .rental .ticket { height:44px; }
 }
 @media(prefers-reduced-motion:reduce) {

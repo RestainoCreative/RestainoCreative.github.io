@@ -293,3 +293,15 @@ test('Little Trouble opens its own touch-friendly game and keeps the game files 
   assert.match(html, /<canvas id="toy"/);
   for (const [, file] of html.matchAll(/(?:src|href)="(\.\/[^"]+)"/g)) assert.ok(files.includes(file), file);
 });
+
+test('WITHIN has separate notes and launch links on the tape shelf', () => {
+  const i = data.projects.findIndex(p => p.slug === 'within');
+  assert.equal(data.projects[i].category, 'Proof of Concept');
+  const shelf = collection(data.projects).split('<noscript>')[0];
+  assert.ok(shelf.includes('href="/explorations/notes/within/" class="tape"'));
+  assert.ok(shelf.includes('href="/within/" aria-label="Explore WITHIN"'));
+  const page = renderCollection(data, Site.esc, i).split('<article class="encounter')[1].split('</article>')[0];
+  assert.match(page, /Proof of Concept/);
+  assert.match(page, /href="\/within\/".*>Launch experience/);
+  assert.doesNotMatch(shelf + page, /\/within\/assets\/|<iframe/);
+});

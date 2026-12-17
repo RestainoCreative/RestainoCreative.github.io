@@ -243,14 +243,14 @@ const shell = svg(
 
 export function tapeFace(p, index, esc) {
   const id = String(index + 1).padStart(2, '0');
-  const medium = p.slug === 'slyde' ? 'Product' : p.game ? 'Game' : p.film ? 'Film' : 'Project';
+  const medium = p.slug === 'within' ? 'POC' : p.slug === 'slyde' ? 'Product' : p.game ? 'Game' : p.film ? 'Film' : 'Project';
   const name = canCut(p.title) && p.title.length <= 20 ? cut(p.title) : '';
   return `<span class="cassette" aria-hidden="true">
   ${shell}
   <span class="sleeve">
     <img alt="" src="${esc(p.cover)}" decoding="async" ${index > 2 ? 'loading="lazy"' : ''}>
     <span class="tape-name">${name || esc(p.title)}</span>
-    <span class="type-line">${pen(medium + ' / ' + p.year)}</span>
+    <span class="type-line">${pen((p.slug === 'within' ? 'Proof of Concept' : medium) + ' / ' + p.year)}</span>
     <span class="hatch"></span>
   </span>
   <span class="edition">${pen(id, 6)}</span><span class="format">${pen(medium, 7.5)}</span>

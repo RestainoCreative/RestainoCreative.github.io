@@ -32,6 +32,11 @@ Run `./build.sh` and commit the generated pages to give each tape its own addres
 The main portfolio loads `explorations.mjs` on demand. It handles navigation, audio, films and galleries. `fetch.mjs` draws the dog. `tape-art.mjs` supplies the lettering and illustrations, and `explorations.css` lays out the tapes and notes. Direct links and reduced motion skip the entrance. Visitors can still use ordinary links and play the media without JavaScript.
 
 
+### Updating WITHIN
+[The North Face study](https://justinrestaino.com/project/within/) and [its tape](https://justinrestaino.com/explorations/notes/within/) launch the same [interactive build](https://justinrestaino.com/within/). The player has its own GitHub Pages project in [RestainoCreative/within](https://github.com/RestainoCreative/within). Its assets load only after a visitor launches it. The local portfolio server alone does not serve that path.
+
+For an updated player, publish the contents of the Northface web build to that project with relative asset URLs, its credits and license, the independent proof of concept label, and the existing .nojekyll file. Keep the portfolio links at `/within/`. In Pages CMS, the case uses **Interactive experience** and the tape uses **Project link**. Shared images live in `media/within/`.
+
 ### Updating Castle Ravenloft
 The playable site lives at `/explorations/castle-ravenloft/`. Regular portfolio builds keep the compiled game intact. To update it from an existing Ravenloft v3 checkout with dependencies installed and a matching `dist` build, run these commands from the portfolio root with Node 22, ffmpeg and cwebp available.
 
