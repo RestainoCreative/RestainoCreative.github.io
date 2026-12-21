@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-src blob:; img-src data: blob:; font-src data:; media-src blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<link rel="icon" href="data:,">
+<title>Page unavailable</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%;background:#0e1012;color:#faf8ef;color-scheme:dark;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+main{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:36px 25px;background:radial-gradient(ellipse at 50% 30%,#1d2024,transparent 65%)}
+section{width:min(100%,348px)}
+small{display:block;color:#b7b8b9;font:11px/1.3 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.13em}
+svg{display:block;width:90px;margin:0 0 27px -2px}
+h1{font-size:clamp(32px,6vw,41px);line-height:1.04;font-weight:500;letter-spacing:-.055em;margin:12px 0 32px}
+label{display:block;color:#e8e7e3;font-size:14px;margin-bottom:8px}
+input,button{font:inherit;width:100%;min-height:50px;border-radius:9px;padding:12px 15px;border:1px solid #54575b;background:#101214;color:inherit}
+button{display:flex;justify-content:space-between;align-items:center;margin-top:13px;cursor:pointer;font-weight:600;background:#f2cc8a;color:#171410;border:0}
+button:hover{background:#ffe2ae}button:disabled{cursor:progress}
+input:focus-visible,button:focus-visible{outline:2px solid #f2cc8a;outline-offset:3px}
+progress{accent-color:#f2cc8a;width:100%;height:6px;margin-top:16px}
+output{display:block;min-height:24px;color:#f1cda3;font-size:14px;margin-top:12px}
+iframe{display:block;position:fixed;inset:0;width:100%;height:100%;border:0;background:#101113}
+</style>
+</head>
+<body>
+<main id="door">
+<section id="missing" hidden><small>404</small><h1>Page unavailable</h1></section>
+<section id="access" hidden>
+<svg viewBox="0 0 100 64" aria-hidden="true" fill="none" stroke="#f2cc8a" stroke-width="1.6">
+<defs><path id="arch" d="M2 62V25a23 23 0 0 1 46 0v37"/></defs>
+<use href="#arch" opacity=".35"/><use href="#arch" x="8" opacity=".45"/><use href="#arch" x="16" opacity=".55"/><use href="#arch" x="24" opacity=".65"/><use href="#arch" x="32" opacity=".8"/><use href="#arch" x="40"/><use href="#arch" x="48"/>
+</svg>
+<small>Justin Restaino</small>
+<h1>Private preview</h1>
+<form id="unlock" autocomplete="off">
+<label for="password">Password</label>
+<input id="password" type="password" autocomplete="off" required maxlength="256" autocapitalize="off" spellcheck="false">
+<button type="submit"><span>Unlock</span><span aria-hidden="true">→</span></button>
+<progress hidden></progress><output aria-live="polite"></output>
+</form>
+</section>
+</main>
+<script>
+'use strict';
+(async function(){
+ const settings={"id":"90a7918911daa956d89367e43536fce7f5ef9b14e8506f5f098952bbb640220f","salt":"A_EUKVS8RvmuJPhaFBVH1w","iterations":1200000,"manifest":"3_tSeaJkSDNeChHZAAw9nkQLcUDc81efDjjDfTq_So8DRMHN5W8xcnVFrDfIyCJQ83KbHh-NDXXlk-WfDv3fk-8BdbsbShmwJO18-UVw2XfqScIb3EnsvBanPAAEoo2Pb15-SKzrM9SfeckwrZe89uiVsAhv3aSu8wTHrdYZU0ZXN3mOfk2GfTUq2VmpU0hRL1G1pCIi00UZevItXI4cblCELsSpIl0qcXIwP_MFnYcVBVG34DVJBuXd0REP-Jwh3JffUZyZF4QVYiDQ-7vVZom14COGjHIw6HAAeGobUd9bnZlzS-Gh102mYyQ0hbeIjVtB0gt41a49Sv6nUzQ68vPrztguMpd9AcBl-tcYfgb9vAoM9NX_lViRwpda2uo5NF9wlCVMnc9Loi3BbvLPMERBwbw8S_5_L-B6feTaFv3tXevaIrXyaLQwr4-kprr4eTTqZAQaaVlDIeYC6LKwncpC0sS7bAlvzvTCdwUFbB6wAfarHvptmdUEXA8qfToLTvt6nRVfRU-ezR8IGL0GVOiqOku4YE3eoQ3Oy7YP7xw3QnhoRiVkBYfMa3ehBI4dSs3kBYbQ4bzZk-nWCQ2gG6VRLITLGmj_XjqWT2TTUtzhmzRDbL6l91Tmiarpon86MzNhKWhjM-0pO3LW34zGZz2kqke6ep6QLwrjR22ixwKeUMMe7ouZf-aaVjtTUOivp83nB_bd_yTTmCnbr_CKMcB0P5Z0j2CnVOgJU0IkOG5IAzZidyxrWkKx7dxR3BJEDu8KJ8hynS0WwlXsEBvKfS-GdHCMzhZUaf4GovVTvNhyNRbJ2LzeXE9kylw7xc16aXlW3LrOzCDAUXTcd50O-Q4tnAAPfL5Te6JeT8ckJ0ZMxRRrfJGhMMnX7gxWpGpX8DMIGHNdnhDVAGrQprRDiGeEFAwBhf92PehyHCyewTid04E--qX6CXKN9w9KSKTOkvYX0XtO6dGW-rGO7DbVFc_8sfg-Zw4xfAdRspJ7isCfN-8KkN-Hpl-kiuIohbLwtn-j3AkkZXcybsv-vW47eR6fdvRak71V4sAzQjzdqecf21zmZFALaK_ypqIpYFSlimlQe-nH-ieP6rShXz6urY--7Nl_JID-Z7TH0X_9hmDeTx5Gy5yjq-HTbwplgBNykrdR1K_oar4IPD0DMPHFqkLTILYiwWZTssftWhX2YZ_JyE7w57U0Y44YEJkhr_GYSFRsTyz8s0VQIuH7BRKEgss3ipzqH8Z77q0QY1p-mCPOxHjCt-JcbW8d2Bt9JAjRZJ63exi_2Whoy7722Z-EW42CbNbNKRA07dWhpDyc9bH6WwnVJsFNHdVko3WY0oiP-nOyWzSUi-RV8IcbdA2Za0o_kIKoJgsh5dqhQHvGWudPymib36K-24uAiqwyL4ldppqaLDKhsEMp-IiJBSt86pMjKLdTMdZo4pL3D5_tBlQABWgJ9a-4QZIjEVwTZ0t2ZusJjCvMU2rpgsHEkVbRRChiohRMhxI7PXP_56mNOEPnHxYLdw04PSzMk5tpNM8JnsNIPAH8QOZ1ZjvKZDM_KwPICL2A5YDOAjy__YqzvnbEIVg9ZjUEBRnhvluXLanA8HPflW4kk8GILDHPk03gQOnAapoSykgke6B1Lwm75GMWDXSQZT-a5zZYBTHCBnSAu_K2Z9oeqbFM8V1TDTXHXk9Oh9m-Houc_9p-t-WeVfq08VIot0iUJwoc98bu6IDWz2jVHB8_CeWwKW-ysAWQaOu1UhwQccpTX0n2PMQ3hKvHbCWG6C9k0UVN-e_CWjyQkLNPvZvHIqd9QJvkV23rxVsjYyCVJtLeHV1vmyyHDuheLTDjf_S1K-x1dBHMXEWmDB3xp86g6ioWTGxpXKdBzqSkP6_UTuugGt7LzUeHIv6Yn3AL6Q5Tkj3Mq52C86E9riCg9zF1h5euKb6pq9TwBzFXqvlRgteYm9cfbxIQLXoT_neCPo3nQWpNZbtqLHLrt2iVoM4WLe3syOXZf1lLWEM2Pl34Axs4sKkoEURWWFGTpcvLBT7sVbyZSHl0NKAoGlpntym_cqgsTQYZuvDaKymoZVheJ84wZuawy8VMBVGr1fVI5zmSvQpEKndGcziHYLL2enRJpUOXwElVzx15Uw-b0juc8cfm-dHlhqtq62k5_kxmrK7bLd_QblrzctIPvhgIALEDV9a5cP90aRiZk5mEHz0I7TpBF_zrLcfA-_cKSkCOKdfD5IECmEbqvYB0A38jrRm-th0LyiQbIca_AEFKk77QJ5dtiQiB7BW4Yr7R47Oln_yJ1jyCmDO_8kUcC298NxWz4v06EJ7SkbFVD9m7v5WFiuaVdAWyF66oOfy_c4sJwklF97UlqmUzlr8PGHZIUz_VptOonRtMBSDPO9Z0aim76P2u2YpFWBI2-8ue4bdDvbc8UO3zx0cBcgTcTCQ0-rhERDi2OSwZK8HQaFaEDYsyDOkPE3Nqq5kkISCcM3ltBx4aH5vVmGdSSrrSFWbbKvGFcLCnIZEx9VnfLdim2LcEZEBBHHwvuM-9WerT2kPHZZhht-GLWwRStCoICNQ2m9LApbaUVprawWI2xSRnOFdMGjIY677nXexCOddWVVlL9CwDDXAwHVbIDecJvSn1mjavQoEuo4YpPtpws1po2CY7d7WvVXs_omzKRQjcP98qRNpBN5-gMoC9S_4O3DhYoVzhhy_2Hz8wAiI9bso_VmY39b7fdqgRPA"};
+ const byId=id=>document.getElementById(id);
+ const form=byId('unlock'), password=byId('password'), button=form.querySelector('button');
+ const status=form.querySelector('output'), bar=form.querySelector('progress');
+ const token=location.hash.slice(1);
+ const bytes=s=>new TextEncoder().encode(s);
+ const decode=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+ addEventListener('hashchange',()=>location.reload());
+ addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+ if(location.protocol==='http:'&&!['localhost','127.0.0.1'].includes(location.hostname)){
+   const target=new URL(location.href); target.protocol='https:';location.replace(target);return;
+ }
+ if(window.top!==window.self||!crypto.subtle||!/^[\w-]{43}$/.test(token)||
+    Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes(token))),b=>b.toString(16).padStart(2,'0')).join('')!==settings.id){
+   byId('missing').hidden=false;return;
+ }
+ document.title='Private access';
+ byId('access').hidden=false;
+ password.focus();
+ const open=(key,data,id)=>crypto.subtle.decrypt({
+   name:'AES-GCM',iv:data.subarray(0,12),additionalData:bytes(String(id))
+ },key,data.subarray(12));
+ async function authenticate(value){
+   const input=await crypto.subtle.importKey('raw',bytes(token+'\0'+value),'PBKDF2',false,['deriveKey']);
+   const kek=await crypto.subtle.deriveKey({
+     name:'PBKDF2',hash:'SHA-256',iterations:settings.iterations,salt:decode(settings.salt)
+   },input,{name:'AES-GCM',length:256},false,['decrypt']);
+   const manifest=await open(kek,decode(settings.manifest),'manifest');
+   return JSON.parse(new TextDecoder().decode(manifest));
+ }
+ async function load(manifest){
+   const key=await crypto.subtle.importKey('raw',decode(manifest.key),'AES-GCM',false,['decrypt']);
+   const files=manifest.parts, result=new Array(files.length);
+   let next=0,done=0,stopped=false;
+   bar.hidden=false;bar.max=files.length;bar.value=0;
+   status.textContent='Loading…';
+   async function worker(){
+     while(!stopped&&next<files.length){
+       const i=next++;
+       for(let attempt=0;attempt<4;attempt++){
+         const ctrl=new AbortController(), timer=setTimeout(()=>ctrl.abort(),60000);
+         try{
+           const r=await fetch(files[i],{signal:ctrl.signal,credentials:'omit',mode:'same-origin',cache:attempt?'reload':'default'});
+           if(!r.ok)throw Error();
+           result[i]=await open(key,new Uint8Array(await r.arrayBuffer()),i);
+           if(stopped)return;
+           bar.value=++done;
+           status.textContent='Loading… '+Math.floor(done/files.length*100)+'%';
+           break;
+         }catch(e){
+           if(attempt===3){stopped=true;throw e}
+           await new Promise(resolve=>setTimeout(resolve,500*2**attempt));
+         }finally{clearTimeout(timer)}
+       }
+     }
+   }
+   await Promise.all(Array.from({length:5},worker));
+   status.textContent='Opening…';
+   const stream=new Blob(result).stream().pipeThrough(new DecompressionStream('gzip'));
+   const data=await new Response(stream,{headers:{'Content-Type':'text/html;charset=utf-8'}}).blob();
+   const frame=document.createElement('iframe');
+   frame.title='Private preview';
+   frame.allowFullscreen=true;
+   const src=URL.createObjectURL(data);
+   frame.onload=()=>{
+     URL.revokeObjectURL(src);
+     byId('door').remove();
+     document.title=frame.contentDocument.title;
+     frame.contentWindow.focus();
+   };
+   frame.src=src;
+   document.body.append(frame);
+ }
+ form.addEventListener('submit',async e=>{
+   e.preventDefault();
+   if(button.disabled)return;
+   if(!('DecompressionStream' in window)){status.textContent='Open this link in a current browser.';return}
+   button.disabled=password.disabled=true;
+   status.textContent='Checking password…';
+   let manifest;
+   try{
+     const check=authenticate(password.value);
+     password.value='';
+     manifest=await check;
+     await load(manifest);
+   }catch{
+     bar.hidden=true;
+     status.textContent=manifest?'Loading stopped. Check your connection and try again.':'Incorrect password. Please try again.';
+     button.disabled=password.disabled=false;
+     password.focus();
+   }
+ });
+})();
+</script>
+</body>
+</html>
