@@ -215,6 +215,51 @@ function marquee(g, x, y, s, angle, t, life, wave) {
 
 // A different sight gag for each tape. Each accessory is drawn in face
 // coordinates, so it follows the ears, jaw, and squash of the sneeze.
+// WITHIN. The hood swallows his ears as he pops up over the counter.
+function expeditionJacket(g, t, progress) {
+  const gold = '#ffbd16', shade = '#ef8015';
+  local(g, 0, (1 - progress) * 435, 0, 0.82 + 0.18 * progress, 1);
+  g.globalAlpha *= cue(progress, 0, 0.45);
+  // Puffy shoulders and sleeves tuck behind the paws.
+  path(g, 'M-229 181Q-413 195 -448 348Q-479 417 -451 466L-423 689L444 697Q489 527 458 401Q466 237 223 175Z', gold, ink, 13);
+  path(g, 'M-401 291Q-360 242 -298 240M342 266Q409 293 417 345', null, milk, 14);
+  path(g, 'M-452 401Q-407 356 -305 388M335 381Q411 361 456 402M-296 327Q-359 458 -318 614M302 315Q351 413 333 589', null, ink, 10);
+  path(g, 'M-324 451Q-213 498 -34 464L23 468Q189 498 330 418L334 459Q201 528 12 513Q-208 537 -329 484Z', shade);
+  path(g, 'M-252 170Q-359 219 -392 296Q-316 289 -311 414Q-195 467 6 449Q182 468 328 401Q327 292 392 287Q356 208 232 180Z', ink);
+  path(g, 'M-311 411Q-199 452 -27 439M-304 505Q-111 542 -21 522M29 529Q208 526 324 471', null, ink, 8);
+  // Oversized yellow hood, dark lining and a folded storm flap.
+  path(g, 'M-288 269C-418 174 -383 -146 -278 -276Q-170 -411 15 -385C209 -407 344 -245 349 -75Q401 135 294 258Q196 318 0 346Q-205 328 -288 269Z', gold, ink, 14);
+  path(g, 'M-328 120Q-285 239 -189 239L-33 320Q-314 297 -328 120M300 -214Q394 122 204 249L290 235Q410 43 300 -214', shade);
+  path(g, 'M-323 -135Q-262 -332 -97 -344M-59 -348L-33 -349M237 -278Q280 -237 298 -175', null, milk, 15);
+  path(g, 'M-253 163C-338 -20 -251 -347 -36 -324Q196 -354 264 -130Q355 111 188 233Q-40 353 -253 163Z', ink, ink, 10);
+  path(g, 'M-306 173Q-184 243 3 289Q154 259 311 158L293 257Q142 340 1 351Q-181 341 -294 266Z', gold, ink, 11);
+  path(g, 'M-277 244Q-152 307 -30 311M49 307Q181 280 273 218', null, shade, 12);
+  // Zipper tape, teeth and pull.
+  path(g, 'M-22 297L26 299L46 627L-15 628Z', ink);
+  path(g, 'M2 321L13 602', null, milk, 6);
+  for (let i = 0; i < 10; i++) {
+    const y = 376 + i * 20;
+    oval(g, 4 + i + (i % 2 ? 6 : -6), y, 7, 4, banana);
+  }
+  local(g, 3, 332, 0.13 * Math.sin(t * 5) - 0.17);
+  path(g, 'M-15 -10L15 -10L22 52Q0 65 -22 52Z', milk, ink, 7);
+  oval(g, 0, 37, 9, 7, ink);
+  g.restore();
+  local(g, -185, 285, 0.14 * Math.sin(t * 5));
+  path(g, 'M0 0Q-31 65 10 111', null, ink, 15);
+  path(g, 'M0 0Q-31 65 10 111', null, milk, 6);
+  oval(g, -3, 0, 13, 11, ink);
+  path(g, 'M-17 80L16 75L22 106L-10 111Z', gold, ink, 6);
+  g.restore();
+  // White Half Dome patch on the black yoke.
+  local(g, 172, 379, -0.19);
+  for (const [i, label] of ['THE', 'NORTH', 'FACE'].entries())
+    mark(g, label, i === 0 ? -36 : 0, -12 + 27 * i, '1000 30px Arial,sans-serif', milk, 'right', 104);
+  path(g, 'M-31 -34H9Q78 -34 78 42H57Q57 -13 9 -13H-31ZM7 -7Q51 -7 51 42H30Q30 13 7 13ZM7 19Q24 19 24 42H7Z', milk);
+  g.restore();
+  g.restore();
+}
+
 // Mr. Proper lends the dog his conductor’s cap for the Little Trouble tape.
 function conductorCap(g, progress) {
   local(g, 33, -228, 0.12 + (1 - progress) * .36, progress);
@@ -377,6 +422,8 @@ function paintDog(g, t, q) {
     bat(g, 377 + 25 * Math.cos(t * 3), -97 + 58 * Math.sin(t * 3), 0.68 * q.fangs, t + 0.4);
   }
   // Ears, a brushed tail of hair and a heavy collar.
+  g.save();
+  g.globalAlpha *= 1 - cue(q.jacket, 0.3, 0.92);
   local(g, -177, -157, -0.42 + 0.26 * Math.sin(5.2 * t) + tilt);
   path(g, 'M34 -65 Q-52 -155 -107 -62 C-187 25 -233 135 -181 185 C-123 242 -90 148 -56 97 Q-7 35 34 22 Z', ink, ink, 8);
   path(g, 'M-106 -38 Q-152 -5 -182 76 M-63 -68 Q-88 -63 -98 -52', null, '#514247', 10);
@@ -384,6 +431,7 @@ function paintDog(g, t, q) {
   local(g, 146, -197, -0.26 - 0.24 * Math.sin(t * 5.2) + tilt);
   path(g, 'M-46 -32 Q50 -111 149 0 C242 85 195 190 138 166 Q104 147 69 109 Q31 57 -36 21 Z', ink, ink, 9);
   path(g, 'M79 -18 Q127 -8 154 50', null, '#534047', 13);
+  g.restore();
   g.restore();
   path(g, 'M-160 88 Q-155 263 -266 355 L-341 1260 L370 1260 Q379 358 178 244 L138 119 Z', pup, ink, 10);
   path(g, 'M75 337 Q4 385 6 1240 L180 1250 Q240 460 149 388 L135 420 Z', milk);
@@ -395,6 +443,7 @@ function paintDog(g, t, q) {
   oval(g, 0, 49, 46, 46, banana, ink, 8);
   mark(g, 'JR', 1, 65, 'bold 39px "Arial Black",sans-serif', ink, 'center');
   g.restore();
+  if (q.jacket > 0.01) expeditionJacket(g, t, q.jacket);
   local(g, 0, 0, 0, 1 + 0.105 * chew, 1 - 0.086 * chew);
   path(g, facePath, pup, ink, 10);
   path(g, 'M-211 76 Q-124 245 114 207 Q197 196 244 104 Q207 246 41 255 Q-169 276 -211 76 Z', blush);
@@ -696,7 +745,7 @@ export function makeFetch(ctx) {
     const headX = mix(cx + (small ? 29 : 320) * full, dx, settle) + Math.sin(life * 2.21) * 4 * k;
     const headY =
       mix(h * (small ? 0.56 : 0.58), dy, settle) +
-      leap +
+      leap - (small ? 34 : 53) * k * ctx.jacket +
       ((pose?.nod || 0) - impact * 13 + Math.cos(life * 5.02) * 7 + chew * 14 - burp * 46 - 44 * sneeze + ka * 57) *
         zoom;
     const tilt =
@@ -707,7 +756,7 @@ export function makeFetch(ctx) {
       0.08 * (1 - settle) -
       0.23 * impact +
       0.27 * ka;
-    const size = zoom * (1 + 0.082 * burp + 0.027 * chew);
+    const size = zoom * (1 - 0.31 * ctx.jacket) * (1 + 0.082 * burp + 0.027 * chew);
 
     const X = headX - size * (55 * Math.cos(tilt) + 105 * Math.sin(tilt));
     const Y = headY + size * (105 * Math.cos(tilt) - 55 * Math.sin(tilt));
@@ -793,6 +842,7 @@ export function makeFetch(ctx) {
         specs: ctx.specs,
         slides: ctx.slides,
         cap: ctx.cap,
+        jacket: ctx.jacket,
         nap,
         pant: cue(t, 4.02, 4.6) * (1 - (pose?.munch || 0)),
         shock: impact + burp + 0.36 * ctx.hover,
@@ -901,7 +951,7 @@ export function makeFetch(ctx) {
     }
     if (t > 4.72 && !ctx.care) {
       g.save();
-      g.globalAlpha = cue(t, 4.75, 5.26) * (1 - sneezeTitle);
+      g.globalAlpha = cue(t, 4.75, 5.26) * (1 - sneezeTitle) * (1 - ctx.jacket);
       if (small) {
         local(g, dx, dy, 0, k);
         scrawl(g, 'Boop!', -153, 33, 17, blue, -0.21, 5.8);
@@ -972,6 +1022,7 @@ export function mountDog({ section, origin, mix, events, pauseSource }) {
     specs: 0,
     slides: 0,
     cap: 0,
+    jacket: 0,
     deal(x, y) {
       if (dealt || arrived) return;
       dealt = true;
@@ -1115,6 +1166,7 @@ export function mountDog({ section, origin, mix, events, pauseSource }) {
     const target = arrived ? ctx.over : '';
     const damp = ctx.reduce ? 1 : smooth;
     ctx.hover += ((target && target !== 'nose' ? 1 : 0) - ctx.hover) * damp;
+    ctx.jacket += ((target === 'within' ? 1 : 0) - ctx.jacket) * damp;
     ctx.fangs += ((target === 'castle-ravenloft' ? 1 : 0) - ctx.fangs) * damp;
     ctx.cap += ((target === 'little-trouble' ? 1 : 0) - ctx.cap) * damp;
     ctx.slides += ((target === 'slyde' ? 1 : 0) - ctx.slides) * damp;
@@ -1150,7 +1202,7 @@ export function mountDog({ section, origin, mix, events, pauseSource }) {
     dealt = false;
     section.scrollTop = 0;
     section.querySelector('.rack').inert = true;
-    ctx.cap = ctx.slides = ctx.specs = ctx.fangs = 0;
+    ctx.jacket = ctx.cap = ctx.slides = ctx.specs = ctx.fangs = 0;
     ctx.reduce = false;
     ctx.live = live;
     ctx.over = '';
@@ -1222,16 +1274,20 @@ export function mountDog({ section, origin, mix, events, pauseSource }) {
     wake();
   };
   for (const [name, el] of controls) {
-    el.onpointerenter = el.onfocusin = () => {
+    const show = () => {
       ctx.over = name;
       if (motion.matches) draw(ctx.t);
       lastInput = now();
     };
-    el.onpointerleave = el.onfocusout = () => {
+    const hide = () => {
       if (ctx.over === name) ctx.over = '';
       if (motion.matches) draw(ctx.t);
       lastInput = now();
     };
+    el.addEventListener('pointerenter', show, events);
+    el.addEventListener('pointerleave', hide, events);
+    el.addEventListener('focusin', show, events);
+    el.addEventListener('focusout', hide, events);
   }
   section.addEventListener(
     'pointermove',
@@ -1325,6 +1381,7 @@ export function mountCameo(canvas, slug) {
     specs: slug === 'lost-and-found' ? 1 : 0,
     slides: slug === 'slyde' ? 1 : 0,
     cap: slug === 'little-trouble' ? 1 : 0,
+    jacket: slug === 'within' ? 1 : 0,
   };
   let raf,
     last = -100,
@@ -1335,7 +1392,7 @@ export function mountCameo(canvas, slug) {
       const t = motion.matches ? 0.5 : time * 0.001;
       g.clearRect(0, 0, 650, 468);
       g.lineJoin = g.lineCap = 'round';
-      local(g, 330, 277 + Math.cos(t * 3) * 5, 0.14 + 0.05 * Math.sin(3 * t), 0.71);
+      local(g, 330, 277 - 67 * cast.jacket + Math.cos(t * 3) * 5, 0.14 + 0.05 * Math.sin(3 * t), cast.jacket ? 0.49 : 0.71);
       paintDog(g, t, {
         ...cast,
         wag: 0.3,
